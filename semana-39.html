@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana 39 — Actualización T&P 2026</title>
+<style>
+  :root{--navy:#0f2a4a;--teal:#1a7f8e;--green:#1e7c4b;--red:#c0392b;--gray:#f5f7fa;--text:#1a1a2e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:var(--text);}
+  .header{background:linear-gradient(135deg,var(--navy) 0%,#1a4a72 100%);color:white;padding:40px 48px 32px;border-bottom:4px solid var(--teal);}
+  .back{display:block;color:rgba(255,255,255,0.7);font-size:0.82rem;margin-bottom:16px;text-decoration:none;}
+  .back:hover{color:white;}
+  .header h1{font-size:1.9rem;font-weight:700;}
+  .header .sub{font-size:0.95rem;opacity:0.75;margin-top:6px;}
+  .header .meta{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;}
+  .meta-item{font-size:0.8rem;opacity:0.8;}
+  .badge-current{display:inline-block;background:#e74c3c;color:white;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:12px;margin-left:14px;vertical-align:middle;letter-spacing:0.5px;}
+  .container{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+  .section-label{font-size:0.73rem;text-transform:uppercase;font-weight:700;color:#888;letter-spacing:1px;margin-bottom:14px;margin-top:36px;}
+  .evidence-pill{display:inline-block;background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:2px 9px;font-size:0.72rem;font-weight:700;color:#e65100;margin-left:8px;}
+  .evidence-pill.rct{background:#e8f4ec;border-color:#a8d8b8;color:#145a32;}
+  .paper{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);padding:28px 32px;margin-bottom:20px;border-left:5px solid var(--teal);}
+  .paper.hot{border-left-color:var(--red);}
+  .paper.gold{border-left-color:#d4a017;box-shadow:0 2px 18px rgba(212,160,23,0.18);}
+  .paper-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+  .paper-num{background:var(--navy);color:white;border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;margin-top:2px;}
+  .paper-num.gold{background:#d4a017;}
+  .paper-title{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.45;}
+  .paper-meta{font-size:0.78rem;color:#777;margin-top:5px;line-height:1.7;}
+  .paper-meta strong{color:#555;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;}
+  .tag{background:var(--gray);border:1px solid #dce3ec;border-radius:8px;padding:3px 10px;font-size:0.70rem;color:#555;}
+  .tag.hot{background:#fdecea;border-color:#e8b4b4;color:var(--red);font-weight:700;}
+  .tag.new{background:#e6f4ec;border-color:#a8dab8;color:var(--green);font-weight:700;}
+  .tag.rct{background:#fff8e1;border-color:#ffe082;color:#7d5a00;font-weight:700;}
+  .divider{height:1px;background:#eef2f7;margin:6px 0 16px;}
+  .block{margin-top:14px;}
+  .block h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;color:#888;font-weight:700;margin-bottom:7px;}
+  .block p{font-size:0.90rem;line-height:1.65;color:#2a2a3e;}
+  .impacto{background:linear-gradient(135deg,#e8f4fd,#d8edf8);border-radius:10px;padding:14px 18px;margin-top:14px;}
+  .impacto h4{font-size:0.78rem;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:7px;letter-spacing:0.5px;}
+  .impacto p{font-size:0.88rem;line-height:1.6;color:#0e4050;}
+  .rct-box{background:linear-gradient(135deg,#fffde7,#fff8e1);border:1.5px solid #ffe082;border-radius:10px;padding:12px 18px;margin-bottom:14px;}
+  .rct-box p{font-size:0.84rem;color:#4a3800;font-weight:600;line-height:1.5;}
+  .others{background:white;border-radius:12px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,0.06);font-size:0.84rem;line-height:1.9;color:#444;}
+  .others ul{padding-left:18px;}
+  .section-card{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);overflow:hidden;margin-bottom:20px;}
+  .section-card-title{padding:14px 22px;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:10px;color:white;}
+  .section-card-title.red{background:#7b1010;}
+  .section-card-title.green{background:var(--green);}
+  .section-card-title.purple{background:#4a3580;}
+  .section-card-body{padding:16px 22px 22px;}
+  .disrupt-item{background:#fdecea;border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:14px 16px;margin:12px 0;}
+  .disrupt-label{font-size:0.70rem;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:6px;letter-spacing:0.5px;}
+  .disrupt-item p{font-size:0.88rem;line-height:1.6;color:#2a0a0a;}
+  .disrupt-item .verdict{margin-top:8px;font-weight:700;color:#7b1010;font-size:0.84rem;}
+  .app-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .app-item{background:#e6f4ec;border-radius:8px;padding:14px 16px;border-top:3px solid var(--green);}
+  .app-item h4{font-size:0.78rem;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .app-item p{font-size:0.84rem;line-height:1.65;color:#1a3325;}
+  .glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .glos-item{background:#f4f1fc;border-left:3px solid #6c5ce7;border-radius:0 8px 8px 0;padding:12px 14px;}
+  .glos-term{font-weight:700;font-size:0.88rem;color:#3a2570;margin-bottom:4px;}
+  .glos-def{font-size:0.82rem;color:#444;line-height:1.55;}
+  .footer{text-align:center;padding:24px;font-size:0.76rem;color:#888;border-top:1px solid #dce3ec;margin-top:32px;}
+  a{color:var(--teal);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  @media(max-width:768px){.app-grid{grid-template-columns:1fr;}.glos-grid{grid-template-columns:1fr;}.header{padding:24px 20px;}.container{padding:20px 14px;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="back" href="index-typ-2026.html">← Volver al índice</a>
+  <h1>Semana 39 · Actualización T&amp;P 2026 <span class="badge-current">SEMANA ACTUAL</span></h1>
+  <div class="sub">Dr. Eduardo Otero · Cirugía de Tobillo, Pie y Medicina Deportiva</div>
+  <div class="meta">
+    <div class="meta-item">📅 30 de octubre – 9 de noviembre, 2026</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📄 8 papers seleccionados</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📚 Journal of Foot &amp; Ankle Surgery (JFAS) · Foot &amp; Ankle International (FAI) · Foot &amp; Ankle Surgery · Journal of Bone &amp; Joint Surgery (JBJS)</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-label">Top 6 — seleccionados por impacto clínico y nivel de evidencia</div>
+
+  <!-- PAPER 1 — HOT: COMPRESSION STAPLE ANKLE ARTHRODESIS -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">1</div>
+      <div>
+        <div class="paper-title">Additional Compression Staple Fixation Is Associated With Greater Early CT-Based Bone Healing After Open Ankle Arthrodesis for End-Stage Ankle Osteoarthritis</div>
+        <div class="paper-meta">
+          <strong>Sasaki, Yasui, Yamamoto, Yonezawa, Yatabe, Kawano, Miyamoto</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 7 noviembre 2026
+          <span class="evidence-pill">Estudio retrospectivo comparativo, n=39 pies (25 tornillos solos vs. 14 tornillos + 2 grapas de compresión de nitinol)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/42998747/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Artrodesis de tobillo · Grapas de compresión de nitinol</span>
+      <span class="tag">Consolidación por TC a 6 semanas · n=39</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión retrospectiva comparativa de 39 pies con artrosis de tobillo en etapa terminal, tratados entre abril 2016 y mayo 2023: 25 con fijación con tornillos solamente y 14 con tornillos más 2 grapas de compresión de nitinol. La consolidación ósea se evaluó por tomografía computada (TC) mediante criterios predefinidos: continuidad trabecular en 3 cortes consecutivos definía continuidad en un plano, y continuidad en al menos 3 de 4 planos definía unión completa. <strong>Hallazgo principal:</strong> a las 6 semanas, el grupo con grapas presentó más planos con continuidad que el grupo solo con tornillos (media 3.0 vs. 1.0; p&lt;.001) y una mayor tasa de unión (11/14 vs. 5/25; p&lt;.001). Dentro del grupo con grapas, los planos con continuidad aumentaron de 1.9 a las 4 semanas a 3.0 a las 6 semanas (p=.004), mientras que la tasa pareada de unión completa no mostró diferencia significativa (6/14 vs. 11/14; p=.063). Todos los pacientes lograron unión radiográfica en el seguimiento final, sin reoperaciones.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la fijación adicional con grapas de compresión de nitinol se asoció a una mayor consolidación ósea temprana por TC frente a la fijación con tornillos solamente, "aunque la unión final se logró en todos los pacientes". Limitación explícita: "el beneficio clínico de las grapas suplementarias permanece por establecerse".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 2 — HOT: MIS ZADEK VS OPEN ACHILLES DEBRIDEMENT -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">2</div>
+      <div>
+        <div class="paper-title">Minimally Invasive Zadek Osteotomy vs Open Achilles Debridement for Insertional Achilles Tendinopathy in Athletes: A Retrospective Comparative Cohort Study</div>
+        <div class="paper-meta">
+          <strong>Genuth, Stavrou, Brown, Iselin</strong><br>
+          Foot &amp; Ankle International (FAI) · 2 noviembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte comparativa retrospectiva, n=50 atletas (25 Zadek MIS vs. 25 cirugía abierta)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/42973118/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Tendinopatía Insercional de Aquiles · Osteotomía de Zadek MIS vs. abierta</span>
+      <span class="tag">Retorno al deporte · n=50 atletas</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Cohorte comparativa retrospectiva de 50 pacientes atletas con tendinopatía insercional de Aquiles (IAT) tratados en un centro único de alto volumen entre 2022 y 2024 (25 con osteotomía de Zadek mínimamente invasiva [MIS] y 25 con desbridamiento abierto del tendón de Aquiles con resección de Haglund), tras fallo de al menos 6 meses de tratamiento no quirúrgico. <strong>Hallazgo principal:</strong> el retorno al deporte (RTS) se logró en el 100% de los pacientes con Zadek MIS (25/25) frente al 92% con cirugía abierta (23/25; p=.49). El tiempo hasta el RTS fue menor con Zadek MIS (4.3 ± 1.2 vs. 6.1 ± 1.5 meses; diferencia de medias -1.8 meses; IC95% -2.6 a -1.0; p&lt;.001), asociación que se mantuvo tras ajuste por confusores (β ajustado -1.6 meses; IC95% -2.4 a -0.8; p&lt;.001). A los 6 meses, el PROMIS de función física fue mayor en el grupo MIS (56.5 ± 5.8 vs. 52.3 ± 6.4; p=.02), con un patrón similar en el PROMIS de interferencia por dolor (p=.02); hacia los 18 meses ambos grupos convergieron sin diferencias significativas. Las complicaciones fueron numéricamente menores con Zadek MIS (2/25, 8%) frente a cirugía abierta (6/25, 24%), sin alcanzar significación estadística (p=.25).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la osteotomía de Zadek MIS se asoció a un retorno al deporte más rápido y a una mejor recuperación temprana frente a la cirugía abierta; "con los números disponibles, no se pudo detectar una diferencia significativa en los resultados funcionales a largo plazo". Limitación explícita: la menor tasa de complicaciones con Zadek MIS "no alcanzó significación estadística".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 3 — NEW: TIBIAL COMPONENT MICROMOTION TAA -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">3</div>
+      <div>
+        <div class="paper-title">Implant Choice Impacts Initial Tibial Component Micromotion in Total Ankle Replacement: A Biomechanical Analysis</div>
+        <div class="paper-meta">
+          <strong>Henry, Hoffman, Villar, Lu, Kim, Steineman, Demetracopoulos</strong><br>
+          Journal of Bone &amp; Joint Surgery (JBJS) · 29 octubre 2026
+          <span class="evidence-pill">Nivel terapéutico IV — Estudio biomecánico cadavérico, 10 pares pareados</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/42956088/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Reemplazo total de tobillo · Componente tibial con vástago vs. bajo perfil</span>
+      <span class="tag">Simulador robótico de marcha · n=10 pares cadavéricos</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio biomecánico en 10 pares cadavéricos pareados (6 hombres, 4 mujeres; edad 48 ± 11 años), implantados con un componente tibial de bajo perfil o con vástago, con simulación de marcha en un robot de 6 grados de libertad y medición del micromovimiento relativo entre hueso y componente mediante correlación de imágenes digitales. <strong>Hallazgo principal:</strong> los implantes de bajo perfil mostraron un micromovimiento pico mayor en 150 µm (IC95% 98-203 µm) y un micromovimiento medio mayor en 30 µm (IC95% 9-52 µm) frente a los implantes con vástago pareados (p&lt;.001 para ambos). El micromovimiento pico de los implantes de bajo perfil se localizó típicamente en el aspecto posterior del implante, mientras que los implantes con vástago mostraron un patrón más uniformemente distribuido, con el pico en la punta del vástago.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, estos datos respaldan la noción de que las fallas mecánicas tempranas de los implantes tibiales de bajo perfil "pueden deberse a un micromovimiento temprano excesivo". Limitación explícita: se trata de un modelo biomecánico cadavérico con simulación de marcha a tiempo cero, sin seguimiento clínico de pacientes.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 4 — NEW: QUADRIMALLEOLAR ANKLE FRACTURES -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">4</div>
+      <div>
+        <div class="paper-title">Operative Treatment of Quadrimalleolar and Quadrimalleolar-Equivalent Ankle Fractures: Radiographic and Clinical Outcomes Following Component-Based Operative Fixation</div>
+        <div class="paper-meta">
+          <strong>Nam, Kim, Yeo, Lee, Jung, Hong, Won, Kim</strong><br>
+          Foot &amp; Ankle International (FAI) · 29 octubre 2026
+          <span class="evidence-pill">Nivel IV — Serie de casos comparativa retrospectiva, n=36 pacientes (18 QM vs. 18 QME)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/42958745/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Fractura de tobillo quadrimaleolar / quadrimaleolar-equivalente</span>
+      <span class="tag">Fijación por componentes · n=36</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión retrospectiva de 36 pacientes consecutivos (18 fracturas quadrimaleolares [QM] y 18 quadrimaleolares-equivalentes [QME], con componente óseo sindesmótico anterior tipo Chaput o Wagstaffe) tratados con reducción abierta y fijación interna entre abril 2019 y diciembre 2024, con seguimiento mínimo de 12 meses, mediante una estrategia de tratamiento basada en componentes (caracterización por TC preoperatoria, manejo según morfología del fragmento anterior y evaluación artroscópica intraoperatoria de inestabilidad residual). <strong>Hallazgo principal:</strong> no se observaron diferencias significativas lado a lado en ninguno de los 4 parámetros sindesmóticos evaluados a 1 año en ningún grupo (todos p&gt;.05); dado el tamaño muestral limitado, los autores señalan que estos hallazgos no significativos podrían estar sujetos a un error de tipo II. El puntaje OMAS mejoró a 86.1 ± 6.8 (QM) y 85.3 ± 5.7 (QME), y la EVA disminuyó a 1.0 ± 0.7 en ambos grupos (p&lt;.001 intragrupo). Todas las fracturas consolidaron; 3 complicaciones menores de herida se resolvieron con cuidado local.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la estrategia de tratamiento basada en componentes fue segura y se asoció a mantención de la alineación tibiofibular distal anatómica y a resultados favorables a corto plazo en ambos patrones. Limitación explícita: "la ausencia de un grupo control impide extraer conclusiones sobre la necesidad clínica o superioridad, y la evaluación combinada de estos patrones biomecánicamente distintos debe interpretarse con cautela".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 5 — NEW: BISPHOSPHONATE AND CHARCOT FOOT SURGERY -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">5</div>
+      <div>
+        <div class="paper-title">Relationship Between Prior Bisphosphonate Usage and Foot and Ankle Surgeries in Charcot Foot: A Retrospective Cohort Study</div>
+        <div class="paper-meta">
+          <strong>Narayan, Wang, Trivedi, Vivekananthan, Panchbhavi</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 7 noviembre 2026
+          <span class="evidence-pill">Cohorte retrospectiva multicéntrica (TriNetX, 64 organizaciones), con emparejamiento por puntaje de propensión</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/42998746/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Pie de Charcot · Bisfosfonatos</span>
+      <span class="tag">Base de datos TriNetX · n=1.409-1.435 (PSM)</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio de cohorte retrospectivo multicéntrico utilizando registros de salud desidentificados de TriNetX (64 organizaciones de salud), que comparó pacientes con neuroartropatía de Charcot (CF) con y sin tratamiento con bisfosfonatos aproximadamente 6 meses antes del diagnóstico, con emparejamiento por puntaje de propensión (PSM): n=1.409 para el intervalo de 6 meses y n=1.435 para el de 5 años. <strong>Hallazgo principal:</strong> a los 6 meses del diagnóstico de CF, el grupo con bisfosfonatos presentó tasas menores de artrodesis y de otros procedimientos quirúrgicos óseos/de tejidos blandos frente al grupo sin tratamiento. A los 5 años, el grupo con bisfosfonatos presentó menos amputaciones de extremidad inferior, artrodesis y procedimientos óseos/de tejidos blandos adicionales.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, estos datos sugieren que los pacientes con CF y uso previo de bisfosfonatos requieren menos cirugías de extremidad inferior, y "serían relevantes para especialistas de pie e investigadores interesados en nuevas posibilidades para mejorar los resultados en pacientes con CF".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 6 — NEW: LAMBRINUDI ARTHRODESIS CAVOVARUS -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">6</div>
+      <div>
+        <div class="paper-title">Lambrinudi-Type Arthrodesis and Plantar Fasciectomy in the Treatment of Rigid Cavovarus Deformity</div>
+        <div class="paper-meta">
+          <strong>Ruiz, Susdorf, Hintermann</strong><br>
+          Foot &amp; Ankle International (FAI) · 2 noviembre 2026
+          <span class="evidence-pill">Nivel IV — Serie de casos prospectiva, n=17 pies (11 neurogénicos, 6 no neurogénicos)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/42969295/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Deformidad en cavovaro rígido · Artrodesis tipo Lambrinudi + fasciectomía plantar</span>
+      <span class="tag">n=17 pies</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Serie de casos prospectiva de 17 pies (11 de causa neurogénica [N], 6 no neurogénica [NN]) tratados con artrodesis tipo Lambrinudi combinada con fasciectomía plantar completa entre 2016 y 2023, con seguimiento mínimo de 2 años, para corregir la extensión persistente del talo que ocurre con la artrodesis triple estándar en la deformidad en cavovaro rígido. <strong>Hallazgo principal:</strong> con los números disponibles, no se detectó diferencia significativa entre los grupos N y NN en los resultados clínicos. La EVA disminuyó 6.5 ± 0.3 puntos (p&lt;.0001) y el puntaje EFAS aumentó 31.5 ± 0.9 puntos (p&lt;.0001). Todas las mediciones radiográficas mejoraron significativamente (p&lt;.0001 para todas), sin diferencia significativa entre grupos salvo en el ángulo de flexión del talo (descenso levemente mayor en el grupo N; p=.024). La longitud del pie aumentó de 122 ± 16 mm preoperatorio a 134 ± 12 mm posoperatorio (+10.1%; p&lt;.0001).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la artrodesis tipo Lambrinudi combinada con fasciectomía plantar completa fue un método eficaz para corregir la deformidad en cavovaro rígido tanto en pies neurogénicos como no neurogénicos, destinado a descargar la articulación tibiotalar anterior al flexionar el talo, y se asoció a mejorías clínicas significativas en todos los dominios evaluados. Limitación explícita: "con los números disponibles, no se pudo detectar diferencia" entre los subgrupos N y NN, dado el tamaño muestral.</p>
+    </div>
+  </div>
+
+  <div class="section-label">También publicado esta semana</div>
+  <div class="others">
+    <ul>
+      <li><strong>Bowirrat, Mahamid, Khatib, Qawasmi, Robinson, Eisa, Mahamid, Yassin, Murad</strong> Análisis transversal de 325 pies preoperatorios (181 pacientes) que definió una estación sesamoidea tibial (TSS) normalizada en radiografías anteroposteriores en carga: fiabilidad interobservador con CCI de 0.87 (IC95% 0.77-0.92) y cambio mínimo detectable de 0.37; la TSS se asoció al ángulo de hallux valgus (6.8° por DE; IC95% 5.8-7.9), persistiendo tras ajuste por el ángulo intermetatarsal (β estandarizado 0.41; ΔR² +0.087); los autores la presentan como "un instrumento de investigación" que varía con la severidad del hallux valgus y no está completamente explicado por el ángulo intermetatarsal — <em>Foot Ankle Surg</em>, 5 nov (DOI: 10.1016/j.fas.2026.11.001)</li>
+      <li><strong>Patel, Durudogan, Arave, Harish, Achay, Huh, Kadakia</strong> Estudio cadavérico (14 extremidades, 7 pares pareados) que comparó la preparación de la articulación tibiotalar mediante técnica transmaleolar mínimamente invasiva (MIS) vs. técnica MIS basada en portales para artrodesis de tobillo: la técnica transmaleolar logró mayor preparación del plafón tibial (94.7% vs. 76.8%; p=.009), con preparación similar de la cúpula talar (67.5% vs. 73.5%) y del total combinado; no se produjeron lesiones neurovasculares, y menos especímenes transmaleolares estuvieron en riesgo de proximidad neurovascular &lt;5mm (28.6% vs. 57.1%), sin significación estadística (p=.592) — <em>Foot Ankle Int</em>, 29 oct (DOI: 10.1177/10711007261496281)</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Disrupción · Aplicación clínica · Glosario</div>
+
+  <div class="section-card">
+    <div class="section-card-title red"><span>⚠️</span> DISRUPCIÓN — Hallazgos que Modifican el Manejo Estándar</div>
+    <div class="section-card-body">
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — Las Grapas de Compresión Aceleran la Consolidación por TC en Artrodesis de Tobillo, pero el Beneficio Clínico No Está Establecido</div>
+        <p>Sasaki et al. (JFAS, n=39 pies) muestran que añadir 2 grapas de compresión de nitinol a la fijación con tornillos en la artrodesis abierta de tobillo se asocia a mayor continuidad trabecular por TC a las 6 semanas (3.0 vs. 1.0 planos; p&lt;.001) y a mayor tasa de unión temprana (11/14 vs. 5/25; p&lt;.001), aunque la unión final se logró en el 100% de ambos grupos.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): los propios autores concluyen que "el beneficio clínico de las grapas suplementarias permanece por establecerse", por lo que estos datos de TC a corto plazo no deben traducirse automáticamente en un cambio de práctica sin evidencia de impacto clínico.</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — El Diseño del Componente Tibial Determina el Micromovimiento Inicial en el Reemplazo Total de Tobillo</div>
+        <p>Henry et al. (JBJS, estudio biomecánico cadavérico n=10 pares) muestran que los componentes tibiales de bajo perfil presentan un micromovimiento pico 150 µm mayor (IC95% 98-203 µm) y un micromovimiento medio 30 µm mayor (IC95% 9-52 µm) que los componentes con vástago (p&lt;.001 para ambos), con un patrón de "balanceo" en el bajo perfil frente a una distribución más uniforme en el vástago.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): según los autores, estos hallazgos "respaldan la noción de que las fallas mecánicas tempranas de los implantes tibiales de bajo perfil pueden deberse a un micromovimiento temprano excesivo", dato mecanístico relevante para la selección de implante, aunque derivado de un modelo cadavérico a tiempo cero sin seguimiento clínico.</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — El Uso Previo de Bisfosfonatos se Asocia a Menos Cirugías en el Pie de Charcot</div>
+        <p>Narayan et al. (JFAS, cohorte TriNetX con PSM, n=1.409-1.435) muestran que los pacientes con neuroartropatía de Charcot y uso previo de bisfosfonatos presentan menores tasas de artrodesis y otros procedimientos óseos/de tejidos blandos a 6 meses, y menos amputaciones de extremidad inferior, artrodesis y procedimientos adicionales a 5 años, frente a quienes no los usaron.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): según los autores, estos datos "serían relevantes para especialistas de pie e investigadores interesados en nuevas posibilidades para mejorar los resultados" en el pie de Charcot, abriendo una línea de investigación sobre el rol adyuvante de los bisfosfonatos en esta población.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title green"><span>🏥</span> APLICACIÓN CLÍNICA — Centro Trauma Ñuble</div>
+    <div class="section-card-body">
+      <div class="app-grid">
+        <div class="app-item">
+          <h4>Grapas de Compresión en Artrodesis de Tobillo — Lo que Muestra el Estudio</h4>
+          <p>Sasaki et al. (JFAS, n=39) muestran mayor continuidad trabecular por TC y mayor tasa de unión a las 6 semanas al añadir grapas de compresión de nitinol a la fijación con tornillos, aunque todos los pacientes de ambos grupos lograron unión radiográfica final y el beneficio clínico de las grapas "permanece por establecerse" según los propios autores.</p>
+        </div>
+        <div class="app-item">
+          <h4>Diseño del Componente Tibial en Reemplazo Total de Tobillo — Lo que Muestra el Estudio</h4>
+          <p>Henry et al. (JBJS, estudio cadavérico n=10 pares) muestran menor micromovimiento pico y medio con componentes tibiales con vástago frente a los de bajo perfil, dato que los autores vinculan a un menor riesgo de falla mecánica temprana descrito en estudios clínicos previos.</p>
+        </div>
+        <div class="app-item">
+          <h4>Bisfosfonatos y Pie de Charcot — Lo que Muestra el Estudio</h4>
+          <p>Narayan et al. (JFAS, cohorte TriNetX con PSM, n=1.409-1.435) muestran menores tasas de cirugía de extremidad inferior —incluida la amputación— a 6 meses y 5 años en pacientes con pie de Charcot que usaron bisfosfonatos previamente al diagnóstico, frente a quienes no los usaron.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title purple"><span>📚</span> GLOSARIO TÉCNICO</div>
+    <div class="section-card-body">
+      <div class="glos-grid">
+        <div class="glos-item">
+          <div class="glos-term">Grapas de Compresión de Nitinol</div>
+          <div class="glos-def">Implantes de aleación con memoria de forma (nitinol) que, al activarse por temperatura corporal, generan compresión continua a través de una osteotomía o artrodesis. Sasaki et al. (JFAS 2026) las evaluaron como fijación suplementaria a tornillos en artrodesis de tobillo, observando mayor consolidación por TC a las 6 semanas.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Micromovimiento a Tiempo Cero (Time-Zero Micromotion)</div>
+          <div class="glos-def">Desplazamiento relativo entre el hueso y el implante inmediatamente tras la cirugía, antes de la osteointegración, medido bajo carga simulada. Henry et al. (JBJS 2026) lo cuantificaron en un simulador robótico de marcha cadavérico para comparar componentes tibiales de reemplazo total de tobillo con y sin vástago.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Fracturas Quadrimaleolares y Quadrimaleolares-Equivalentes</div>
+          <div class="glos-def">Ampliación del concepto de fractura trimaleolar de tobillo que añade un componente óseo sindesmótico anterior (fragmento de Chaput o Wagstaffe) a las fracturas de maléolo medial, lateral y posterior. Nam et al. (FAI 2026) las trataron con una estrategia de fijación basada en la caracterización por TC de cada componente.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Artrodesis Tipo Lambrinudi</div>
+          <div class="glos-def">Variante de la artrodesis triple del retropié que busca posicionar el talo en flexión plantar relativa, a diferencia de la extensión residual que puede persistir tras una artrodesis triple estándar. Ruiz et al. (FAI 2026) la combinaron con fasciectomía plantar completa para el tratamiento del pie cavovaro rígido.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Semana 39 | Dr. Eduardo Otero — Centro Trauma Ñuble | Período: 30 octubre – 9 noviembre 2026<br>
+  Fuentes: Journal of Foot &amp; Ankle Surgery (JFAS) · Foot &amp; Ankle International (FAI) · Foot &amp; Ankle Surgery · Journal of Bone &amp; Joint Surgery (JBJS)<br>
+  <em>Análisis académico crítico de uso interno. Contenido derivado exclusivamente de los abstracts originales de PubMed (pubmed.ncbi.nlm.nih.gov).</em>
+</div>
+
+</body>
+</html>
