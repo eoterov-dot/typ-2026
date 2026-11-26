@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana 40 — Actualización T&P 2026</title>
+<style>
+  :root{--navy:#0f2a4a;--teal:#1a7f8e;--green:#1e7c4b;--red:#c0392b;--gray:#f5f7fa;--text:#1a1a2e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:var(--text);}
+  .header{background:linear-gradient(135deg,var(--navy) 0%,#1a4a72 100%);color:white;padding:40px 48px 32px;border-bottom:4px solid var(--teal);}
+  .back{display:block;color:rgba(255,255,255,0.7);font-size:0.82rem;margin-bottom:16px;text-decoration:none;}
+  .back:hover{color:white;}
+  .header h1{font-size:1.9rem;font-weight:700;}
+  .header .sub{font-size:0.95rem;opacity:0.75;margin-top:6px;}
+  .header .meta{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;}
+  .meta-item{font-size:0.8rem;opacity:0.8;}
+  .badge-current{display:inline-block;background:#e74c3c;color:white;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:12px;margin-left:14px;vertical-align:middle;letter-spacing:0.5px;}
+  .container{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+  .section-label{font-size:0.73rem;text-transform:uppercase;font-weight:700;color:#888;letter-spacing:1px;margin-bottom:14px;margin-top:36px;}
+  .evidence-pill{display:inline-block;background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:2px 9px;font-size:0.72rem;font-weight:700;color:#e65100;margin-left:8px;}
+  .evidence-pill.rct{background:#e8f4ec;border-color:#a8d8b8;color:#145a32;}
+  .paper{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);padding:28px 32px;margin-bottom:20px;border-left:5px solid var(--teal);}
+  .paper.hot{border-left-color:var(--red);}
+  .paper.gold{border-left-color:#d4a017;box-shadow:0 2px 18px rgba(212,160,23,0.18);}
+  .paper-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+  .paper-num{background:var(--navy);color:white;border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;margin-top:2px;}
+  .paper-num.gold{background:#d4a017;}
+  .paper-title{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.45;}
+  .paper-meta{font-size:0.78rem;color:#777;margin-top:5px;line-height:1.7;}
+  .paper-meta strong{color:#555;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;}
+  .tag{background:var(--gray);border:1px solid #dce3ec;border-radius:8px;padding:3px 10px;font-size:0.70rem;color:#555;}
+  .tag.hot{background:#fdecea;border-color:#e8b4b4;color:var(--red);font-weight:700;}
+  .tag.new{background:#e6f4ec;border-color:#a8dab8;color:var(--green);font-weight:700;}
+  .tag.rct{background:#fff8e1;border-color:#ffe082;color:#7d5a00;font-weight:700;}
+  .divider{height:1px;background:#eef2f7;margin:6px 0 16px;}
+  .block{margin-top:14px;}
+  .block h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;color:#888;font-weight:700;margin-bottom:7px;}
+  .block p{font-size:0.90rem;line-height:1.65;color:#2a2a3e;}
+  .impacto{background:linear-gradient(135deg,#e8f4fd,#d8edf8);border-radius:10px;padding:14px 18px;margin-top:14px;}
+  .impacto h4{font-size:0.78rem;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:7px;letter-spacing:0.5px;}
+  .impacto p{font-size:0.88rem;line-height:1.6;color:#0e4050;}
+  .rct-box{background:linear-gradient(135deg,#fffde7,#fff8e1);border:1.5px solid #ffe082;border-radius:10px;padding:12px 18px;margin-bottom:14px;}
+  .rct-box p{font-size:0.84rem;color:#4a3800;font-weight:600;line-height:1.5;}
+  .others{background:white;border-radius:12px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,0.06);font-size:0.84rem;line-height:1.9;color:#444;}
+  .others ul{padding-left:18px;}
+  .section-card{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);overflow:hidden;margin-bottom:20px;}
+  .section-card-title{padding:14px 22px;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:10px;color:white;}
+  .section-card-title.red{background:#7b1010;}
+  .section-card-title.green{background:var(--green);}
+  .section-card-title.purple{background:#4a3580;}
+  .section-card-body{padding:16px 22px 22px;}
+  .disrupt-item{background:#fdecea;border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:14px 16px;margin:12px 0;}
+  .disrupt-label{font-size:0.70rem;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:6px;letter-spacing:0.5px;}
+  .disrupt-item p{font-size:0.88rem;line-height:1.6;color:#2a0a0a;}
+  .disrupt-item .verdict{margin-top:8px;font-weight:700;color:#7b1010;font-size:0.84rem;}
+  .app-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .app-item{background:#e6f4ec;border-radius:8px;padding:14px 16px;border-top:3px solid var(--green);}
+  .app-item h4{font-size:0.78rem;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .app-item p{font-size:0.84rem;line-height:1.65;color:#1a3325;}
+  .glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .glos-item{background:#f4f1fc;border-left:3px solid #6c5ce7;border-radius:0 8px 8px 0;padding:12px 14px;}
+  .glos-term{font-weight:700;font-size:0.88rem;color:#3a2570;margin-bottom:4px;}
+  .glos-def{font-size:0.82rem;color:#444;line-height:1.55;}
+  .footer{text-align:center;padding:24px;font-size:0.76rem;color:#888;border-top:1px solid #dce3ec;margin-top:32px;}
+  a{color:var(--teal);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  @media(max-width:768px){.app-grid{grid-template-columns:1fr;}.glos-grid{grid-template-columns:1fr;}.header{padding:24px 20px;}.container{padding:20px 14px;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="back" href="index-typ-2026.html">← Volver al índice</a>
+  <h1>Semana 40 · Actualización T&amp;P 2026 <span class="badge-current">SEMANA ACTUAL</span></h1>
+  <div class="sub">Dr. Eduardo Otero · Cirugía de Tobillo, Pie y Medicina Deportiva</div>
+  <div class="meta">
+    <div class="meta-item">📅 10 – 26 de noviembre, 2026</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📄 8 papers seleccionados</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📚 Foot &amp; Ankle International (FAI) · Journal of Foot &amp; Ankle Surgery (JFAS) · Foot &amp; Ankle Surgery · J Am Acad Orthop Surg (JAAOS) · Orthopedics · JBJS Essential Surgical Techniques</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-label">Top 8 — seleccionados por impacto clínico y nivel de evidencia</div>
+
+  <!-- PAPER 1 — HOT: FASCIOCUTANEOUS ADVANCEMENT GERIATRIC ANKLE FRACTURES -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">1</div>
+      <div>
+        <div class="paper-title">Prophylactic Fasciocutaneous Advancement in Geriatric Ankle Fractures: A Comparative Study of Wound Complications</div>
+        <div class="paper-meta">
+          <strong>Ruiz-Riquelme, Tolosa, Castro, Becerra</strong><br>
+          Foot &amp; Ankle International (FAI) · 25 noviembre 2026
+          <span class="evidence-pill">Nivel III — Estudio comparativo retrospectivo, n=180 pacientes geriátricos (60 avance fasciocutáneo vs. 120 cierre convencional)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43094122/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Fracturas de tobillo geriátricas · Avance fasciocutáneo profiláctico</span>
+      <span class="tag">Complicaciones de herida quirúrgica · n=180</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio de cohorte comparativo retrospectivo de 180 pacientes geriátricos (≥60 años) sometidos a reducción abierta y fijación interna de fracturas de tobillo cerradas e inestables mediante protocolos de placa lateral, excluyendo perfiles de alto riesgo (necrosis preexistente, fracturas abiertas, infección activa). El Grupo A (n=60, cohorte retrospectiva) fue sometido a una maniobra profiláctica de avance fasciocutáneo (AF) sin tensión más cierre habitual, mientras que el Grupo B (n=120, cohorte control concurrente e histórica) recibió solo cierre convencional. <strong>Hallazgo principal:</strong> la incidencia total de complicaciones de herida fue significativamente menor en el grupo de intervención (Grupo A: 6.7% [4/60]) frente al grupo de cierre convencional (Grupo B: 23.3% [28/120]; p=.0065), a pesar de una mayor proporción de fracturas-luxaciones en el Grupo A (p=.029). En el análisis univariado, el AF profiláctico se asoció a una reducción del 77% en las odds crudas de complicación de herida (OR=0.23; IC95% 0.08-0.70; p=.010); la regresión logística multivariable ajustada por edad, sexo, diabetes, tabaquismo y fractura-luxación respaldó esta asociación (OR ajustado=0.20; IC95% 0.06-0.63; p=.006). Solo la fractura-luxación modificó la estimación ajustada en un 13% y se asoció de forma independiente a complicaciones de herida (OR ajustado=2.32; IC95% 1.03-5.24; p=.042).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, en pacientes geriátricos sometidos a fijación con placa por fracturas de tobillo inestables, el avance fasciocutáneo profiláctico se asoció significativamente a menos complicaciones totales de herida quirúrgica que el cierre convencional. Limitación explícita: "dado el diseño retrospectivo y no aleatorizado, se requiere confirmación prospectiva"; no obstante, los autores señalan que este adjunto simple y reproducible "muestra utilidad clínica" en fracturas cerradas manejadas con protocolos estandarizados de placa lateral.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 2 — HOT: PARALYTIC FOOT RECONSTRUCTION 500 PATIENTS -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">2</div>
+      <div>
+        <div class="paper-title">Functional Reconstruction of Paralytic Foot Deformities Using Tendon Transfer and Sequential Soft-Tissue Release Techniques: A Retrospective Case Series of 500 Patients</div>
+        <div class="paper-meta">
+          <strong>Khan</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 19 noviembre 2026
+          <span class="evidence-pill">Nivel IV — Serie de casos retrospectiva, n=500 pacientes</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43057663/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Deformidades paralíticas del pie · Transferencia tendinosa</span>
+      <span class="tag">Liberación secuencial de tejidos blandos · n=500</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión retrospectiva de 500 pacientes consecutivos (6-50 años) con deformidades paralíticas del pie de causa neurológica, tratados entre enero de 2020 y diciembre de 2025, con ausencia de dorsiflexión, función conservada del tendón donante y ausencia de artrosis de tobillo. Las deformidades flexibles se trataron con transferencia del tendón tibial posterior (n=320), transferencia de peroneo largo y corto (n=28), o transferencia tendinosa triple para parálisis de origen espinal (n=12); los pacientes con equinovaro rígido (n=140) fueron sometidos a liberación secuencial de tejidos blandos (tibial posterior y flexor largo de los dedos, alargamiento de Aquiles cuando estaba indicado, capsulotomía posterior de tobillo, liberación capsular subastragalina selectiva, tenotomía selectiva del flexor largo del hallux) más reconstrucción con transferencia tendinosa. Seguimiento medio de 18 meses (rango 6-36). <strong>Hallazgo principal:</strong> en los grupos de pie caído flexible, el AOFAS medio mejoró de 32 preoperatorio a 90 posoperatorio, y en la parálisis de origen espinal con transferencia triple, de 32 a 77; en la reconstrucción por equinovaro rígido, el puntaje mejoró de 20 a 70. Se logró un pie plantígrado en todos los pacientes; 4 pacientes con deformidad rígida requirieron una osteotomía en cuña secundaria para lograrlo. Las complicaciones incluyeron un caso de cicatrización retardada y un caso de infección posoperatoria que requirió desbridamiento, sin fallas de transferencia ni recidivas clínicamente significativas que requirieran revisión.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según el autor, la transferencia tendinosa combinada con liberación secuencial selectiva de tejidos blandos ofrece una corrección confiable de las deformidades paralíticas del pie evitando la artrodesis y preservando la función de la extremidad; en pacientes apropiadamente seleccionados, este abordaje "puede lograr un pie plantígrado funcional y servir como alternativa que preserva las articulaciones frente a la artrodesis primaria". Se trata de evidencia Nivel IV, sin grupo control.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 3 — NEW: GASTROCNEMIUS RECESSION PLANTAR FASCIITIS -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">3</div>
+      <div>
+        <div class="paper-title">Clinical Outcomes After Proximal Medial Gastrocnemius Recession and Stretching in 151 Patients With Chronic Plantar Fasciitis: A Prospective Cohort Study With 2-Year Follow-Up</div>
+        <div class="paper-meta">
+          <strong>Riiser, Fjellheim, Skot-Hansen, Molund</strong><br>
+          Foot &amp; Ankle International (FAI) · 18 noviembre 2026
+          <span class="evidence-pill">Nivel IV — Cohorte prospectiva de un solo brazo, n=151, seguimiento 2 años</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43046888/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Fascitis plantar crónica · Recesión proximal medial del gastrocnemio</span>
+      <span class="tag">Seguimiento 2 años · n=151</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Cohorte prospectiva de un solo brazo, unicéntrica, en 151 pacientes (edad media 48.4±11.1 años; duración mediana de síntomas 24 meses [RIC 17-60]) con fascitis plantar crónica y acortamiento del gastrocnemio (test de Silfverskiöld positivo), con síntomas ≥12 meses y fracaso de tratamiento no quirúrgico que incluyó al menos 3 meses de estiramiento de pantorrilla, tratados con recesión proximal medial del gastrocnemio (RPMG) y estiramiento posoperatorio, con seguimiento a 2 años mediante MOxFQ, EVA, EQ-5D-5L y dorsiflexión pasiva. <strong>Hallazgo principal:</strong> el MOxFQ total mediano mejoró de 64.1 (RIC 54.7-70.3) a 15.6 (RIC 3.1-43.8) a los 2 años (p&lt;.001; estimación de Hodges-Lehmann -38.3 puntos; IC95% -42.2 a -34.4). La EVA disminuyó de 7 (RIC 6-8) a 1 (RIC 0-4; p&lt;.001), y el EQ-5D-5L aumentó de 0.61 a 0.88 (p&lt;.001). Se registraron 2 infecciones superficiales (1.3%) y 2 casos de neuritis sural (1.3%). La dorsiflexión aumentó de 0.3°±5.0° a 4.3°±5.3° a las 12 semanas (p&lt;.001), pero con los números disponibles no se detectó diferencia significativa respecto al basal a los 2 años (0.2°±8.2°; p=.98).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, el estudio demostró mejorías sustanciales en los desenlaces reportados por el paciente —específicos del pie y de salud general— en todos los puntos posoperatorios evaluados frente al basal, con una frecuencia de complicaciones baja. El empleo, la mayor escolaridad y los síntomas unilaterales se asociaron exploratoriamente a mejores resultados a 2 años, "pero estos hallazgos requieren confirmación". Limitación explícita: "debido al diseño de un solo brazo, las mejorías observadas no pueden atribuirse únicamente a la RPMG".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 4 — NEW: ANKLE DISTRACTION ARTHROPLASTY SYSTEMATIC REVIEW -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">4</div>
+      <div>
+        <div class="paper-title">Clinical Outcomes and Complications from Ankle Distraction Arthroplasty: A Systematic Review</div>
+        <div class="paper-meta">
+          <strong>Encinas, Kiriluk, Meyer, Jackson, Shaath, Gonzalez</strong><br>
+          Journal of the American Academy of Orthopaedic Surgeons (JAAOS) · 24 noviembre 2026
+          <span class="evidence-pill">Revisión sistemática PRISMA — 23 estudios, n=1.086 pacientes, seguimiento medio 36.3 meses</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43076381/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Artrosis de tobillo · Artroplastia de distracción de tobillo</span>
+      <span class="tag">Revisión sistemática · n=1.086</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión sistemática siguiendo el protocolo PRISMA y las guías del Manual Cochrane, con búsqueda en PubMed, EMBASE y Cochrane Library por dos autores independientes, que incluyó estudios con desenlaces clínicos y complicaciones tras artroplastia de distracción de tobillo (ADT) para artrosis de tobillo. Se incluyeron 23 estudios con 1.086 pacientes (edad media 44.3 años; IMC medio 28 kg/m²), con seguimiento medio de 36.3 meses. <strong>Hallazgo principal:</strong> mejoría significativa del AOFAS medio (49 a 76.9; p=.00001), de la EVA (6.7 a 2.6; p=.0001) y del ancho del espacio articular (1.68 a 3.1 mm; p=.01) al seguimiento final. La tasa de complicaciones fue de 32.3%, compuesta mayoritariamente por infecciones superficiales de los clavos (29.9%). La tasa de conversión a artroplastia o artrodesis de tobillo fue de 11.72%, y el retorno a pabellón por complicaciones de la cirugía inicial fue de 2.5%.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la artroplastia de distracción de tobillo "parece ser una estrategia quirúrgica alternativa segura y eficaz" para pacientes con artrosis de tobillo dolorosa, con mejorías notables en AOFAS, EVA y espacio articular, y baja tasa de conversión a artroplastia/artrodesis o de retorno a pabellón. Limitación explícita: "se requieren más estudios en forma de ensayos controlados aleatorizados" que comparen prospectivamente artrodesis vs. artroplastia vs. ADT en artrosis severa de tobillo.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 5 — NEW: OFFSET-V VS SCARF HALLUX VALGUS SWEFOOT -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">5</div>
+      <div>
+        <div class="paper-title">Patient-Reported Outcomes After Primary Offset-V Versus Scarf Osteotomy for Hallux Valgus: A Register-Based Two-Year Follow-Up</div>
+        <div class="paper-meta">
+          <strong>Silfverdal, Brokopp, Cöster, Brodén</strong><br>
+          Foot &amp; Ankle Surgery · 13 noviembre 2026
+          <span class="evidence-pill">Registro nacional sueco Swefoot — n=2.400 procedimientos (2.064 offset-V, 336 scarf), seguimiento 2 años</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43045544/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Hallux valgus · Osteotomía offset-V vs. scarf</span>
+      <span class="tag">Registro Swefoot · n=2.400</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Análisis de datos prospectivamente recolectados del Registro Sueco de Cirugía de Pie y Tobillo (Swefoot), que incluyó pacientes sometidos a osteotomía offset-V o scarf entre 2014 y 2024 para hallux valgus moderado a severo, con desenlaces SEFAS y EQ-5D-3L al inicio y a 1 y 2 años. <strong>Hallazgo principal:</strong> se incluyeron 2.400 procedimientos (2.064 offset-V, 336 scarf). Al año, el SEFAS mejoró 8.8 y 8.4 puntos respectivamente, con mejorías similares a los 2 años; el EQ-5D-3L también mejoró en ambos grupos, sin diferencias significativas entre grupos en la mejoría. La liberación lateral fue más frecuente con la osteotomía scarf, y el tiempo operatorio fue menor con offset-V que con scarf.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, tanto la osteotomía offset-V como la scarf proporcionaron mejorías clínicamente significativas y comparables reportadas por el paciente hasta los 2 años posoperatorios, y la offset-V "logró resultados comparables a pesar de tiempos operatorios más cortos". Los autores señalan que la evidencia comparativa entre ambas técnicas "permanece limitada" previo a este registro.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 6 — NEW: FIBULAR SHORTENING OSTEOTOMY TAA VARUS -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">6</div>
+      <div>
+        <div class="paper-title">Adjunctive Fibular Shortening Osteotomy During Total Ankle Arthroplasty for Severe Varus Ankle Osteoarthritis: A Retrospective Case Series</div>
+        <div class="paper-meta">
+          <strong>Kim, Chun, Cho, Won, Lee, Lee, Yi</strong><br>
+          Orthopedics · 23 noviembre 2026
+          <span class="evidence-pill">Nivel IV — Serie de casos retrospectiva, n=4 tobillos (de 320 ATT en 10 años)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43076397/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Artrosis de tobillo en varo severo · Osteotomía de acortamiento fibular</span>
+      <span class="tag">Artroplastia total de tobillo · n=4</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión retrospectiva de 4 pacientes sometidos a osteotomía de acortamiento fibular adyuvante durante artroplastia total de tobillo (ATT), identificados entre 320 ATT realizadas en 10 años, en quienes el balance intraoperatorio estándar no logró restaurar una reducción talar estable ni un espacio lateral adecuado. Los 4 tobillos presentaban varo severo &gt;30° y diferencia del ángulo talocrural preoperatorio &gt;7° respecto al contralateral. <strong>Hallazgo principal:</strong> el acortamiento fibular medio fue de 8.2±0.9 mm. La diferencia del ángulo talocrural mejoró de 9.2°±1.3° preoperatorio a 0.6°±0.3° posoperatorio. La unión fibular ocurrió en todos los casos a una media de ~20 semanas. El AOFAS medio mejoró de 38.8±3.0 a 54.2±1.7, y el SF-36 medio de 26.5±1.9 a 42.2±3.1. No se observó falla de fijación ni inestabilidad gruesa recurrente.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la osteotomía de acortamiento fibular adyuvante "puede considerarse" como opción selectiva de balance intraoperatorio en ATT para artrosis de tobillo en varo severo, cuando persiste impingement e inestabilidad lateral residual tras la preparación ósea y el balance de tejidos blandos estándar. Limitación explícita: "se requieren estudios más amplios con desenlaces reportados por el paciente validados y seguimiento más prolongado para definir sus indicaciones y durabilidad"; la serie incluye solo 4 casos altamente seleccionados.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 7 — NEW: MIS DOUBLE-ROW SPEEDBRIDGE ACHILLES -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">7</div>
+      <div>
+        <div class="paper-title">Minimally Invasive Surgery for Insertional Achilles Tendinopathy Using a Double-Row SpeedBridge Repair with Rip-Stop Augmentation</div>
+        <div class="paper-meta">
+          <strong>Hoge, Cavendish, Moews, Martin</strong><br>
+          JBJS Essential Surgical Techniques · 25 noviembre 2026
+          <span class="evidence-pill">Artículo técnico-quirúrgico en video, con datos de serie propia n=61 pacientes</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43061141/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Tendinopatía insercional de Aquiles · Reparación SpeedBridge de doble hilera MIS</span>
+      <span class="tag">Aumento rip-stop · n=61</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Artículo técnico-quirúrgico en video que describe una técnica de cirugía mínimamente invasiva (MIS) con reparación tipo SpeedBridge de doble hilera y aumento rip-stop (Arthrex) para tendinopatía insercional de Aquiles (TIA), indicada tras el fracaso del tratamiento no quirúrgico. Se realiza mediante 4 incisiones pequeñas (2 distales, 2 proximales): se reseca la deformidad de Haglund y/o el entesofito con una fresa MIS a través de los portales distales, se desinserta parcialmente el tercio central del tendón y se repara con anclajes proximales y distales, generando una sutura rip-stop con tensionamiento progresivo. <strong>Resultados reportados por los autores:</strong> en su serie de 61 pacientes con esta reparación de doble hilera, el Foot and Ankle Disability Index mejoró de una media de 56.3 preoperatorio a 98.62 a los 12 meses, y la EVA de dolor de 7.25 a 0.47; no hubo rupturas posoperatorias a un seguimiento medio de 12.5 meses. Once pacientes presentaron complicaciones menores dentro de los 3 meses, incluyendo 6 con hipoestesia central sobre el tendón de Aquiles.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, esta técnica MIS con reparación de doble hilera y aumento rip-stop "produce menos complicaciones de herida, menos dolor, inicio más rápido de los protocolos de rehabilitación y retorno más rápido al deporte" comparada con técnicas más invasivas, y el aumento rip-stop "mejora la fuerza mecánica dinámica y mitiga el desgarro de la sutura a través del tendón". Los autores destacan como factor clave la adecuada selección de pacientes (TIA crónica con deformidad de Haglund y/o entesofito).</p>
+    </div>
+  </div>
+
+  <!-- PAPER 8 — NEW: MIS DISTAL METATARSAL OSTEOTOMY SCREW DESIGN -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">8</div>
+      <div>
+        <div class="paper-title">Minimally Invasive Distal Metatarsal Osteotomy: Does Screw Design, Number, and Position Matter?</div>
+        <div class="paper-meta">
+          <strong>Khazaal, Helwig, Thai, Ali, Anteyi, Siddiqui</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 23 noviembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte retrospectiva, n=221 pacientes (273 pies)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43072601/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Hallux valgus · Osteotomía metatarsal distal mínimamente invasiva (MIDMO)</span>
+      <span class="tag">Diseño de tornillos · n=221</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Cohorte retrospectiva de 221 pacientes (273 pies) sometidos a corrección de hallux valgus con osteotomía metatarsal distal mínimamente invasiva (MIDMO) entre enero de 2019 y marzo de 2025, que examinó la asociación entre número y diseño de tornillos y tiempo hasta la primera unión radiográfica, y exploró correlaciones entre posición del tornillo, tiempo de unión y complicaciones posoperatorias. <strong>Hallazgo principal:</strong> el tiempo hasta la unión no difirió según el número de tornillos (diferencia -1.38 semanas; IC95% -4.42 a 1.66; p=.372). Los tornillos de compresión se asociaron a menor tiempo hasta la unión que los no compresivos (diferencia -5.01 semanas; IC95% -8.48 a -1.54; p=.005), incluso en el análisis multivariable (p=.012), pero esta asociación no se mantuvo tras ajustar por año calendario (p=.163). Mayor distancia entre la osteotomía y el tornillo proximal se correlacionó con mayor tiempo de unión (ρ=0.266; p&lt;.001), mientras que mayor distancia entre la cabeza del tornillo y la primera articulación tarsometatarsiana se correlacionó con menor tiempo de unión (ρ=-0.314; p&lt;.001). La irritación y el retiro de material fueron más frecuentes con 2 tornillos frente a 1 (13% vs. 1%; p=.002; y 12% vs. 1%; p=.004) y con construcciones de compresión frente a no compresión (16% vs. 2%; p&lt;.001; y 15% vs. 2%; p=.001).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, las tasas de infección no difirieron significativamente entre grupos. Los tornillos de compresión se asociaron a una unión más temprana, aunque esta asociación se atenuó tras ajustar por año calendario; la posición del tornillo se correlacionó con el tiempo de unión, mientras que los tornillos adicionales y de compresión se asociaron a mayores tasas de complicaciones de material de osteosíntesis, según los propios datos del estudio.</p>
+    </div>
+  </div>
+
+  <div class="section-label">También publicado esta semana</div>
+  <div class="others">
+    <ul>
+      <li><strong>Karas, Garibaldi, Harrington, Morales, Lan, Demetracopoulos, Ellis</strong> Revisión retrospectiva de 134 ATT primarias (87 componentes talares chamfer-cut, 47 flat-cut) con seguimiento medio de 35.5 meses: la formación de quistes periprotésicos ocurrió en 36.8% (chamfer) vs. 40.4% (flat) (RR 1.10; IC95% 0.71-1.71; p=.678), y la subsidencia del componente talar en 2.3% vs. 8.5% (RR 3.70; IC95% 0.70-19.47; p=.097); la supervivencia libre de reoperación fue similar (p=.9), mientras que la supervivencia libre de revisión fue menor en el grupo flat-cut (p=.03), basada en 6 revisiones; los autores señalan que "la diferencia en revisión debe interpretarse con cautela dado el número limitado de eventos" — <em>Foot Ankle Surg</em>, 18 nov (DOI: 10.1016/j.fas.2026.11.006)</li>
+      <li><strong>Narowitz, Smith, Batista</strong> Estudio cadavérico en 7 pares pareados de extremidades inferiores que comparó la reparación insercional de Aquiles con anclaje de sutura de doble hilera (DRSA) con y sin aumento con un implante bioinductivo reforzado (RBI): el aumento con RBI redujo significativamente la deformación cíclica (creep) (2.9±0.8 mm vs. 3.9±1.1 mm; p=.02) y aumentó la carga máxima hasta la falla (436.1±122.9 N vs. 306.9±96.6 N; p=.01) frente al control sin aumento — <em>J Foot Ankle Surg</em>, 25 nov (DOI: 10.1053/j.jfas.2026.11.008)</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Disrupción · Aplicación clínica · Glosario</div>
+
+  <div class="section-card">
+    <div class="section-card-title red"><span>⚠️</span> DISRUPCIÓN — Hallazgos que Modifican el Manejo Estándar</div>
+    <div class="section-card-body">
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — El Avance Fasciocutáneo Profiláctico Reduce las Complicaciones de Herida en Fracturas de Tobillo Geriátricas</div>
+        <p>Ruiz-Riquelme et al. (FAI, n=180 pacientes geriátricos) muestran que el avance fasciocutáneo profiláctico añadido al cierre convencional en la fijación con placa de fracturas de tobillo inestables se asoció a una reducción significativa de las complicaciones totales de herida (6.7% vs. 23.3%; p=.0065), con una reducción del 77% en las odds ajustadas (OR ajustado=0.20; IC95% 0.06-0.63; p=.006).</p>
+        <div class="verdict">Veredicto (según los datos del estudio): los propios autores reconocen que, dado el diseño retrospectivo y no aleatorizado, "se requiere confirmación prospectiva"; sin embargo, describen este adjunto como "simple, reproducible" y de "utilidad clínica" en fracturas cerradas con protocolos estandarizados de placa lateral — hallazgo de interés local, dado que el estudio proviene de un centro chileno (Hospital Clínico La Florida, Santiago).</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — La Transferencia Tendinosa Evita la Artrodesis en Deformidades Paralíticas del Pie, Incluso en Equinovaro Rígido</div>
+        <p>Khan (JFAS, serie retrospectiva n=500) muestra que la transferencia tendinosa combinada con liberación secuencial selectiva de tejidos blandos logró un pie plantígrado en el 100% de los pacientes, con mejoría del AOFAS de 32 a 90 (pie caído flexible) y de 20 a 70 (equinovaro rígido), sin fallas de transferencia ni recidivas que requirieran revisión durante un seguimiento medio de 18 meses.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): según el autor, este abordaje "puede lograr un pie plantígrado funcional y servir como alternativa que preserva las articulaciones frente a la artrodesis primaria" en pacientes apropiadamente seleccionados; se trata de evidencia Nivel IV (serie de casos sin grupo control), por lo que la generalización debe ser cautelosa.</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — La Artroplastia de Distracción de Tobillo se Consolida como Alternativa a la Artrodesis/Artroplastia en Artrosis Severa</div>
+        <p>Encinas et al. (JAAOS, revisión sistemática de 23 estudios, n=1.086) muestran mejorías significativas en AOFAS (49 a 76.9), EVA (6.7 a 2.6) y ancho del espacio articular (1.68 a 3.1 mm) tras artroplastia de distracción de tobillo, con una tasa de conversión a artroplastia o artrodesis de 11.72% y una tasa de complicaciones de 32.3% (mayoritariamente infecciones superficiales de clavos, 29.9%).</p>
+        <div class="verdict">Veredicto (según los datos del estudio): los autores concluyen que la ADT "parece ser una estrategia segura y eficaz", pero señalan explícitamente que "se requieren ensayos controlados aleatorizados" que comparen prospectivamente artrodesis vs. artroplastia vs. ADT en artrosis severa de tobillo antes de establecer su lugar definitivo en el algoritmo terapéutico.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title green"><span>🏥</span> APLICACIÓN CLÍNICA — Centro Trauma Ñuble</div>
+    <div class="section-card-body">
+      <div class="app-grid">
+        <div class="app-item">
+          <h4>Avance Fasciocutáneo en Fracturas de Tobillo Geriátricas — Lo que Muestra el Estudio</h4>
+          <p>Ruiz-Riquelme et al. (FAI, n=180) muestran que añadir un avance fasciocutáneo profiláctico sin tensión al cierre convencional en la fijación con placa lateral de fracturas de tobillo inestables en pacientes ≥60 años redujo las complicaciones totales de herida de 23.3% a 6.7% (p=.0065), con una reducción del 77% en las odds ajustadas de complicación.</p>
+        </div>
+        <div class="app-item">
+          <h4>Reconstrucción de Deformidades Paralíticas del Pie — Lo que Muestra el Estudio</h4>
+          <p>Khan (JFAS, n=500) muestra que la transferencia tendinosa (tibial posterior, peroneos, o transferencia triple) combinada con liberación secuencial de tejidos blandos en deformidades rígidas logró un pie plantígrado funcional en el 100% de los pacientes, evitando la artrodesis primaria en pacientes seleccionados con dorsiflexión ausente pero función del tendón donante conservada.</p>
+        </div>
+        <div class="app-item">
+          <h4>Artroplastia de Distracción de Tobillo — Lo que Muestra el Estudio</h4>
+          <p>Encinas et al. (JAAOS, revisión sistemática n=1.086) muestran mejorías significativas en dolor (EVA 6.7→2.6), función (AOFAS 49→76.9) y espacio articular (1.68→3.1 mm) tras artroplastia de distracción de tobillo, con una tasa de conversión a artroplastia/artrodesis de 11.72% a un seguimiento medio de 36.3 meses.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title purple"><span>📚</span> GLOSARIO TÉCNICO</div>
+    <div class="section-card-body">
+      <div class="glos-grid">
+        <div class="glos-item">
+          <div class="glos-term">Avance Fasciocutáneo (Fasciocutaneous Advancement)</div>
+          <div class="glos-def">Maniobra quirúrgica de movilización tensión-libre del tejido fasciocutáneo adyacente a la incisión, destinada a mejorar la cobertura y reducir la tensión sobre el cierre. Ruiz-Riquelme et al. (FAI 2026) la evaluaron como medida profiláctica adicional al cierre convencional en la fijación con placa de fracturas de tobillo en pacientes geriátricos.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Transferencia Tendinosa con Liberación Secuencial de Tejidos Blandos</div>
+          <div class="glos-def">Estrategia reconstructiva que combina la transferencia de un tendón funcionante (p. ej., tibial posterior) con liberación escalonada de estructuras capsulares y tendinosas retraídas (cápsula posterior de tobillo, subastragalina, flexor largo del hallux), buscando corregir deformidades rígidas sin sacrificar la movilidad articular mediante artrodesis. Khan (JFAS 2026) la aplicó en 500 pacientes con deformidades paralíticas del pie.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Artroplastia de Distracción de Tobillo (Ankle Distraction Arthroplasty)</div>
+          <div class="glos-def">Procedimiento que utiliza un fijador externo para distraer la articulación tibiotalar, buscando promover la regeneración del cartílago y el alivio del dolor en la artrosis de tobillo, como alternativa a la artrodesis o artroplastia total. Encinas et al. (JAAOS 2026) la evaluaron en una revisión sistemática de 23 estudios con 1.086 pacientes.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Osteotomía de Acortamiento Fibular Adyuvante</div>
+          <div class="glos-def">Técnica de balance intraoperatorio que acorta el peroné durante la artroplastia total de tobillo para corregir el impingement del canal lateral y facilitar una reducción talar estable, cuando el balance óseo y de tejidos blandos estándar resulta insuficiente en deformidades en varo severas. Kim et al. (Orthopedics 2026) la describieron en una serie de 4 tobillos con varo &gt;30°.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Semana 40 | Dr. Eduardo Otero — Centro Trauma Ñuble | Período: 10 – 26 de noviembre, 2026<br>
+  Fuentes: Foot &amp; Ankle International (FAI) · Journal of Foot &amp; Ankle Surgery (JFAS) · Foot &amp; Ankle Surgery · J Am Acad Orthop Surg (JAAOS) · Orthopedics · JBJS Essential Surgical Techniques<br>
+  <em>Análisis académico crítico de uso interno. Contenido derivado exclusivamente de los abstracts originales de PubMed (pubmed.ncbi.nlm.nih.gov).</em>
+</div>
+
+</body>
+</html>
