@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana 41 — Actualización T&P 2026</title>
+<style>
+  :root{--navy:#0f2a4a;--teal:#1a7f8e;--green:#1e7c4b;--red:#c0392b;--gray:#f5f7fa;--text:#1a1a2e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:var(--text);}
+  .header{background:linear-gradient(135deg,var(--navy) 0%,#1a4a72 100%);color:white;padding:40px 48px 32px;border-bottom:4px solid var(--teal);}
+  .back{display:block;color:rgba(255,255,255,0.7);font-size:0.82rem;margin-bottom:16px;text-decoration:none;}
+  .back:hover{color:white;}
+  .header h1{font-size:1.9rem;font-weight:700;}
+  .header .sub{font-size:0.95rem;opacity:0.75;margin-top:6px;}
+  .header .meta{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;}
+  .meta-item{font-size:0.8rem;opacity:0.8;}
+  .badge-current{display:inline-block;background:#e74c3c;color:white;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:12px;margin-left:14px;vertical-align:middle;letter-spacing:0.5px;}
+  .container{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+  .section-label{font-size:0.73rem;text-transform:uppercase;font-weight:700;color:#888;letter-spacing:1px;margin-bottom:14px;margin-top:36px;}
+  .evidence-pill{display:inline-block;background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:2px 9px;font-size:0.72rem;font-weight:700;color:#e65100;margin-left:8px;}
+  .evidence-pill.rct{background:#e8f4ec;border-color:#a8d8b8;color:#145a32;}
+  .paper{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);padding:28px 32px;margin-bottom:20px;border-left:5px solid var(--teal);}
+  .paper.hot{border-left-color:var(--red);}
+  .paper.gold{border-left-color:#d4a017;box-shadow:0 2px 18px rgba(212,160,23,0.18);}
+  .paper-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+  .paper-num{background:var(--navy);color:white;border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;margin-top:2px;}
+  .paper-num.gold{background:#d4a017;}
+  .paper-title{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.45;}
+  .paper-meta{font-size:0.78rem;color:#777;margin-top:5px;line-height:1.7;}
+  .paper-meta strong{color:#555;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;}
+  .tag{background:var(--gray);border:1px solid #dce3ec;border-radius:8px;padding:3px 10px;font-size:0.70rem;color:#555;}
+  .tag.hot{background:#fdecea;border-color:#e8b4b4;color:var(--red);font-weight:700;}
+  .tag.new{background:#e6f4ec;border-color:#a8dab8;color:var(--green);font-weight:700;}
+  .tag.rct{background:#fff8e1;border-color:#ffe082;color:#7d5a00;font-weight:700;}
+  .divider{height:1px;background:#eef2f7;margin:6px 0 16px;}
+  .block{margin-top:14px;}
+  .block h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;color:#888;font-weight:700;margin-bottom:7px;}
+  .block p{font-size:0.90rem;line-height:1.65;color:#2a2a3e;}
+  .impacto{background:linear-gradient(135deg,#e8f4fd,#d8edf8);border-radius:10px;padding:14px 18px;margin-top:14px;}
+  .impacto h4{font-size:0.78rem;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:7px;letter-spacing:0.5px;}
+  .impacto p{font-size:0.88rem;line-height:1.6;color:#0e4050;}
+  .rct-box{background:linear-gradient(135deg,#fffde7,#fff8e1);border:1.5px solid #ffe082;border-radius:10px;padding:12px 18px;margin-bottom:14px;}
+  .rct-box p{font-size:0.84rem;color:#4a3800;font-weight:600;line-height:1.5;}
+  .others{background:white;border-radius:12px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,0.06);font-size:0.84rem;line-height:1.9;color:#444;}
+  .others ul{padding-left:18px;}
+  .section-card{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);overflow:hidden;margin-bottom:20px;}
+  .section-card-title{padding:14px 22px;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:10px;color:white;}
+  .section-card-title.red{background:#7b1010;}
+  .section-card-title.green{background:var(--green);}
+  .section-card-title.purple{background:#4a3580;}
+  .section-card-body{padding:16px 22px 22px;}
+  .disrupt-item{background:#fdecea;border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:14px 16px;margin:12px 0;}
+  .disrupt-label{font-size:0.70rem;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:6px;letter-spacing:0.5px;}
+  .disrupt-item p{font-size:0.88rem;line-height:1.6;color:#2a0a0a;}
+  .disrupt-item .verdict{margin-top:8px;font-weight:700;color:#7b1010;font-size:0.84rem;}
+  .app-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .app-item{background:#e6f4ec;border-radius:8px;padding:14px 16px;border-top:3px solid var(--green);}
+  .app-item h4{font-size:0.78rem;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .app-item p{font-size:0.84rem;line-height:1.65;color:#1a3325;}
+  .glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .glos-item{background:#f4f1fc;border-left:3px solid #6c5ce7;border-radius:0 8px 8px 0;padding:12px 14px;}
+  .glos-term{font-weight:700;font-size:0.88rem;color:#3a2570;margin-bottom:4px;}
+  .glos-def{font-size:0.82rem;color:#444;line-height:1.55;}
+  .footer{text-align:center;padding:24px;font-size:0.76rem;color:#888;border-top:1px solid #dce3ec;margin-top:32px;}
+  a{color:var(--teal);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  @media(max-width:768px){.app-grid{grid-template-columns:1fr;}.glos-grid{grid-template-columns:1fr;}.header{padding:24px 20px;}.container{padding:20px 14px;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="back" href="index-typ-2026.html">← Volver al índice</a>
+  <h1>Semana 41 · Actualización T&amp;P 2026 <span class="badge-current">SEMANA ACTUAL</span></h1>
+  <div class="sub">Dr. Eduardo Otero · Cirugía de Tobillo, Pie y Medicina Deportiva</div>
+  <div class="meta">
+    <div class="meta-item">📅 27 de noviembre – 3 de diciembre, 2026</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📄 8 papers seleccionados</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📚 Journal of Bone and Joint Surgery Am (JBJS) · Foot &amp; Ankle International (FAI) · Knee Surg Sports Traumatol Arthrosc (KSSTA) · Foot &amp; Ankle Surgery · Journal of Foot &amp; Ankle Surgery (JFAS) · Foot &amp; Ankle Specialist · Journal of Experimental Orthopaedics (J Exp Orthop)</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-label">Top 8 — seleccionados por impacto clínico y nivel de evidencia</div>
+
+  <!-- PAPER 1 — HOT: GLP-1 RA AND TENDON INJURY 2.4M PATIENTS -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">1</div>
+      <div>
+        <div class="paper-title">Glucagon-Like Peptide-1 (GLP-1) Receptor Agonist Use Is Associated with Increased Odds of Tendon Injury Across Multiple Tendon Groups: A Propensity-Matched Analysis of Over 2.4 Million Patients</div>
+        <div class="paper-meta">
+          <strong>Eischeid, Mian, Parmar, Paradis, McDaniel, Carter, Lederman, Patel</strong><br>
+          Journal of Bone and Joint Surgery Am (JBJS) · 1 diciembre 2026
+          <span class="evidence-pill">Nivel III — Dos cohortes retrospectivas apareadas por propensión (red TriNetX), n=776.649 (DM2) + n=437.075 (obesidad) tras emparejamiento 1:1</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43118249/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Agonistas GLP-1 · Lesión tendínea multi-sitio</span>
+      <span class="tag">Red TriNetX · n=2.4 millones</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Dos análisis de cohorte retrospectivos independientes utilizando la red de investigación federada TriNetX, estratificados según la indicación del agonista del receptor de GLP-1 (GLP-1 RA): diabetes mellitus tipo 2 (DM2) u obesidad sin diabetes. Los pacientes que recibieron un GLP-1 RA fueron apareados 1:1 por propensión según características demográficas, categoría de IMC y comorbilidades relevantes con controles no expuestos. Tras el emparejamiento, quedaron 776.649 usuarios de GLP-1 RA en la cohorte de DM2 y 437.075 en la cohorte de obesidad. Se identificó mediante códigos CIE-10 la primera lesión del tendón isquiotibial, cuádriceps, tríceps, bíceps, Aquiles, pectoral mayor y manguito rotador a 1 y 2 años de seguimiento. <strong>Hallazgo principal:</strong> en la cohorte de DM2, los usuarios de GLP-1 RA presentaron mayores odds de lesión tendínea respecto a los controles en los 7 grupos tendinosos tanto a 1 como a 2 años (p≤0.034 en todos los casos); el tendón isquiotibial mostró el mayor incremento de odds (OR a 1 año=1.76; OR a 2 años=1.61; p&lt;0.001 para ambos) y el manguito rotador presentó la mayor incidencia de lesión (1.53% en usuarios de GLP-1 RA vs. 1.14% en controles a 2 años; OR=1.35; p&lt;0.001). En la cohorte de obesidad, solo el isquiotibial, el bíceps y el manguito rotador mostraron asociación significativa al año (OR=1.34, 1.26 y 1.09, respectivamente; p≤0.006), y solo el isquiotibial y el bíceps mantuvieron asociación significativa a los 2 años; en los demás tendones las asociaciones no fueron significativas en ningún punto temporal.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, el uso de GLP-1 RA se asoció a mayores odds de lesión tendínea en múltiples sitios anatómicos, con una asociación más fuerte y consistente en la cohorte de DM2 (significativa en los 7 grupos tendinosos en ambos puntos temporales) que en la cohorte de obesidad (significativa solo en 3 de 7 grupos al año y 2 de 7 a los 2 años). Los propios autores señalan que "el efecto observado en el grupo con DM2 podría reflejar una contribución de la tendinopatía relacionada con la diabetes más que un efecto aislado del GLP-1 RA". Nivel de evidencia III (terapéutico).</p>
+    </div>
+  </div>
+
+  <!-- PAPER 2 — HOT: MINI-OPEN ACHILLES REPAIR WITH/WITHOUT SUTURE ANCHORS (CHILE) -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">2</div>
+      <div>
+        <div class="paper-title">Mini-open Achilles Tendon Repair With or Without Suture Anchors: A Biomechanical and Ultrasonographic Comparative Study</div>
+        <div class="paper-meta">
+          <strong>Wagner, Whipple, Molina, Muñoz, Poblete, Escudero, Guzmán-Venegas, Wagner</strong><br>
+          Foot &amp; Ankle International (FAI) · 28 noviembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte retrospectiva con evaluación transversal prospectiva, n=24 (11 sin ancla, 13 con ancla de sutura), seguimiento medio 30 meses</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43106150/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Reparación mini-open de Aquiles · Anclas de sutura</span>
+      <span class="tag">Torque isométrico · n=24</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Cohorte retrospectiva con una evaluación transversal prospectiva planificada, en 24 pacientes con rotura aguda de Aquiles evaluados a un seguimiento medio de 30 meses. Se realizó un procedimiento mini-open tipo Dresden modificado, reinsertando el extremo distal con sutura en 11 pacientes (grupo sin ancla) y con anclas de sutura en 13 pacientes (grupo con ancla); cada paciente fue su propio control, comparando la pierna operada con la sana, con un protocolo posoperatorio idéntico en ambos grupos. Se compararon el torque isométrico máximo de flexión plantar y el índice torque/peso como variables primarias, además de las escalas ATRS, LEFS y VISA-Ach, y características clínicas y ecográficas. <strong>Hallazgo principal:</strong> la pierna operada mostró mayor longitud tendínea y ángulo de pennación del fascículo muscular en reposo, y menor perímetro de la pierna, longitud del fascículo muscular, ángulo de reposo del tendón de Aquiles, test de elevación del talón y torque isométrico de flexión plantar. Al comparar las diferencias entre la pierna operada y la sana entre ambos grupos, el torque isométrico máximo de flexión plantar y el índice torque/peso mostraron una tendencia clara a favor del grupo sin ancla. Con los números disponibles, no se detectó diferencia significativa en las escalas ATRS (p=.89), LEFS (p=.65) ni VISA-Ach (p=.29).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores (grupo de la Universidad del Desarrollo – Clínica Alemana de Santiago, Chile), las variables de torque de flexión plantar mostraron déficits menores en el lado operado en el grupo sin anclas que en el grupo con anclas, por lo que recomiendan "precaución al usar anclas de sutura metálicas con una reparación mini-open tipo Dresden modificada" en pacientes físicamente activos no deportistas con rotura aguda de Aquiles. Los propios autores señalan que "se necesitan estudios más amplios con distintos métodos de fijación" antes de recomendar en contra o a favor de un abordaje específico. Hallazgo de interés local, dado que el estudio proviene de un centro chileno.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 3 — NEW: AMIC VS MOSAICPLASTY OCL TALUS -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">3</div>
+      <div>
+        <div class="paper-title">Arthroscopic Autologous Matrix-Induced Chondrogenesis and All-Arthroscopic Mosaicplasty for Osteochondral Lesions of the Talus: A Retrospective Comparative Cohort Study of Mid-Term Clinical and Radiological Outcomes</div>
+        <div class="paper-meta">
+          <strong>Ulku, Eser, Ozturk, Bayram, Kocaoglu</strong><br>
+          Knee Surgery, Sports Traumatology, Arthroscopy (KSSTA) · 30 noviembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte comparativa retrospectiva, n=67 (36 AMIC artroscópico, 31 mosaicplastia totalmente artroscópica), seguimiento medio 76.1 meses</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43111892/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Lesión osteocondral del talo · AMIC vs. mosaicplastia artroscópica</span>
+      <span class="tag">MOCART 2.0 · n=67</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Cohorte comparativa retrospectiva en adultos de 18 a 65 años con lesiones sintomáticas del domo talar Berndt y Harty grado III/IV refractarias a tratamiento conservador, tratados entre 2012 y 2022 mediante condrogénesis inducida por matriz autóloga (AMIC) artroscópica o mosaicplastia totalmente artroscópica, sin osteotomía maleolar en ningún grupo. Se evaluaron la escala visual analógica (EVA) y el AOFAS Ankle-Hindfoot pre y posoperatorios, y la reparación cartilaginosa mediante el score MOCART 2.0 de tobillo, con ANCOVA ajustado por duración de seguimiento, volumen de la lesión y puntajes basales. De 82 pacientes identificados, 15 fueron excluidos, quedando 67 (36 AMIC y 31 mosaicplastia) con seguimiento medio de 76.1±20.7 meses. <strong>Hallazgo principal:</strong> ambos grupos mejoraron en EVA y AOFAS (p&lt;0.001 en ambos), sin evidencia de diferencia entre grupos tras el ajuste (EVA -0.15; IC95% -0.48 a 0.19; AOFAS -0.41; IC95% -1.47 a 0.65). Los puntajes MOCART fueron mayores tras mosaicplastia (medias ajustadas 66.02 vs. 62.04; diferencia 3.98 puntos; IC95% 0.75-7.21; p=0.017); un análisis exploratorio sugirió que esta diferencia aumentaba con el volumen de la lesión. Ocurrieron 3 complicaciones (AMIC 1/36; mosaicplastia 2/31), sin revisiones ni fallas.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, ambas técnicas se asociaron a una mejoría clínica sustancial a mediano plazo, sin diferencia clara entre grupos en EVA o AOFAS. La mosaicplastia se asoció a mayores puntajes MOCART, pero los propios autores señalan que "la relevancia clínica de esta diferencia radiológica y su relación con el volumen de la lesión permanecen incierta y exploratoria".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 4 — NEW: ACHILLES INSERTIONAL VS MID-SUBSTANCE COMPLICATIONS -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">4</div>
+      <div>
+        <div class="paper-title">Complications after Operative Repair of Acute Insertional vs Mid-substance Achilles Tendon Ruptures: A Retrospective Cohort Study</div>
+        <div class="paper-meta">
+          <strong>Schacht, Eaton, Smith, Wright, Ventresca, Davis, Gonzalez, Jackson</strong><br>
+          Foot &amp; Ankle International (FAI) · 30 noviembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte retrospectiva, n=356 (298 rupturas de porción media, 58 insercionales)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43109745/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Rotura de Aquiles insercional vs. porción media · Complicaciones posoperatorias</span>
+      <span class="tag">Regresión de Poisson multivariable · n=356</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Cohorte retrospectiva en un único sistema de salud integrado (2016-2024) que incluyó pacientes adultos sometidos a reparación operatoria primaria de roturas de Aquiles de porción media (MS) o insercionales (AI). Las complicaciones se categorizaron según un marco predefinido como cualquier complicación del estudio, complicación menor o complicación mayor; se estimaron razones de riesgo ajustadas mediante regresión de Poisson modificada multivariable, ajustando por edad, sexo, IMC, tabaquismo, diabetes y procedimientos concomitantes. <strong>Hallazgo principal:</strong> se incluyeron 356 pacientes (298 MS, 58 AI); los pacientes con rotura AI eran mayores, con mayor IMC, mayor exposición al tabaco, mayor tiempo hasta la cirugía y más procedimientos concomitantes (p&lt;.001). Las tasas de cualquier complicación del estudio fueron mayores en AI que en MS (41% vs. 19%), así como las complicaciones relacionadas con la herida (21% vs. 4%). En el análisis multivariable, con los números disponibles, no se pudo detectar una asociación independiente significativa entre la localización de la rotura y cualquier complicación del estudio (RR ajustada 0.727; IC95% 0.370-1.431; p=.36), mientras que la edad creciente, el IMC y cualquier procedimiento adicional relacionado con el Aquiles fueron predictores independientes.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, las roturas AI mostraron mayores tasas no ajustadas de complicaciones, particularmente relacionadas con la herida, pero la localización de la rotura no resultó ser un predictor independiente de complicación tras considerar los factores del paciente y la cirugía. Los propios autores concluyen que "los clínicos deberían asesorar a los pacientes en función de la edad, el IMC y la complejidad operatoria, más que de la localización de la rotura por sí sola".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 5 — NEW: PCFD LIGAMENT DEGENERATION MRI -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">5</div>
+      <div>
+        <div class="paper-title">Ligament Degeneration Patterns in Progressive Collapsing Foot Deformity (PCFD): Comparing Magnetic Resonance Findings to PCFD Classes</div>
+        <div class="paper-meta">
+          <strong>Ward, Voellmicke, Colucci, Sofka, Steineman, Ammerman, Zeng, Thompson, Jones, Kim, de Cesar Netto, Ellis</strong><br>
+          Foot &amp; Ankle International (FAI) · 30 noviembre 2026
+          <span class="evidence-pill">Nivel III — Estudio retrospectivo de correlación RM-TC de carga, evaluación independiente por 2 radiólogos musculoesqueléticos</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43109735/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Deformidad progresiva colapsante del pie (PCFD) · Degeneración ligamentosa</span>
+      <span class="tag">RM + TC de carga · Clases A-E</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio que evaluó 7 ligamentos peritalares (ligamento cervical [CL], ligamento interóseo talocalcáneo [ITCL], componente profundo del ligamento deltoideo [dDL], los componentes superomedial, medioplantar oblicuo e inferoplantar longitudinal del complejo del ligamento spring [SL], y el componente tibioespring del deltoideo superficial [TSL]) mediante un sistema de gradación de RM adaptado, evaluados de forma independiente por 2 radiólogos musculoesqueléticos. Mediciones semiautomatizadas desde tomografía computarizada de carga (WBCT) preoperatoria y análisis de mapas de cobertura determinaron la presencia de las clases A a E de deformidad progresiva colapsante del pie (PCFD) según umbrales diagnósticos establecidos; se evaluó la concordancia interobservador con coeficientes kappa ponderados. <strong>Hallazgo principal:</strong> proporciones sustanciales de pacientes mostraron insuficiencia posible a probable del CL (radiólogo 1: 69.7%, radiólogo 2: 71.9%), del ITCL (76.7%/63.3%), del SL superomedial (65.5%/73.3%), del dDL (50.7%/51.4%) y del TSL (55.7%/61.3%). Con los números disponibles, no se detectaron asociaciones para las deformidades de clase A (p&gt;.2) ni clase E (p&gt;.1). La atenuación del SL superomedial no alcanzó significación estadística para la clase B (p=.068; OR=1.92; IC95% 0.95-3.86) ni clase C (p=.067; OR=2.04; IC95% 0.95-4.38), mientras que la atenuación del SL medioplantar se asoció negativamente con la deformidad de clase C (p=.016; OR=0.19; IC95% 0.05-0.73).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, aunque las insuficiencias ligamentosas están frecuentemente involucradas en el PCFD, los patrones degenerativos específicos siguen siendo difíciles de precisar. Las asociaciones entre la atenuación del componente superomedial del complejo spring y la deformidad de clase B (abducción de mediopié/antepié) y clase C (inestabilidad de la columna medial con colapso del arco) "no alcanzaron significación estadística".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 6 — NEW: TAA IN RESIDUAL CLUBFOOT -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">6</div>
+      <div>
+        <div class="paper-title">Total Ankle Arthroplasty in Adults With Residual Clubfoot: Clinical and Radiographic Outcomes Compared to a Matched Control Cohort</div>
+        <div class="paper-meta">
+          <strong>Glick, Day, Schon</strong><br>
+          Foot &amp; Ankle Surgery · 11 noviembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte comparativa retrospectiva con apareamiento por propensión, n=7 tobillos con pie equinovaro residual vs. controles apareados por edad, IMC y sexo</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43109863/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Pie equinovaro residual del adulto · Artroplastia total de tobillo transfibular</span>
+      <span class="tag">Apareamiento por propensión · n=7</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Siete pacientes consecutivos (7 tobillos) con pie equinovaro (clubfoot) residual sometidos a artroplastia total de tobillo (ATT) transfibular fueron comparados con un grupo control con osteoartrosis primaria o postraumática, apareado por propensión según edad, índice de masa corporal (IMC) y sexo, con una proporción variable de controles por caso (de 1:3 a 1:21). Se evaluaron la Ankle Osteoarthritis Scale (AOS), el Short Form-12, la alineación, la reoperación y la supervivencia, en el último cuestionario disponible (para 4 de los 7 pacientes con pie equinovaro). <strong>Hallazgo principal:</strong> el seguimiento mediano fue de 3.3 años (rango 2.2-11.6) en pacientes con pie equinovaro y 4.0 años (rango 1.0-7.3) en controles (p=.823). La AOS mediana fue de 24.7 frente a 21.0 puntos, sin diferencia significativa en ningún desenlace reportado por el paciente (p ajustado &gt; 0.05). Se logró alineación en ambos grupos. Las tasas de reoperación fueron de 42.9% en ambos grupos, sin revisión del implante en ninguno.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la ATT transfibular en pie equinovaro residual del adulto muestra resultados a corto plazo comparables a los de una cohorte degenerativa apareada. Los propios autores señalan que "se necesita un seguimiento prospectivo más prolongado". Serie pequeña (n=7), Nivel III.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 7 — NEW: CT METHOD TALAR INTERNAL ROTATION AND ANKLE OA -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">7</div>
+      <div>
+        <div class="paper-title">A New Computed Tomography-Based Method to Measure the Correlation of Lateral Ankle Instability-Induced Talar Internal Rotation with Ankle Osteoarthritis: A Retrospective Case-Control Study</div>
+        <div class="paper-meta">
+          <strong>Pi, Chen, Xie, Guo, Jiang, Jiao</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 1 diciembre 2026
+          <span class="evidence-pill">Estudio de casos y controles retrospectivo, n=103 (83 con inestabilidad lateral de tobillo, 20 controles)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43119232/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Inestabilidad lateral de tobillo · Rotación interna del talo</span>
+      <span class="tag">Nuevo método basado en TC · n=103</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio de casos y controles retrospectivo que presentó un nuevo método basado en tomografía computarizada (TC) para medir la correlación clínica entre la rotación interna del talo y la artrosis de tobillo. Se reclutaron 83 pacientes con inestabilidad lateral de tobillo y se compararon con 20 controles; la gravedad de la artrosis de tobillo se determinó mediante la clasificación modificada de Kellgren-Lawrence, y el grado de rotación interna se definió como la distancia entre el tubérculo fibular oscuro y el cuello del talo, dividida por el diámetro anteroposterior del peroné al nivel del tubérculo fibular oscuro, comparada entre ambos grupos antes y después de la cirugía. <strong>Hallazgo principal:</strong> la distancia modificada tubérculo fibular oscuro-cuello del talo preoperatoria media fue de 1.08±0.33 en el grupo de pacientes y 0.71±0.10 en el grupo control (p&lt;0.001). Los coeficientes de correlación entre esta distancia modificada y el grado modificado de Kellgren-Lawrence, la puntuación de osteofitos y el estrechamiento de la interlínea articular fueron de 0.69, 0.72 y 0.59, respectivamente.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la rotación interna del talo estuvo aumentada en el grupo de pacientes y se correlacionó fuertemente con la artrosis de tobillo. Los propios autores concluyen que esta distancia modificada tubérculo fibular oscuro-cuello del talo "puede actuar como una herramienta cuantitativa para evaluar la gravedad de la artrosis de tobillo y monitorizar la progresión de la enfermedad".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 8 — NEW: AMBULATORY AID CHOICE AND PATIENT SATISFACTION -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">8</div>
+      <div>
+        <div class="paper-title">Ambulatory Aid Choice and Early Patient Satisfaction Following Foot and Ankle Surgery</div>
+        <div class="paper-meta">
+          <strong>Thomas, Nghe, McCahon, Fuchs, O'Neil, Pedowitz</strong><br>
+          Foot &amp; Ankle International (FAI) · 30 noviembre 2026
+          <span class="evidence-pill">Nivel II — Estudio prospectivo observacional, n=203 (87 scooter de rodilla, 116 otras ayudas ambulatorias)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43109732/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Ayudas ambulatorias posoperatorias · Satisfacción del paciente</span>
+      <span class="tag">Scooter de rodilla vs. muletas · n=203</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio observacional prospectivo en 203 pacientes sometidos a cirugía de pie y tobillo que requirieron una ayuda ambulatoria (AA) durante un período sin carga de peso (NWB). Los pacientes completaron una encuesta estandarizada que evaluó tipo de AA, satisfacción, caídas y uso del dispositivo. Los participantes se agruparon según su dispositivo principal: usuarios de scooter de rodilla (KS, n=87) y no usuarios de KS (n=116; muletas axilares n=71, iWalk n=10, silla de ruedas n=6, otros n=29). Se usó regresión logística de Firth para evaluar la asociación entre tipo de dispositivo y satisfacción, ajustando por edad, IMC y experiencia previa con el dispositivo. <strong>Hallazgo principal:</strong> la edad mediana de la cohorte fue de 56.8 años; los usuarios de KS fueron significativamente mayores (59.8 vs. 52.5 años), sin diferencias entre grupos en comorbilidades médicas ni localización quirúrgica. El grupo no-KS reportó más uso previo de un dispositivo por otra lesión (37.1% vs. 11.5%; p&lt;.001). La satisfacción con el dispositivo fue significativamente mayor entre los usuarios de KS (96.6% vs. 86.2%; p=.024); en el análisis multivariable, el uso de KS se asoció de forma independiente con 4.23 veces mayores odds de satisfacción (IC95% 1.37-17.04). Ningún paciente del grupo KS expresó deseo de cambiar de dispositivo, frente a 18.1% en el grupo no-KS (p&lt;.001). Con los números disponibles, no se detectó diferencia en la incidencia, frecuencia o gravedad de caídas.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, el uso de un scooter de rodilla rodante tras cirugía de pie y tobillo se asoció a mayor satisfacción del paciente y sin diferencia en la incidencia de caídas. Los propios autores concluyen que, con base en estos hallazgos, "los scooters de rodilla rodantes pueden ser una opción razonable a considerar junto a dispositivos tradicionales como las muletas" en el período posoperatorio temprano.</p>
+    </div>
+  </div>
+
+  <div class="section-label">También publicado esta semana</div>
+  <div class="others">
+    <ul>
+      <li><strong>Racki, Thomas, Uvarov, Patel, Parekh, Hsu</strong> Cohorte retrospectiva institucional de 150 pacientes (de 181 identificados) sometidos a cirugía electiva de pie y tobillo entre 2016-2024, que evaluó la exposición ponderada por dosis (DWE) a agonistas GLP-1: los pacientes que desarrollaron infecciones tuvieron una duración preoperatoria de terapia significativamente menor (10.6 vs. 42.7 semanas; p=.002) y menor DWE (5.87 vs. 24.6; p=.003); hallazgos similares se observaron para las consultas de salud no planificadas (15.2 vs. 43.1 semanas; p=.001; DWE 9.74 vs. 24.8; p=.023); no se observó asociación entre la duración o DWE posoperatoria y las complicaciones — <em>Foot Ankle Spec</em>, 30 nov (DOI: 10.1177/19386400261504761)</li>
+      <li><strong>Moriwaki, Mori, Murahashi, Takahashi, Ueda, Niki, Nakasa, Ikuta, Adachi, Teramoto</strong> Estudio retrospectivo de 32 pacientes (edad media 39.6 años) sometidos a reparación artroscópica del ligamento lateral de tobillo (ALLR), seguimiento medio 16.4 meses: ni la posición del ancla (razones proximal-distal y mediolateral) ni el ángulo de inserción axial o sagital se asociaron de forma independiente con la inclinación talar, la distancia del cajón anterior, la traslación anterior ni los puntajes JSSF o SAFE-Q posoperatorios; la única falla quirúrgica ocurrió en el tobillo con la mayor razón proximal-distal (71.9%) tras un pullout intraoperatorio del ancla que requirió reinserción más proximal — <em>J Exp Orthop</em>, 1 dic (DOI: 10.1002/jeo2.71013)</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Disrupción · Aplicación clínica · Glosario</div>
+
+  <div class="section-card">
+    <div class="section-card-title red"><span>⚠️</span> DISRUPCIÓN — Hallazgos que Modifican el Manejo Estándar</div>
+    <div class="section-card-body">
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — Los Agonistas de GLP-1 se Asocian a Mayor Riesgo de Lesión Tendínea en Múltiples Sitios</div>
+        <p>Eischeid et al. (JBJS, análisis TriNetX apareado por propensión, n=2.4 millones) muestran que el uso de agonistas del receptor de GLP-1 se asoció a mayores odds de lesión tendínea en los 7 grupos tendinosos evaluados en la cohorte con DM2 (p≤0.034 en todos, hasta OR=1.76 en el isquiotibial), con una asociación más débil y menos consistente en la cohorte de obesidad sin diabetes (significativa solo en 2-3 de 7 grupos).</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia III (cohortes retrospectivas); los propios autores advierten que "el efecto observado en el grupo con DM2 podría reflejar una contribución de la tendinopatía relacionada con la diabetes más que un efecto aislado del GLP-1 RA", por lo que la causalidad no puede establecerse.</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — Las Anclas de Sutura Podrían No Mejorar (y Posiblemente Empeorar) el Torque de Flexión Plantar tras Reparación Mini-Open de Aquiles</div>
+        <p>Wagner et al. (FAI, n=24, estudio chileno de la Universidad del Desarrollo – Clínica Alemana de Santiago) muestran que, en la reparación mini-open tipo Dresden modificado de rotura aguda de Aquiles, el grupo sin anclas de sutura mostró una tendencia a menores déficits de torque isométrico de flexión plantar e índice torque/peso en el lado operado frente al grupo con anclas, sin diferencias detectadas en las escalas funcionales ATRS, LEFS o VISA-Ach.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): los propios autores recomiendan "precaución al usar anclas de sutura metálicas" en este contexto, aunque reconocen que "se necesitan estudios más amplios con distintos métodos de fijación" antes de recomendar en contra o a favor de un abordaje específico — serie pequeña (n=24) de un centro chileno.</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — El Uso de Scooter de Rodilla se Asocia a Mayor Satisfacción que las Muletas tras Cirugía de Pie y Tobillo, Sin Mayor Riesgo de Caídas</div>
+        <p>Thomas et al. (FAI, estudio prospectivo n=203) muestran que los usuarios de scooter de rodilla (KS) reportaron satisfacción significativamente mayor que los usuarios de otras ayudas ambulatorias (96.6% vs. 86.2%; p=.024), con 4.23 veces mayores odds ajustadas de satisfacción, y ningún paciente de KS expresó deseo de cambiar de dispositivo (vs. 18.1% en el grupo no-KS; p&lt;.001), sin diferencia detectada en la incidencia de caídas.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia II (estudio prospectivo observacional); los propios autores concluyen que el scooter de rodilla "puede ser una opción razonable a considerar junto a dispositivos tradicionales como las muletas" en el posoperatorio temprano.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title green"><span>🏥</span> APLICACIÓN CLÍNICA — Centro Trauma Ñuble</div>
+    <div class="section-card-body">
+      <div class="app-grid">
+        <div class="app-item">
+          <h4>Agonistas GLP-1 y Riesgo Tendíneo — Lo que Muestra el Estudio</h4>
+          <p>Eischeid et al. (JBJS, n=2.4 millones) muestran que los pacientes con DM2 en tratamiento con agonistas GLP-1 presentaron mayores odds de lesión tendínea en todos los grupos tendinosos evaluados (isquiotibial, cuádriceps, tríceps, bíceps, Aquiles, pectoral mayor y manguito rotador) a 1 y 2 años de seguimiento, respecto a controles apareados por propensión.</p>
+        </div>
+        <div class="app-item">
+          <h4>Reparación Mini-Open de Aquiles con o sin Anclas — Lo que Muestra el Estudio</h4>
+          <p>Wagner et al. (FAI, n=24, estudio chileno) muestran que el grupo sin anclas de sutura presentó una tendencia a menor déficit de torque isométrico de flexión plantar en el lado operado frente al grupo con anclas, en la reparación mini-open tipo Dresden modificado de rotura aguda de Aquiles, sin diferencias en las escalas funcionales evaluadas.</p>
+        </div>
+        <div class="app-item">
+          <h4>Ayudas Ambulatorias Posoperatorias — Lo que Muestra el Estudio</h4>
+          <p>Thomas et al. (FAI, n=203) muestran que el uso de un scooter de rodilla rodante se asoció a mayor satisfacción del paciente que otras ayudas ambulatorias (96.6% vs. 86.2%; p=.024) tras cirugía de pie y tobillo, sin diferencia detectada en la incidencia de caídas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title purple"><span>📚</span> GLOSARIO TÉCNICO</div>
+    <div class="section-card-body">
+      <div class="glos-grid">
+        <div class="glos-item">
+          <div class="glos-term">Agonistas del Receptor de GLP-1 (GLP-1 RA)</div>
+          <div class="glos-def">Fármacos utilizados ampliamente para el tratamiento de la diabetes mellitus tipo 2 y, de forma creciente, para la obesidad, cuyos efectos musculoesqueléticos permanecen poco caracterizados. Eischeid et al. (JBJS 2026) evaluaron su asociación con lesión tendínea en 7 grupos tendinosos mediante un análisis apareado por propensión de más de 2.4 millones de pacientes.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Condrogénesis Inducida por Matriz Autóloga (AMIC) Artroscópica</div>
+          <div class="glos-def">Técnica de reparación cartilaginosa que combina microfractura con la aplicación de una matriz de colágeno, realizada aquí de forma completamente artroscópica para lesiones osteocondrales del domo talar. Ulku et al. (KSSTA 2026) la compararon con mosaicplastia totalmente artroscópica en 67 pacientes.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Deformidad Progresiva Colapsante del Pie (PCFD, Clases A-E)</div>
+          <div class="glos-def">Sistema de clasificación de la insuficiencia del tendón tibial posterior y estructuras ligamentosas asociadas (ligamento cervical, complejo spring, deltoideo, ligamento interóseo talocalcáneo), que divide la deformidad en clases A a E según el patrón de colapso. Ward et al. (FAI 2026) correlacionaron hallazgos de RM de estos ligamentos con las distintas clases de PCFD.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Distancia Modificada Tubérculo Fibular Oscuro-Cuello del Talo</div>
+          <div class="glos-def">Método cuantitativo basado en tomografía computarizada para medir la rotación interna del talo inducida por inestabilidad lateral de tobillo, calculado como la distancia entre el tubérculo fibular oscuro y el cuello del talo dividida por el diámetro anteroposterior del peroné. Pi et al. (JFAS 2026) lo correlacionaron con la gravedad de la artrosis de tobillo en 103 pacientes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Semana 41 | Dr. Eduardo Otero — Centro Trauma Ñuble | Período: 27 de noviembre – 3 de diciembre, 2026<br>
+  Fuentes: Journal of Bone and Joint Surgery Am (JBJS) · Foot &amp; Ankle International (FAI) · Knee Surg Sports Traumatol Arthrosc (KSSTA) · Foot &amp; Ankle Surgery · Journal of Foot &amp; Ankle Surgery (JFAS) · Foot &amp; Ankle Specialist · Journal of Experimental Orthopaedics (J Exp Orthop)<br>
+  <em>Análisis académico crítico de uso interno. Contenido derivado exclusivamente de los abstracts originales de PubMed (pubmed.ncbi.nlm.nih.gov).</em>
+</div>
+
+</body>
+</html>
