@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana 42 — Actualización T&P 2026</title>
+<style>
+  :root{--navy:#0f2a4a;--teal:#1a7f8e;--green:#1e7c4b;--red:#c0392b;--gray:#f5f7fa;--text:#1a1a2e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:var(--text);}
+  .header{background:linear-gradient(135deg,var(--navy) 0%,#1a4a72 100%);color:white;padding:40px 48px 32px;border-bottom:4px solid var(--teal);}
+  .back{display:block;color:rgba(255,255,255,0.7);font-size:0.82rem;margin-bottom:16px;text-decoration:none;}
+  .back:hover{color:white;}
+  .header h1{font-size:1.9rem;font-weight:700;}
+  .header .sub{font-size:0.95rem;opacity:0.75;margin-top:6px;}
+  .header .meta{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;}
+  .meta-item{font-size:0.8rem;opacity:0.8;}
+  .badge-current{display:inline-block;background:#e74c3c;color:white;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:12px;margin-left:14px;vertical-align:middle;letter-spacing:0.5px;}
+  .container{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+  .section-label{font-size:0.73rem;text-transform:uppercase;font-weight:700;color:#888;letter-spacing:1px;margin-bottom:14px;margin-top:36px;}
+  .evidence-pill{display:inline-block;background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:2px 9px;font-size:0.72rem;font-weight:700;color:#e65100;margin-left:8px;}
+  .evidence-pill.rct{background:#e8f4ec;border-color:#a8d8b8;color:#145a32;}
+  .paper{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);padding:28px 32px;margin-bottom:20px;border-left:5px solid var(--teal);}
+  .paper.hot{border-left-color:var(--red);}
+  .paper.gold{border-left-color:#d4a017;box-shadow:0 2px 18px rgba(212,160,23,0.18);}
+  .paper-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+  .paper-num{background:var(--navy);color:white;border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;margin-top:2px;}
+  .paper-num.gold{background:#d4a017;}
+  .paper-title{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.45;}
+  .paper-meta{font-size:0.78rem;color:#777;margin-top:5px;line-height:1.7;}
+  .paper-meta strong{color:#555;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;}
+  .tag{background:var(--gray);border:1px solid #dce3ec;border-radius:8px;padding:3px 10px;font-size:0.70rem;color:#555;}
+  .tag.hot{background:#fdecea;border-color:#e8b4b4;color:var(--red);font-weight:700;}
+  .tag.new{background:#e6f4ec;border-color:#a8dab8;color:var(--green);font-weight:700;}
+  .tag.rct{background:#fff8e1;border-color:#ffe082;color:#7d5a00;font-weight:700;}
+  .divider{height:1px;background:#eef2f7;margin:6px 0 16px;}
+  .block{margin-top:14px;}
+  .block h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;color:#888;font-weight:700;margin-bottom:7px;}
+  .block p{font-size:0.90rem;line-height:1.65;color:#2a2a3e;}
+  .impacto{background:linear-gradient(135deg,#e8f4fd,#d8edf8);border-radius:10px;padding:14px 18px;margin-top:14px;}
+  .impacto h4{font-size:0.78rem;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:7px;letter-spacing:0.5px;}
+  .impacto p{font-size:0.88rem;line-height:1.6;color:#0e4050;}
+  .rct-box{background:linear-gradient(135deg,#fffde7,#fff8e1);border:1.5px solid #ffe082;border-radius:10px;padding:12px 18px;margin-bottom:14px;}
+  .rct-box p{font-size:0.84rem;color:#4a3800;font-weight:600;line-height:1.5;}
+  .others{background:white;border-radius:12px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,0.06);font-size:0.84rem;line-height:1.9;color:#444;}
+  .others ul{padding-left:18px;}
+  .section-card{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);overflow:hidden;margin-bottom:20px;}
+  .section-card-title{padding:14px 22px;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:10px;color:white;}
+  .section-card-title.red{background:#7b1010;}
+  .section-card-title.green{background:var(--green);}
+  .section-card-title.purple{background:#4a3580;}
+  .section-card-body{padding:16px 22px 22px;}
+  .disrupt-item{background:#fdecea;border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:14px 16px;margin:12px 0;}
+  .disrupt-label{font-size:0.70rem;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:6px;letter-spacing:0.5px;}
+  .disrupt-item p{font-size:0.88rem;line-height:1.6;color:#2a0a0a;}
+  .disrupt-item .verdict{margin-top:8px;font-weight:700;color:#7b1010;font-size:0.84rem;}
+  .app-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .app-item{background:#e6f4ec;border-radius:8px;padding:14px 16px;border-top:3px solid var(--green);}
+  .app-item h4{font-size:0.78rem;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .app-item p{font-size:0.84rem;line-height:1.65;color:#1a3325;}
+  .glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .glos-item{background:#f4f1fc;border-left:3px solid #6c5ce7;border-radius:0 8px 8px 0;padding:12px 14px;}
+  .glos-term{font-weight:700;font-size:0.88rem;color:#3a2570;margin-bottom:4px;}
+  .glos-def{font-size:0.82rem;color:#444;line-height:1.55;}
+  .footer{text-align:center;padding:24px;font-size:0.76rem;color:#888;border-top:1px solid #dce3ec;margin-top:32px;}
+  a{color:var(--teal);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  @media(max-width:768px){.app-grid{grid-template-columns:1fr;}.glos-grid{grid-template-columns:1fr;}.header{padding:24px 20px;}.container{padding:20px 14px;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="back" href="index-typ-2026.html">← Volver al índice</a>
+  <h1>Semana 42 · Actualización T&amp;P 2026 <span class="badge-current">SEMANA ACTUAL</span></h1>
+  <div class="sub">Dr. Eduardo Otero · Cirugía de Tobillo, Pie y Medicina Deportiva</div>
+  <div class="meta">
+    <div class="meta-item">📅 4 – 10 de diciembre, 2026</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📄 8 papers seleccionados</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📚 Regional Anesthesia and Pain Medicine (RAPM) · Foot &amp; Ankle Surgery · Journal of Foot &amp; Ankle Surgery (JFAS) · Foot &amp; Ankle International (FAI) · Bone &amp; Joint Research</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-label">Top 8 — seleccionados por impacto clínico y nivel de evidencia</div>
+
+  <!-- PAPER 1 — HOT: TITRATABLE BOLUSES VS CONTINUOUS INFUSION RCT -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">1</div>
+      <div>
+        <div class="paper-title">Local Anesthetic Delivered as Patient-Titratable Boluses versus a Continuous Infusion via Perineural Popliteal-Sciatic Catheters after Ambulatory Foot and Ankle Surgery: A Randomized Controlled Trial</div>
+        <div class="paper-meta">
+          <strong>Schaar, Ilfeld, Said, Curran, Tsuda, Foran, Schwartz, Kent, Girard, Abdullah, Morozov, Donohue, Finneran</strong><br>
+          Regional Anesthesia and Pain Medicine (RAPM) · 9 diciembre 2026
+          <span class="evidence-pill rct">Ensayo controlado aleatorizado, no cegado, n=47 (23 bolos tituables, 24 infusión continua); reclutamiento interrumpido antes del objetivo de n=70 por discontinuación del fabricante de la bomba</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43161029/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag rct">RCT</span>
+      <span class="tag">Catéter poplíteo-ciático · Bolos tituables vs. infusión continua</span>
+      <span class="tag">Analgesia posoperatoria · n=47</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Ensayo controlado aleatorizado, con asignación de grupo no cegada, en pacientes sometidos a cirugía ambulatoria de pie/tobillo con catéter perineural poplíteo-ciático, tras una inyección inicial de ropivacaína 0.5% (20 mL). Los participantes fueron aleatorizados a recibir ropivacaína 0.2% como infusión continua (6 mL/hora, iniciada en recuperación) o como bolos automatizados tituables por el paciente cada 2 horas (8 mL, rango ajustable 1-16 mL, iniciados tras 5 horas); ambos grupos podían autoadministrarse bolos suplementarios (4 mL, bloqueo de 30 min). El reclutamiento se interrumpió en n=47 (23 bolos tituables, 24 controles) antes del objetivo preespecificado de 70 por discontinuación del fabricante de la bomba de infusión. <strong>Hallazgo principal:</strong> al día siguiente de la cirugía, los participantes con bolos tituables presentaron una puntuación de dolor promedio mediana (RIC) de 0.0 (0, 1.0) frente a 2.5 (0.4, 4.3) en los controles (diferencia mediana estimada -2.0; IC95% -3.0 a &lt;0; p=0.002). El agotamiento del reservorio ocurrió a una mediana de 126 horas (121, 133) frente a 76 horas (68, 82) (diferencia mediana estimada 50 horas; IC95% 40-59; p&lt;0.001 para superioridad). Los participantes del grupo con bolos tituables mantuvieron un volumen de bolo programado mediano (RIC) de 8.0 (8.0, 8.0) mL por bolo programado durante los días posoperatorios 1-4, lo que indica un uso prácticamente nulo de la función de titulación.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, para catéteres poplíteo-ciáticos tras cirugía ambulatoria de pie/tobillo, los bolos automatizados tituables por el paciente con inicio diferido mejoraron la analgesia y prolongaron la duración de administración del anestésico local frente a una infusión continua, replicando de cerca resultados previos con bolos automatizados de volumen fijo. Los propios autores concluyen que "los participantes no utilizaron de forma significativa la función de titulación de dosis, lo que sugiere que el volumen de bolo ajustable no aporta un beneficio incremental sobre un protocolo de bolo automatizado de volumen fijo" en este contexto.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 2 — NEW: MODIFIED SERI OSTEOTOMY VS FIRST TMT ARTHRODESIS -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">2</div>
+      <div>
+        <div class="paper-title">The Modified SERI Osteotomy versus First Tarsometatarsal Joint Arthrodesis in Moderate to Severe Hallux Valgus with First Tarsometatarsal Joint Instability: A Comparison of the Outcomes at 2-6 Years of Follow-up</div>
+        <div class="paper-meta">
+          <strong>Auwattanamongkol, Harnroongroj, Tharmviboonsri, Lertwattanachai, Chuckpaiwong, Kanjanakeereewong</strong><br>
+          Foot &amp; Ankle Surgery · 27 noviembre 2026
+          <span class="evidence-pill">Nivel III — Revisión retrospectiva comparativa, n=61 (28 SERI modificada, 33 artrodesis TMT), seguimiento ≥24 meses (2-6 años)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43161161/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Hallux valgus con inestabilidad TMT · SERI modificada vs. artrodesis TMT</span>
+      <span class="tag">Técnica mínimamente invasiva · n=61</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión retrospectiva de 61 pacientes con hallux valgus moderado a severo e inestabilidad de la articulación tarsometatarsiana (TMT) primera, tratados mediante osteotomía SERI modificada (n=28) o artrodesis de la primera articulación TMT (n=33), con un seguimiento mínimo de 24 meses (2-6 años), evaluando la escala FAAM, la escala numérica de dolor (NRS), parámetros radiográficos y complicaciones. <strong>Hallazgo principal:</strong> la SERI modificada logró una mayor corrección del ángulo intermetatarsiano (IMA) (7.48° vs. 10.4° en artrodesis TMT; p=0.003), mejor preservación relativa de la longitud del primer-segundo metatarsiano (1.60 vs. 4.23 mm; p=0.002), menor tiempo operatorio (37.5 vs. 102.5 min; p&lt;0.0001) y menos complicaciones (14.3% vs. 39.4%; p=0.029). El FAAM y el NRS favorecieron a la SERI, aunque sin alcanzar la diferencia mínima clínicamente importante (MCID).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la osteotomía SERI modificada "puede representar una alternativa mínimamente invasiva potencial a la artrodesis de la primera articulación TMT, con resultados clínicos comparables y ventajas en la corrección del IMA, la preservación de la longitud metatarsiana, el tiempo operatorio y las complicaciones" en hallux valgus moderado a severo con inestabilidad TMT. Nivel de evidencia III, estudio comparativo retrospectivo.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 3 — HOT: NON-TOBACCO NICOTINE META-ANALYSIS -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">3</div>
+      <div>
+        <div class="paper-title">Non-Tobacco Nicotine Use Is Associated With Increased Postoperative Complications Following Foot and Ankle Surgery: A Meta-analysis</div>
+        <div class="paper-meta">
+          <strong>Durai, Bidad, Duru, Lee, Pasapula</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 9 diciembre 2026
+          <span class="evidence-pill">Nivel III — Revisión sistemática y metaanálisis de efectos aleatorios, 10 cohortes retrospectivas, n=96.718 registros de pacientes</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43160293/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Nicotina no-tabaco (vapeo) · Complicaciones posoperatorias</span>
+      <span class="tag">Metaanálisis · n=96.718</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión sistemática y metaanálisis que buscó en MEDLINE, Embase, PubMed y CENTRAL hasta el 31 de julio de 2026, incluyendo estudios comparativos entre usuarios de nicotina no-tabaco (NTN, p. ej. vapeo) y controles no usuarios sometidos a cirugía de pie y tobillo. Un metaanálisis de efectos aleatorios evaluó los desenlaces reportados por al menos 3 estudios mediante odds ratios (OR) e intervalos de confianza (IC) del 95%. Se incluyeron 10 estudios de cohorte retrospectivos que analizaron 96.718 registros de pacientes. <strong>Hallazgo principal:</strong> la exposición a NTN se asoció a mayores odds de infección posoperatoria (OR 1.62; IC95% 1.35-1.94), dehiscencia de herida (OR 1.45; 1.29-1.64), sepsis (OR 1.36; 1.14-1.61), infarto de miocardio (OR 1.56; 1.22-2.01), consulta a urgencias (OR 1.54; 1.33-1.77), readmisión (OR 1.74; 1.16-2.60) y prescripción de opioides (OR 1.71; 1.18-2.46). Las odds de trombosis venosa profunda y embolia pulmonar no se incrementaron significativamente con el uso de NTN. Tras la corrección de Holm para 14 comparaciones, solo la infección posoperatoria, la dehiscencia de herida, la sepsis y la consulta a urgencias se mantuvieron estadísticamente significativas.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la exposición a nicotina no-tabaco se asoció a mayores odds de desenlaces posoperatorios adversos tras cirugía de pie y tobillo. Los propios autores advierten que "la evidencia fue retrospectiva, predominantemente de bases de datos administrativas potencialmente superpuestas, lo que sugiere que la causalidad no puede inferirse".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 4 — NEW: NERVE INJURY IN TOTAL ANKLE ARTHROPLASTY SYSTEMATIC REVIEW -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">4</div>
+      <div>
+        <div class="paper-title">Iatrogenic Nerve Injury in Total Ankle Arthroplasty: A Systematic Review</div>
+        <div class="paper-meta">
+          <strong>Lewis, Dellis, Katmeh, Ritchie, Patel, Cullen, Malhotra, Welck</strong><br>
+          Foot &amp; Ankle Surgery · 8 diciembre 2026
+          <span class="evidence-pill">Revisión sistemática PRISMA, 22 estudios, n=3136 ATT (3095 pacientes), riesgo de sesgo evaluado con ROBINS-I</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43161160/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Artroplastia total de tobillo (ATT) · Lesión nerviosa iatrogénica</span>
+      <span class="tag">Revisión sistemática · n=3136 ATT</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión sistemática según PRISMA que buscó en MEDLINE, EMBASE, PubMed y la Cochrane Library desde enero de 2000 hasta noviembre de 2025, incluyendo estudios en inglés con muestra &gt;10 que reportaran lesión nerviosa como desenlace tras artroplastia total de tobillo (ATT). Se incluyeron 22 estudios con 3136 ATT (3095 pacientes). <strong>Hallazgo principal:</strong> la tasa de lesión nerviosa fue de 2.5% (77/3136; rango 0-15%), afectando con mayor frecuencia a los nervios tibial, peroneo profundo y peroneo superficial. La mayoría de las lesiones se manejó de forma conservadora. De los 35 pacientes con datos de recuperación, 40% se recuperó completamente, 31% parcialmente y 29% no mostró mejoría.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la lesión nerviosa iatrogénica ocurre en 2.5% de las ATT, y casi un tercio de los pacientes afectados no mejora. Los propios autores concluyen que "debería incluirse en el consentimiento preoperatorio, con derivación temprana al especialista cuando se identifique".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 5 — NEW: HA VS CORTICOSTEROID HALLUX RIGIDUS -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">5</div>
+      <div>
+        <div class="paper-title">Hyaluronic Acid Injection vs Corticosteroid Injection in Hallux Rigidus: A Proportional Meta-analysis of the Literature</div>
+        <div class="paper-meta">
+          <strong>Izzo, D'Agostino, Castaldo Stabile, de Matteo, Di Guida, Magliulo, Lintz, Marcolli, Bernasconi</strong><br>
+          Foot &amp; Ankle Surgery · 26 noviembre 2026
+          <span class="evidence-pill">Revisión sistemática y metaanálisis proporcional PRISMA, 8 cohortes (ácido hialurónico n=143, corticosteroide n=120), calidad evaluada con MINORS</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43149452/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Hallux rigidus · Ácido hialurónico vs. corticosteroide</span>
+      <span class="tag">Metaanálisis proporcional · n=263</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión sistemática según PRISMA que incluyó estudios sobre hallux rigidus sintomático tratado con inyección intraarticular de ácido hialurónico (HA) o corticosteroide (CC), realizando un metaanálisis proporcional cuando fue posible y evaluando la calidad metodológica con el índice MINORS. Se incluyeron 8 cohortes (HA: 143 casos; CC: 120 casos) con características basales comparables. <strong>Hallazgo principal:</strong> el dolor disminuyó significativamente en ambos grupos y la proporción ponderada de pacientes que requirieron cirugía fue similar entre grupos (p=0.12). Sin embargo, las complicaciones (dolor y edema postinyección) fueron más frecuentes con HA (13% vs. 0%; p&lt;0.001). La calidad de los estudios fue moderada en general.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la evidencia actual, "limitada y heterogénea, no respalda el uso de HA por sobre CC" para hallux rigidus. Los propios autores señalan que el HA "puede asociarse a mayor dolor y edema postinyección".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 6 — NEW: PROPHYLACTIC FASCIOCUTANEOUS ADVANCEMENT GERIATRIC ANKLE FRACTURES -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">6</div>
+      <div>
+        <div class="paper-title">Prophylactic Fasciocutaneous Advancement in Geriatric Ankle Fractures: A Comparative Study of Wound Complications</div>
+        <div class="paper-meta">
+          <strong>Ruiz-Riquelme, Tolosa, Castro, Becerra</strong><br>
+          Foot &amp; Ankle International (FAI) · 25 noviembre 2026
+          <span class="evidence-pill">Nivel III — Estudio comparativo de cohorte, n=180 (60 avance fasciocutáneo profiláctico, 120 cierre convencional), edad ≥60 años</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43094122/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Fractura de tobillo geriátrica · Avance fasciocutáneo profiláctico</span>
+      <span class="tag">Complicaciones de herida · n=180</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio de cohorte comparativo en 180 pacientes geriátricos (≥60 años) sometidos a reducción abierta y fijación interna (ORIF) de fracturas de tobillo cerradas e inestables mediante protocolos de placa lateral, excluyendo perfiles de alto riesgo (necrosis preexistente, fracturas abiertas, infección activa). El grupo A (n=60, cohorte retrospectiva) recibió una maniobra de avance fasciocutáneo (FA) profiláctico y sin tensión con cierre regular, mientras que el grupo B (n=120, cohorte concurrente e histórica control) recibió solo cierre convencional. <strong>Hallazgo principal:</strong> la incidencia total de complicaciones de herida quirúrgica fue significativamente menor en el grupo de intervención (grupo A: 6.7% [4/60]) frente al grupo de cierre convencional (grupo B: 23.3% [28/120]; p=.0065), a pesar de una mayor proporción de fracturas-luxación en el grupo A (p=.029). En el análisis univariado, el FA profiláctico se asoció a una reducción del 77% en las odds crudas de complicación de herida (OR=0.23; IC95% 0.08-0.70; p=.010); la regresión logística multivariable ajustada por edad, sexo, diabetes, tabaquismo y fractura-luxación respaldó esta asociación (OR ajustado=0.20; IC95% 0.06-0.63; p=.006).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores (Hospital Clínico La Florida, Santiago, Chile), en pacientes geriátricos sometidos a fijación con placa por fracturas de tobillo inestables, el avance fasciocutáneo profiláctico se asoció significativamente a menos complicaciones totales de herida quirúrgica que el cierre convencional. Los propios autores señalan que, "dado el diseño retrospectivo y no aleatorizado, se requiere confirmación prospectiva", aunque consideran que este adyuvante simple y reproducible "muestra utilidad clínica" en fracturas cerradas manejadas con protocolos estandarizados de placa lateral. Hallazgo de interés local, dado que el estudio proviene de un centro chileno.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 7 — NEW: CARBON FIBRE TTC HINDFOOT NAIL -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">7</div>
+      <div>
+        <div class="paper-title">Prospective Outcomes of Tibiotalocalcaneal Fusion Using a Carbon Fibre Hindfoot Nail: A Preliminary Study</div>
+        <div class="paper-meta">
+          <strong>Kandil, Sobhi, Maor</strong><br>
+          Foot &amp; Ankle International (FAI) · 5 diciembre 2026
+          <span class="evidence-pill">Nivel IV — Serie de casos prospectiva de un centro, n=16 (edad media 61.3 años), seguimiento mínimo 12 meses</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43142248/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Artrodesis tibiotalocalcánea (TTC) · Clavo de fibra de carbono</span>
+      <span class="tag">Serie de casos · n=16</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Serie de casos prospectiva de un único centro que recolectó datos demográficos, radiográficos y de resultados reportados por el paciente en 16 pacientes (edad media 61.3 años) sometidos a artrodesis tibiotalocalcánea (TTC) con un clavo intramedular de retropié de fibra de carbono (CarboFix Orthopedics Ltd), entre febrero de 2020 y mayo de 2024. Los desenlaces primarios fueron el Foot and Ankle Outcome Score (FAOS) y el SF-36, pre y posoperatorios, con seguimiento mínimo de 12 meses. <strong>Hallazgo principal:</strong> los puntajes medios de dolor y calidad de vida del FAOS mejoraron de 28.9 a 63.1 y de 14 a 45.6, respectivamente (p&lt;.05). La diferencia mínima clínicamente importante (MCID) subrogada se alcanzó en 66.7% (10/15) para el componente físico del SF-36, 92.9% (13/14) para el FAOS dolor y 85.7% (12/14) para el FAOS calidad de vida. La tasa de unión fue de 75%, con un tiempo medio a la unión de 3 meses. Cinco pacientes requirieron cirugía de revisión, incluyendo 1 fractura periprotésica y 4 no-uniones.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, esta serie preliminar de un solo brazo encontró que la artrodesis TTC con clavo de retropié reforzado con fibra de carbono se asoció a mejoría en los resultados reportados por el paciente a 12 meses de seguimiento. Los propios autores advierten que "la incidencia relativamente alta de no-unión y procedimientos de revisión destaca la necesidad de cautela", y que "se requieren estudios comparativos a gran escala con caracterización exhaustiva de factores de riesgo" antes de establecer la seguridad y eficacia clínica del implante.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 8 — NEW: AUTOMATED BILATERAL WBCT SYNDESMOTIC INJURY PIPELINE -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">8</div>
+      <div>
+        <div class="paper-title">An Automated Bilateral Weightbearing CT Analysis Pipeline for Syndesmotic Injury Detection Using Contralateral Referencing: Cadaveric Validation of Six-Degrees-of-Freedom Fibular and Talar Displacements</div>
+        <div class="paper-meta">
+          <strong>Omran, de Cesar Netto, Mansur, Alencar Mendes de Carvalho, Sawatzke, Putnam, Dibbern</strong><br>
+          Bone &amp; Joint Research · 10 diciembre 2026
+          <span class="evidence-pill">Estudio de validación cadavérica, n=17 pares de tobillos frescos congelados, antes y después de la sección completa del ligamento sindesmal</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43160274/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Lesión sindesmal · TC de carga bilateral con referenciación contralateral</span>
+      <span class="tag">Validación cadavérica · n=17 pares</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio que desarrolló y validó un pipeline de registro de tomografía computarizada de carga (WBCT) bilateral, combinando inicialización con sistema de coordenadas anatómico (ACS) y refinamiento mediante punto más cercano iterativo (ICP), para cuantificar el desplazamiento de seis grados de libertad del peroné y el talo respecto al lado contralateral. Se analizaron 17 pares de tobillos cadavéricos frescos congelados, sometidos a WBCT bilateral antes y después de la sección completa del ligamento sindesmal. <strong>Hallazgo principal:</strong> el ICP redujo el error cuadrático medio (RMSE) tibial bilateral de 1.42 mm a 0.66 mm (54%), con valores submilimétricos comparables para el peroné (0.83 a 0.62 mm) y el talo (0.97 a 0.67 mm). Tras la sección, el desplazamiento peroneo superó este umbral de ruido anatómico en cuatro ejes: lateral 0.18 mm (RIC 0.04 a 0.47), posterior 0.37 mm (-0.08 a 0.67), inferior 0.47 mm (0.36 a 0.66) y rotación externa 2.55° (1.28° a 3.97°), todos significativos tras corrección de Holm-Bonferroni. El desplazamiento talar no superó el umbral en ningún componente. El análisis discriminante lineal de los seis componentes peroneos alcanzó un área bajo la curva de 93.9%, descendiendo a 87.2% en validación cruzada agrupada por espécimen, sin superar significativamente el 84.1% obtenido solo con la rotación externa.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, este pipeline logra precisión submilimétrica y detecta el desplazamiento peroneo tras la sección sindesmal en cuatro ejes predichos, siendo la rotación externa "el discriminador más fuerte", mientras que la estabilidad talar bajo la restricción medial preservada respalda la validez del constructo. Hallazgo de base técnica/cadavérica (sin validación clínica aún).</p>
+    </div>
+  </div>
+
+  <div class="section-label">También publicado esta semana</div>
+  <div class="others">
+    <ul>
+      <li><strong>Hamada, Kanazawa, Ota, Taninaka, Fujieda, Maruhashi</strong> Estudio retrospectivo comparativo con TC tridimensional en 64 pies de 64 mujeres (29 con hallux valgus, 35 pies normales): la distancia mediolateral con signo desde el eje del primer metatarsiano al centro del tendón extensor largo del hallux (EHL) fue mayor en el grupo con hallux valgus a nivel de la cabeza metatarsiana (8.7 vs. 4.7 mm; p&lt;0.001) y correlacionó con el ángulo de hallux valgus (ρ=0.659) y el ángulo intermetatarsiano (ρ=0.650); los autores señalan que estos hallazgos "cuantifican una asociación anatómica, pero no establecen causalidad ni implicaciones para la recurrencia posoperatoria" — <em>J Foot Ankle Surg</em>, 9 dic (DOI: 10.1053/j.jfas.2026.12.003)</li>
+      <li><strong>Kim, Kang, Bae</strong> Estudio de confiabilidad en 82 pies de 62 pacientes operados de hallux valgus, comparando el "signo redondo" clásico con un nuevo "índice de desplazamiento metatarsiano" para evaluar la pronación de la cabeza del primer metatarsiano en radiografías de carga: el kappa interobservador del signo redondo fue de 0.34-0.31, mientras que el nuevo índice mostró una confiabilidad interobservador (ICC 0.89-0.94) e intraobservador (ICC 0.81-0.89) excelente; los autores proponen que el índice reemplace al signo redondo de forma intraoperatoria, dado que es cuantitativo y "mejor adaptado para la medición asistida por IA" — <em>Foot Ankle Surg</em>, 23 nov (DOI: 10.1016/j.fas.2026.11.008)</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Disrupción · Aplicación clínica · Glosario</div>
+
+  <div class="section-card">
+    <div class="section-card-title red"><span>⚠️</span> DISRUPCIÓN — Hallazgos que Modifican el Manejo Estándar</div>
+    <div class="section-card-body">
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — La Función de Titulación en los Bolos Automatizados No Aportó Beneficio Adicional</div>
+        <p>Schaar et al. (RAPM, RCT n=47) muestran que los bolos automatizados tituables por el paciente mejoraron la analgesia y prolongaron la duración del catéter poplíteo-ciático frente a la infusión continua tras cirugía ambulatoria de pie/tobillo, pero los participantes mantuvieron el volumen de bolo programado casi sin cambios durante los días posoperatorios 1-4.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): los propios autores concluyen que "los participantes no utilizaron de forma significativa la función de titulación de dosis, lo que sugiere que el volumen de bolo ajustable no aporta un beneficio incremental sobre un protocolo de bolo automatizado de volumen fijo" — ensayo no cegado, interrumpido antes del tamaño muestral objetivo.</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — La Osteotomía SERI Modificada se Presenta como Alternativa a la Artrodesis TMT en Hallux Valgus con Inestabilidad</div>
+        <p>Auwattanamongkol et al. (Foot Ankle Surg, n=61) muestran que, en hallux valgus moderado a severo con inestabilidad de la primera articulación TMT, la SERI modificada se asoció a menor tiempo operatorio (37.5 vs. 102.5 min) y menos complicaciones (14.3% vs. 39.4%) que la artrodesis TMT, con mejor preservación de la longitud metatarsiana.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia III (estudio retrospectivo comparativo); los propios autores señalan que la SERI modificada "puede representar una alternativa mínimamente invasiva potencial", aunque el FAAM y el NRS no alcanzaron la diferencia mínima clínicamente importante a favor de ninguna técnica.</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — La Nicotina sin Tabaco (Vapeo) se Asocia a Más Complicaciones tras Cirugía de Pie y Tobillo</div>
+        <p>Durai et al. (JFAS, metaanálisis n=96.718) muestran que la exposición a nicotina no-tabaco (NTN) se asoció a mayores odds de infección posoperatoria (OR 1.62), dehiscencia de herida (OR 1.45), sepsis (OR 1.36) y consulta a urgencias (OR 1.54), significativas tras corrección por comparaciones múltiples.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia III (metaanálisis de cohortes retrospectivas); los propios autores advierten que "la evidencia fue retrospectiva, predominantemente de bases de datos administrativas potencialmente superpuestas, lo que sugiere que la causalidad no puede inferirse".</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title green"><span>🏥</span> APLICACIÓN CLÍNICA — Centro Trauma Ñuble</div>
+    <div class="section-card-body">
+      <div class="app-grid">
+        <div class="app-item">
+          <h4>Catéteres Perineurales Posoperatorios — Lo que Muestra el Estudio</h4>
+          <p>Schaar et al. (RAPM, n=47) muestran que, en catéteres poplíteo-ciáticos tras cirugía ambulatoria de pie/tobillo, los bolos automatizados (tituables o no) con inicio diferido se asociaron a mejor analgesia y mayor duración de administración que la infusión continua, sin uso relevante de la función de titulación por los pacientes.</p>
+        </div>
+        <div class="app-item">
+          <h4>SERI Modificada vs. Artrodesis TMT en Hallux Valgus — Lo que Muestra el Estudio</h4>
+          <p>Auwattanamongkol et al. (Foot Ankle Surg, n=61) muestran que la SERI modificada logró menor tiempo operatorio y menos complicaciones que la artrodesis TMT en hallux valgus con inestabilidad TMT, con mejoría clínica en ambos grupos que no alcanzó la MCID en las escalas evaluadas.</p>
+        </div>
+        <div class="app-item">
+          <h4>Nicotina No-Tabaco y Riesgo Quirúrgico — Lo que Muestra el Estudio</h4>
+          <p>Durai et al. (JFAS, n=96.718) muestran que la exposición a nicotina no-tabaco (vapeo) se asoció a mayores odds de infección, dehiscencia de herida, sepsis y consulta a urgencias tras cirugía de pie y tobillo, en un metaanálisis de estudios retrospectivos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title purple"><span>📚</span> GLOSARIO TÉCNICO</div>
+    <div class="section-card-body">
+      <div class="glos-grid">
+        <div class="glos-item">
+          <div class="glos-term">Catéter Perineural Poplíteo-Ciático</div>
+          <div class="glos-def">Catéter colocado junto al nervio ciático a nivel poplíteo para infundir anestésico local de forma continua o en bolos tras cirugía de pie/tobillo. Schaar et al. (RAPM 2026) compararon bolos automatizados tituables por el paciente frente a infusión continua a través de este catéter en un ensayo aleatorizado.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Osteotomía SERI Modificada</div>
+          <div class="glos-def">Técnica mínimamente invasiva de osteotomía subcapital del primer metatarsiano para la corrección de hallux valgus. Auwattanamongkol et al. (Foot Ankle Surg 2026) la compararon con la artrodesis de la primera articulación tarsometatarsiana en hallux valgus con inestabilidad TMT.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Nicotina No-Tabaco (NTN)</div>
+          <div class="glos-def">Exposición a nicotina mediante productos distintos del tabaco combustible, como el vapeo o las bolsas de nicotina, en aumento entre pacientes quirúrgicos. Durai et al. (JFAS 2026) evaluaron su asociación con complicaciones posoperatorias en un metaanálisis de 96.718 registros de cirugía de pie y tobillo.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Artrodesis Tibiotalocalcánea (TTC) con Clavo de Fibra de Carbono</div>
+          <div class="glos-def">Fusión del tobillo y la articulación subtalar mediante un clavo intramedular de retropié, aquí fabricado en fibra de carbono por su módulo de elasticidad más cercano al hueso y mejor radiolucidez frente a implantes metálicos. Kandil et al. (FAI 2026) reportaron los resultados prospectivos preliminares de esta técnica en 16 pacientes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Semana 42 | Dr. Eduardo Otero — Centro Trauma Ñuble | Período: 4 – 10 de diciembre, 2026<br>
+  Fuentes: Regional Anesthesia and Pain Medicine (RAPM) · Foot &amp; Ankle Surgery · Journal of Foot &amp; Ankle Surgery (JFAS) · Foot &amp; Ankle International (FAI) · Bone &amp; Joint Research<br>
+  <em>Análisis académico crítico de uso interno. Contenido derivado exclusivamente de los abstracts originales de PubMed (pubmed.ncbi.nlm.nih.gov).</em>
+</div>
+
+</body>
+</html>
