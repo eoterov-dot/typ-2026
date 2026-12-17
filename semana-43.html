@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana 43 — Actualización T&P 2026</title>
+<style>
+  :root{--navy:#0f2a4a;--teal:#1a7f8e;--green:#1e7c4b;--red:#c0392b;--gray:#f5f7fa;--text:#1a1a2e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:var(--text);}
+  .header{background:linear-gradient(135deg,var(--navy) 0%,#1a4a72 100%);color:white;padding:40px 48px 32px;border-bottom:4px solid var(--teal);}
+  .back{display:block;color:rgba(255,255,255,0.7);font-size:0.82rem;margin-bottom:16px;text-decoration:none;}
+  .back:hover{color:white;}
+  .header h1{font-size:1.9rem;font-weight:700;}
+  .header .sub{font-size:0.95rem;opacity:0.75;margin-top:6px;}
+  .header .meta{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;}
+  .meta-item{font-size:0.8rem;opacity:0.8;}
+  .badge-current{display:inline-block;background:#e74c3c;color:white;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:12px;margin-left:14px;vertical-align:middle;letter-spacing:0.5px;}
+  .container{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+  .section-label{font-size:0.73rem;text-transform:uppercase;font-weight:700;color:#888;letter-spacing:1px;margin-bottom:14px;margin-top:36px;}
+  .evidence-pill{display:inline-block;background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:2px 9px;font-size:0.72rem;font-weight:700;color:#e65100;margin-left:8px;}
+  .evidence-pill.rct{background:#e8f4ec;border-color:#a8d8b8;color:#145a32;}
+  .paper{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);padding:28px 32px;margin-bottom:20px;border-left:5px solid var(--teal);}
+  .paper.hot{border-left-color:var(--red);}
+  .paper.gold{border-left-color:#d4a017;box-shadow:0 2px 18px rgba(212,160,23,0.18);}
+  .paper-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+  .paper-num{background:var(--navy);color:white;border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;margin-top:2px;}
+  .paper-num.gold{background:#d4a017;}
+  .paper-title{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.45;}
+  .paper-meta{font-size:0.78rem;color:#777;margin-top:5px;line-height:1.7;}
+  .paper-meta strong{color:#555;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;}
+  .tag{background:var(--gray);border:1px solid #dce3ec;border-radius:8px;padding:3px 10px;font-size:0.70rem;color:#555;}
+  .tag.hot{background:#fdecea;border-color:#e8b4b4;color:var(--red);font-weight:700;}
+  .tag.new{background:#e6f4ec;border-color:#a8dab8;color:var(--green);font-weight:700;}
+  .tag.rct{background:#fff8e1;border-color:#ffe082;color:#7d5a00;font-weight:700;}
+  .divider{height:1px;background:#eef2f7;margin:6px 0 16px;}
+  .block{margin-top:14px;}
+  .block h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;color:#888;font-weight:700;margin-bottom:7px;}
+  .block p{font-size:0.90rem;line-height:1.65;color:#2a2a3e;}
+  .impacto{background:linear-gradient(135deg,#e8f4fd,#d8edf8);border-radius:10px;padding:14px 18px;margin-top:14px;}
+  .impacto h4{font-size:0.78rem;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:7px;letter-spacing:0.5px;}
+  .impacto p{font-size:0.88rem;line-height:1.6;color:#0e4050;}
+  .rct-box{background:linear-gradient(135deg,#fffde7,#fff8e1);border:1.5px solid #ffe082;border-radius:10px;padding:12px 18px;margin-bottom:14px;}
+  .rct-box p{font-size:0.84rem;color:#4a3800;font-weight:600;line-height:1.5;}
+  .others{background:white;border-radius:12px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,0.06);font-size:0.84rem;line-height:1.9;color:#444;}
+  .others ul{padding-left:18px;}
+  .section-card{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);overflow:hidden;margin-bottom:20px;}
+  .section-card-title{padding:14px 22px;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:10px;color:white;}
+  .section-card-title.red{background:#7b1010;}
+  .section-card-title.green{background:var(--green);}
+  .section-card-title.purple{background:#4a3580;}
+  .section-card-body{padding:16px 22px 22px;}
+  .disrupt-item{background:#fdecea;border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:14px 16px;margin:12px 0;}
+  .disrupt-label{font-size:0.70rem;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:6px;letter-spacing:0.5px;}
+  .disrupt-item p{font-size:0.88rem;line-height:1.6;color:#2a0a0a;}
+  .disrupt-item .verdict{margin-top:8px;font-weight:700;color:#7b1010;font-size:0.84rem;}
+  .app-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .app-item{background:#e6f4ec;border-radius:8px;padding:14px 16px;border-top:3px solid var(--green);}
+  .app-item h4{font-size:0.78rem;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .app-item p{font-size:0.84rem;line-height:1.65;color:#1a3325;}
+  .glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .glos-item{background:#f4f1fc;border-left:3px solid #6c5ce7;border-radius:0 8px 8px 0;padding:12px 14px;}
+  .glos-term{font-weight:700;font-size:0.88rem;color:#3a2570;margin-bottom:4px;}
+  .glos-def{font-size:0.82rem;color:#444;line-height:1.55;}
+  .footer{text-align:center;padding:24px;font-size:0.76rem;color:#888;border-top:1px solid #dce3ec;margin-top:32px;}
+  a{color:var(--teal);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  @media(max-width:768px){.app-grid{grid-template-columns:1fr;}.glos-grid{grid-template-columns:1fr;}.header{padding:24px 20px;}.container{padding:20px 14px;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="back" href="index-typ-2026.html">← Volver al índice</a>
+  <h1>Semana 43 · Actualización T&amp;P 2026 <span class="badge-current">SEMANA ACTUAL</span></h1>
+  <div class="sub">Dr. Eduardo Otero · Cirugía de Tobillo, Pie y Medicina Deportiva</div>
+  <div class="meta">
+    <div class="meta-item">📅 11 – 17 de diciembre, 2026</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📄 8 papers seleccionados</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📚 Foot &amp; Ankle International (FAI) · Journal of Foot &amp; Ankle Surgery (JFAS) · European Journal of Trauma and Emergency Surgery</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-label">Top 8 — seleccionados por impacto clínico y nivel de evidencia</div>
+
+  <!-- PAPER 1 — HOT: TTC ARTHRODESIS WITH FEMORAL HEAD ALLOGRAFT -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">1</div>
+      <div>
+        <div class="paper-title">Outcomes of Tibiotalocalcaneal Arthrodesis With Bulk Femoral Head Allograft for Complex Hindfoot Salvage</div>
+        <div class="paper-meta">
+          <strong>Malhotra, Jelinek, Pettinelli, Hendrix, Stotler</strong><br>
+          Foot &amp; Ankle International (FAI) · 16 diciembre 2026
+          <span class="evidence-pill">Nivel IV — Serie de casos retrospectiva de un solo cirujano, n=27 pacientes (edad media 55 años)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43196359/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Artrodesis tibiotalocalcánea (TTC) · Aloinjerto de cabeza femoral</span>
+      <span class="tag">Salvataje de retropié complejo · n=27</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión retrospectiva de 27 pacientes consecutivos (edad media 55 años, rango 18-81) sometidos a artrodesis tibiotalocalcánea (TTC) con aloinjerto masivo de cabeza femoral y fijación con clavo intramedular, realizados por un único cirujano, como opción de salvataje de extremidad para patología compleja de retropié con pérdida ósea segmentaria. Las indicaciones incluyeron artroplastia total de tobillo fallida, necrosis avascular, artritis postraumática y fusión previa fallida; 5 casos (19%) correspondieron a salvataje infectado/estadificado. <strong>Hallazgo principal:</strong> en la imagen final, la unión tibiotalar ocurrió en 78%, la unión subtalar en 63% y la unión de ambas articulaciones en 59%; el salvataje de extremidad se logró en 93%. La reoperación ocurrió en 70% (39 procedimientos), las complicaciones de herida en 44%, la infección profunda en 26% y la amputación en 7%. El salvataje infectado/estadificado se asoció a infección profunda (80% vs. 14%; p=.009), mientras que el tabaquismo activo se asoció a no-unión (50% vs. 11%) y a ≥2 reoperaciones (p=.013). La no-unión tibiotalar aumentó con mayor seguimiento (0% a &lt;12 meses, 12% a 12-23 meses y 50% a ≥24 meses; p=.007).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la artrodesis TTC con aloinjerto de cabeza femoral se siguió de salvataje de extremidad en 93% de una cohorte de alto riesgo, pero con una alta carga de reoperación y complicaciones. Los propios autores advierten que, "en pacientes seguidos ≥24 meses, la tasa de no-unión tibiotalar fue de 50% (5 de 10), por lo que la tasa de unión tibiotalar de 78% en la cohorte completa debe entenderse como un techo", y que "la unión radiográfica temprana debe interpretarse con cautela, y los pacientes deben ser asesorados en consecuencia".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 2 — HOT: JONES FRACTURE WEIGHTBEARING VS NON-WEIGHTBEARING -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">2</div>
+      <div>
+        <div class="paper-title">Outcomes Following Non-weightbearing Versus Weightbearing Treatment of Acute Jones Fractures</div>
+        <div class="paper-meta">
+          <strong>Hooshivar, Wang, Lickiss, Schneider, Bowlby</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 15 diciembre 2026
+          <span class="evidence-pill">Estudio de cohorte retrospectivo, n=324 tratados de forma no operatoria (265 sin carga, 59 con carga tolerada), base Kaiser Permanente Northern California</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43192841/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Fractura de Jones aguda · Carga vs. no carga</span>
+      <span class="tag">Cohorte retrospectiva · n=324</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio de cohorte retrospectivo que utilizó la base de datos de Kaiser Permanente Northern California para identificar pacientes adultos (18-75 años) con fractura aguda, cerrada y unilateral del quinto metatarsiano tipo Jones diagnosticada entre el 01/01/2017 y el 31/12/2023, tras confirmación con documentación clínica y radiografías. De 331 pacientes que cumplieron criterios, 324 recibieron tratamiento no operatorio: 265 con 4-6 semanas sin carga y 59 con carga tolerada en bota de movimiento controlado de tobillo; 7 pacientes recibieron fijación operatoria y se analizaron de forma descriptiva. <strong>Hallazgo principal:</strong> las tasas de unión fueron 97.7% en el grupo sin carga y 98.3% en el grupo con carga tolerada (prueba exacta de Fisher p=1.000; diferencia de riesgo 0.57%; IC95% -3.2% a 4.3%). La mediana de tiempo a la unión clínica fue de 8.4 semanas en ambos grupos (p=.955).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "estos hallazgos sugieren que no hay diferencia estadísticamente significativa en los desenlaces del manejo no operatorio, con carga o sin carga, de las fracturas de Jones agudas".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 3 — NEW: MINIMALLY INVASIVE PARATENON-PRESERVING SUTURE-BRIDGE ACHILLES REPAIR -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">3</div>
+      <div>
+        <div class="paper-title">Clinical Efficacy of Modified Minimally Invasive Paratenon-Preserving Suture-Bridge Technique Combined With Early Weight-Bearing for Acute Achilles Tendon Rupture</div>
+        <div class="paper-meta">
+          <strong>Zhu, Liu, Zheng, He, Shang, Zhong, Chu, Wang</strong><br>
+          European Journal of Trauma and Emergency Surgery · 16 diciembre 2026
+          <span class="evidence-pill">Nivel IV — Serie de casos, n=25, seguimiento medio 21.24 meses (rango 12-32)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43199661/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Rotura aguda de Aquiles · Técnica suture-bridge mínimamente invasiva</span>
+      <span class="tag">Carga precoz · n=25</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio que presenta la técnica y los resultados clínicos de una técnica modificada mínimamente invasiva de puente de sutura (suture-bridge) que preserva el paratenón, combinada con carga completa precoz (iniciada dentro de los 3 días posoperatorios), en 25 pacientes con rotura aguda de Aquiles. La evaluación en el seguimiento final incluyó circunferencia de pantorrilla, rango de movimiento de tobillo, altura de elevación del talón, Achilles Tendon Total Rupture Score (ATRS), American Orthopaedic Foot &amp; Ankle Society Ankle Hindfoot Scale (AOFAS-AH), escala visual análoga (EVA) y satisfacción del paciente. <strong>Hallazgo principal:</strong> con seguimiento medio de 21.24 ± 6.06 meses (rango 12-32), las diferencias medias lado a lado fueron 0.71 ± 0.76 cm en circunferencia de pantorrilla, 2.60 ± 4.22° en dorsiflexión y 5.05 ± 7.28% en altura de elevación del talón. Las tasas de resultado funcional excelente y bueno oscilaron entre 96% y 100%. Las medias de ATRS, AOFAS-AH y EVA fueron 94.56 ± 8.46, 98.72 ± 2.99 y 0.20 ± 0.50, respectivamente. Todos los pacientes retornaron a sus actividades diarias y laborales habituales. No ocurrió lesión del nervio sural ni infección de herida; solo un paciente presentó irritación local leve de tejido blando alrededor del sitio del ancla sin nudo.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "la técnica modificada mínimamente invasiva de suture-bridge que preserva el paratenón, combinada con carga precoz, proporciona resultados clínicos favorables y una baja tasa de complicaciones" en la rotura aguda de Aquiles.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 4 — NEW: GASTROCNEMIUS LENGTHENING IN INSERTIONAL ACHILLES TENDINOPATHY -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">4</div>
+      <div>
+        <div class="paper-title">Influence of Gastrocnemius Lengthening on Outcomes of Surgery for Insertional Achilles Tendinopathy: A Propensity-Matched Cohort Study</div>
+        <div class="paper-meta">
+          <strong>Tay, Woon, Li, Mohamed Buhary, Toh, Tay</strong><br>
+          Foot &amp; Ankle International (FAI) · 15 diciembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte retrospectiva con emparejamiento por puntaje de propensión, n=78 (39 vs. 39)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43194601/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Tendinopatía insercional de Aquiles · Alargamiento del gastrocnemio</span>
+      <span class="tag">Emparejamiento por propensión · n=78</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio de cohorte retrospectivo que incluyó pacientes con tensión preoperatoria del gastrocnemio sometidos a cirugía unilateral por tendinopatía insercional de Aquiles (IAT) entre 2009 y 2021, divididos en cirugía IAT aislada o con alargamiento concomitante del gastrocnemio, con emparejamiento por puntaje de propensión según edad, sexo e índice de masa corporal (39 por grupo). Se evaluaron medidas de resultado reportadas por el paciente (AHNPRS, SF-36, satisfacción), duración operatoria y tasas de reoperación hasta 2 años, además de entrevistas telefónicas a una media de 8.67 ± 3.72 años. <strong>Hallazgo principal:</strong> ambos grupos mejoraron en AHNPRS y en el componente físico del SF-36 hasta los 2 años (p&lt;.001), sin diferencia entre grupos. A los 3 meses, las diferencias en AHNPRS y en la proporción que alcanzó la diferencia mínima clínicamente importante no alcanzaron significación (p=.089 y p=.078). Más pacientes del grupo con alargamiento concomitante cumplieron sus expectativas a los 3 meses (92.9% vs. 66.7%; p=.031), sin mantenerse en el seguimiento posterior. Todas las reoperaciones ocurrieron en el grupo de IAT aislada (3 de 39 vs. 0 de 39; log-rank p=.079), incluyendo 2 recesiones diferidas del gastrocnemio por dolor persistente.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "el cumplimiento temprano de expectativas y la ausencia de reoperaciones en el grupo con alargamiento concomitante del gastrocnemio sugieren que el alargamiento del gastrocnemio puede tener un beneficio temprano en las medidas reportadas por el paciente, pero sin beneficio sostenido a largo plazo frente a la cirugía IAT aislada".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 5 — NEW: SIXTH GENERATION MIBS DUAL-ZONE SCREW FIXATION -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">5</div>
+      <div>
+        <div class="paper-title">Single Dual-Zone Screw Fixation With a Rotationally Controlled Osteotomy in Minimally Invasive Bunion Surgery. A Retrospective Radiographic Review of 83 Cases</div>
+        <div class="paper-meta">
+          <strong>Blitz, Grecea</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 15 diciembre 2026
+          <span class="evidence-pill">Nivel IV — Revisión radiográfica retrospectiva, n=83 pies (59 pacientes), seguimiento medio 235.3 ± 115.4 días</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43192839/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Cirugía mínimamente invasiva de bunion (MIBS) · Tornillo dual-zone único</span>
+      <span class="tag">Revisión radiográfica · n=83 pies</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Revisión retrospectiva de pacientes consecutivos sometidos a cirugía mínimamente invasiva de bunion (MIBS) de sexta generación, con fijación única no compresiva de tornillo dual-zone y osteotomía rotacionalmente controlada del primer metatarsiano, con ≥120 días de seguimiento radiográfico. Se evaluó la corrección angular mediante el ángulo intermetatarsiano (IMA) y el ángulo de hallux valgus (HVA), la consolidación mediante el estadiaje de regeneración del primer metatarsiano (FMR) y parámetros de fijación cortical. <strong>Hallazgo principal:</strong> en 59 pacientes (83 pies), el IMA medio mejoró de 16.3° ± 2.5° a 2.9° ± 1.5°, y el HVA de 30.6° ± 7.4° a 2.8° ± 2.2° (ambos p&lt;.001). La regeneración avanzada (FMR II/III) ocurrió en 78 pies (94%). La longitud media del "cortical runway" fue de 12.9 ± 2.4 mm, con todos los tornillos dentro de las regiones de estabilidad de zona de fijación cortical (CPZ) estándar a seguridad. Ocurrieron 2 complicaciones (2%), sin infecciones, no-uniones, pseudobunions ni fallas de material.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la MIBS de sexta generación con tornillo dual-zone único "demostró corrección angular confiable, consolidación radiográfica consistente y una baja tasa de complicaciones en un rango de severidades de deformidad", y "estos hallazgos proporcionan datos basales radiográficos y de complicaciones para esta estrategia de fijación, respaldando una evaluación prospectiva adicional que incorpore resultados reportados por el paciente y funcionales".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 6 — NEW: DELTA ANGLE CT FOR SYNDESMOTIC INJURY -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">6</div>
+      <div>
+        <div class="paper-title">Diagnostic Performance of the Distal Tibiofibular Rotational (Delta) Angle on Axial Computed Tomography Compared With Conventional Radiographic Parameters in Acute Ankle Fractures</div>
+        <div class="paper-meta">
+          <strong>Okatar, Nimetoğlu, Bayram, Aşık</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 15 diciembre 2026
+          <span class="evidence-pill">Nivel IV — Estudio de precisión diagnóstica retrospectivo, n=128 pacientes (edad media 45.1 años)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43192840/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Lesión sindesmal · Ángulo delta en TC axial</span>
+      <span class="tag">Precisión diagnóstica · n=128</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio retrospectivo de precisión diagnóstica en adultos consecutivos tratados por fractura aguda de tobillo en un centro de trauma terciario (2016-2022), sometidos a radiografía y TC al ingreso, en los que dos observadores ciegos midieron de forma independiente ocho parámetros radiográficos y de TC, incluyendo el "ángulo delta" (ángulo axial de TC entre las superficies articulares fibular y maleolar medial, descrito por Nault et al.). La lesión sindesmal se definió mediante un estándar de referencia compuesto intraoperatorio. <strong>Hallazgo principal:</strong> de 128 pacientes, 81 (63.3%) tuvieron lesión sindesmal. El ángulo delta midió 14.1 ± 6.7° con lesión y 8.8 ± 4.4° sin lesión, discriminando mejor que los demás parámetros (área bajo la curva 0.735). Con un punto de corte de 11.3°, la sensibilidad fue 67.9%, la especificidad 74.5%, el valor predictivo positivo 82.1% y el valor predictivo negativo 57.4%. La concordancia interobservador fue excelente (coeficiente de correlación intraclase 0.962; IC95% 0.947-0.973).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, el ángulo delta "discriminó moderadamente bien y fue altamente reproducible, con un desempeño al menos equivalente a los parámetros convencionales", y concluyen que "debería complementar, no reemplazar, la evaluación clínica e intraoperatoria".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 7 — NEW: SYNDESMOSIS PROCEDURE AND FIRST METATARSAL PRONATION -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">7</div>
+      <div>
+        <div class="paper-title">Can the Syndesmosis Procedure for Hallux Valgus Deformity Correction Help Reduce First Metatarsal Pronation Deformity?</div>
+        <div class="paper-meta">
+          <strong>Wu, Lam</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 15 diciembre 2026
+          <span class="evidence-pill">Nivel IV — Cohorte retrospectiva, n=82 pies operados, seguimiento medio 25.3 meses</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43192837/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Hallux valgus · Procedimiento de sindesmosis (técnica de tejido blando)</span>
+      <span class="tag">Pronación del primer metatarsiano · n=82 pies</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio de cohorte retrospectivo con radiografías antes y después del procedimiento de sindesmosis (técnica quirúrgica de tejido blando con cerclaje intermetatarsiano) para la corrección de hallux valgus, en 82 pies operados consecutivos con seguimiento medio de 25.3 meses. El "signo de cabeza redonda" radiológico pre y posoperatorio se usó para evaluar el cambio en la orientación de pronación del primer metatarsiano; también se documentaron los ángulos intermetatarsiano y metatarsofalángico. <strong>Hallazgo principal:</strong> 73% de los pies tuvo reducción del signo de cabeza redonda posoperatoriamente, indicando menor deformidad en pronación. De los 58 pies con la pronación más marcada del primer metatarsiano, 14 mejoraron a rotación mínima y 35 a rotación intermedia. La mejoría en el signo de redondez del borde lateral de la cabeza del primer metatarsiano fue significativa (prueba de McNemar-Bowker, p&lt;.001).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "este estudio reconfirmó que el procedimiento de sindesmosis puede reducir significativamente la pronación del primer metatarsiano en el plano frontal". Los propios autores aclaran que "este estudio no estableció un efecto de prevención de recurrencia".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 8 — NEW: SELF-REPORTED ANKLE INSTABILITY VS BALANCE AND JUMP PERFORMANCE -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">8</div>
+      <div>
+        <div class="paper-title">Is Self-Reported Ankle Instability Associated With Dynamic Balance and Jump Performance in Athletes With Chronic Ankle Instability?</div>
+        <div class="paper-meta">
+          <strong>Yazgan, Atli, Tamgüç</strong><br>
+          Foot &amp; Ankle International (FAI) · 13 diciembre 2026
+          <span class="evidence-pill">Nivel IV — Estudio transversal, n=45 atletas competitivos (28 mujeres, 17 hombres)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43180920/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Inestabilidad crónica de tobillo (CAI) · Balance dinámico y salto</span>
+      <span class="tag">Transversal · n=45 atletas</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio transversal en 45 atletas competitivos de baloncesto y voleibol con inestabilidad crónica de tobillo (CAI), que evaluó la instabilidad percibida mediante el Cumberland Ankle Instability Tool (CAIT), el balance dinámico mediante el Y-Balance Test (YBT) y el rendimiento funcional mediante altura de salto vertical y pruebas de salto en una pierna. Se analizaron correlaciones entre puntajes CAIT y medidas de rendimiento, y se comparó a los atletas según el número de esguinces previos. <strong>Hallazgo principal:</strong> con el número de casos disponible, no se detectó correlación significativa entre los puntajes CAIT y el puntaje compuesto del YBT (ρ=-0.148; p=.333), la altura de salto vertical (ρ=0.158; p=.300) ni la distancia de salto en una pierna (ρ=0.068; p=.655). En un análisis exploratorio secundario, los atletas con &gt;2 esguinces previos tuvieron peor rendimiento en el YBT (mediana 81.6% vs. 95.0%; p=.009) y menor distancia de salto en una pierna (163.5 vs. 196.0 cm; p=.007) que aquellos con exactamente 2 esguinces previos, sin diferencia significativa en los puntajes CAIT o en la altura de salto vertical entre esos subgrupos.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "no se detectaron asociaciones estadísticamente significativas entre la inestabilidad percibida de tobillo y las medidas objetivas de balance dinámico o rendimiento de salto" en atletas con CAI; "más de 2 esguinces previos se asociaron a peor rendimiento funcional, pero con el número de casos disponible, no se pudo detectar una diferencia significativa en la inestabilidad percibida entre grupos".</p>
+    </div>
+  </div>
+
+  <div class="section-label">También publicado esta semana</div>
+  <div class="others">
+    <ul>
+      <li><strong>Carfì, Grün, Luo, Vermorel, Maccario, Usuelli, Lintz, Netto</strong> Estudio de validación comparativa en 318 TC de carga (WBCT) con deformidad progresiva de colapso del pie (PCFD) y 43 pies control, comparando la medición del "Foot and Ankle Offset" totalmente automatizada frente al método semiautomático de referencia: en PCFD, la concordancia fue casi perfecta (coeficiente de correlación intraclase 0.897; diferencia media -0.12% ± 1.85%; p=.120); en controles, la diferencia media fue pequeña pero estadísticamente significativa (-0.56% ± 1.41%; p=.013) con concordancia sustancial (ICC 0.68); los autores concluyen que el método automatizado "respalda su uso como herramienta reproducible y que ahorra tiempo" — <em>J Foot Ankle Surg</em>, 15 dic (DOI: 10.1053/j.jfas.2026.12.010)</li>
+      <li><strong>Gao, Tan, Sang, Liu</strong> Estudio retrospectivo comparativo en 111 pacientes con uña encarnada (69 con procedimiento de Winograd con sutura de Uygur, 42 con una nueva técnica de pliegue lateral en T que preserva la matriz): a 1 mes, el dolor fue bajo en ambos grupos, la satisfacción cosmética alta fue más frecuente tras la técnica en T (78.57% vs. 43.48%; p&lt;.001) y no hubo recurrencia a los 7 meses tras la técnica en T (0.00% vs. 5.80%; p=.295, sin significación estadística) — <em>Foot Ankle Surg</em>, 11 dic (DOI: 10.1016/j.fas.2026.12.006)</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Disrupción · Aplicación clínica · Glosario</div>
+
+  <div class="section-card">
+    <div class="section-card-title red"><span>⚠️</span> DISRUPCIÓN — Hallazgos que Modifican el Manejo Estándar</div>
+    <div class="section-card-body">
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — La Carga Precoz No Empeora la Unión en Fracturas de Jones</div>
+        <p>Hooshivar et al. (JFAS, cohorte n=324) muestran que, en el manejo no operatorio de fracturas de Jones agudas, la carga tolerada en bota de movimiento controlado logró tasas de unión (98.3%) y tiempo a la unión (8.4 semanas) prácticamente idénticos a los del protocolo sin carga (97.7%; 8.4 semanas).</p>
+        <div class="verdict">Veredicto (según los datos del estudio): los propios autores concluyen que "no hay diferencia estadísticamente significativa en los desenlaces del manejo no operatorio, con carga o sin carga" — estudio retrospectivo de base administrativa, sin aleatorización.</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — La Unión Radiográfica Temprana en la Artrodesis TTC con Aloinjerto Sobreestima el Resultado a Largo Plazo</div>
+        <p>Malhotra et al. (FAI, serie n=27) muestran que la tasa de unión tibiotalar tras artrodesis TTC con aloinjerto de cabeza femoral cae de una cifra global de 78% a solo 50% en pacientes seguidos ≥24 meses, con 70% de reoperación global.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia IV (serie de casos de un solo centro); los propios autores advierten que "la unión radiográfica temprana debe interpretarse con cautela, y los pacientes deben ser asesorados en consecuencia".</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — El Alargamiento del Gastrocnemio en Cirugía de Aquiles Insercional No Muestra Beneficio Sostenido</div>
+        <p>Tay et al. (FAI, cohorte emparejada n=78) muestran que agregar alargamiento del gastrocnemio a la cirugía de tendinopatía insercional de Aquiles mejoró el cumplimiento de expectativas a los 3 meses (92.9% vs. 66.7%), pero esa diferencia no se mantuvo en el seguimiento posterior ni en las escalas de dolor a 2 años.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia III (cohorte retrospectiva con emparejamiento por propensión); los propios autores concluyen que el alargamiento "puede tener un beneficio temprano... pero sin beneficio sostenido a largo plazo frente a la cirugía aislada".</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title green"><span>🏥</span> APLICACIÓN CLÍNICA — Centro Trauma Ñuble</div>
+    <div class="section-card-body">
+      <div class="app-grid">
+        <div class="app-item">
+          <h4>Manejo de la Fractura de Jones — Lo que Muestra el Estudio</h4>
+          <p>Hooshivar et al. (JFAS, n=324) muestran que, en fracturas de Jones agudas tratadas de forma no operatoria, la carga tolerada en bota de movimiento controlado logró tasas de unión y tiempo a la unión equivalentes al protocolo sin carga.</p>
+        </div>
+        <div class="app-item">
+          <h4>Artrodesis TTC con Aloinjerto de Cabeza Femoral — Lo que Muestra el Estudio</h4>
+          <p>Malhotra et al. (FAI, n=27) muestran que esta técnica de salvataje logra limb salvage en 93% de casos de alto riesgo, pero con 70% de reoperación, 26% de infección profunda y caída de la unión tibiotalar a 50% con seguimiento ≥24 meses.</p>
+        </div>
+        <div class="app-item">
+          <h4>Alargamiento del Gastrocnemio en Tendinopatía Insercional de Aquiles — Lo que Muestra el Estudio</h4>
+          <p>Tay et al. (FAI, n=78) muestran que el alargamiento concomitante del gastrocnemio se asoció a mejor cumplimiento de expectativas a los 3 meses y a ausencia de reoperaciones, sin diferencia sostenida en dolor a 2 años frente a la cirugía IAT aislada.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title purple"><span>📚</span> GLOSARIO TÉCNICO</div>
+    <div class="section-card-body">
+      <div class="glos-grid">
+        <div class="glos-item">
+          <div class="glos-term">Fractura de Jones</div>
+          <div class="glos-def">Fractura en la unión metafisodiafisaria de la base del quinto metatarsiano, históricamente asociada a unión retrasada y no-unión por su localización. Hooshivar et al. (JFAS 2026) compararon el manejo con y sin carga en 324 pacientes tratados de forma no operatoria.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Artrodesis Tibiotalocalcánea (TTC) con Aloinjerto de Cabeza Femoral</div>
+          <div class="glos-def">Fusión combinada de tobillo y articulación subtalar con relleno de un aloinjerto óseo masivo (cabeza femoral) y fijación con clavo intramedular, usada como salvataje de extremidad en patología compleja de retropié con pérdida ósea segmentaria. Malhotra et al. (FAI 2026) reportaron los resultados en 27 pacientes.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Ángulo Delta (Rotacional Tibioperoneo Distal)</div>
+          <div class="glos-def">Ángulo medido en TC axial entre las superficies articulares del peroné y del maléolo medial, propuesto como herramienta diagnóstica de lesión sindesmal en fracturas agudas de tobillo. Okatar et al. (JFAS 2026) lo compararon con siete parámetros radiográficos y de TC convencionales en 128 pacientes.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Cirugía Mínimamente Invasiva de Bunion (MIBS) de Sexta Generación</div>
+          <div class="glos-def">Construcción contemporánea de MIBS con fijación única de tornillo dual-zone no compresivo y osteotomía rotacionalmente controlada del primer metatarsiano. Blitz y Grecea (JFAS 2026) evaluaron la corrección radiográfica, la consolidación y las complicaciones en 83 pies.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Semana 43 | Dr. Eduardo Otero — Centro Trauma Ñuble | Período: 11 – 17 de diciembre, 2026<br>
+  Fuentes: Foot &amp; Ankle International (FAI) · Journal of Foot &amp; Ankle Surgery (JFAS) · European Journal of Trauma and Emergency Surgery<br>
+  <em>Análisis académico crítico de uso interno. Según PubMed, contenido derivado exclusivamente de los abstracts originales de PubMed (pubmed.ncbi.nlm.nih.gov).</em>
+</div>
+
+</body>
+</html>
