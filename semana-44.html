@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana 44 — Actualización T&P 2026</title>
+<style>
+  :root{--navy:#0f2a4a;--teal:#1a7f8e;--green:#1e7c4b;--red:#c0392b;--gray:#f5f7fa;--text:#1a1a2e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:var(--text);}
+  .header{background:linear-gradient(135deg,var(--navy) 0%,#1a4a72 100%);color:white;padding:40px 48px 32px;border-bottom:4px solid var(--teal);}
+  .back{display:block;color:rgba(255,255,255,0.7);font-size:0.82rem;margin-bottom:16px;text-decoration:none;}
+  .back:hover{color:white;}
+  .header h1{font-size:1.9rem;font-weight:700;}
+  .header .sub{font-size:0.95rem;opacity:0.75;margin-top:6px;}
+  .header .meta{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;}
+  .meta-item{font-size:0.8rem;opacity:0.8;}
+  .badge-current{display:inline-block;background:#e74c3c;color:white;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:12px;margin-left:14px;vertical-align:middle;letter-spacing:0.5px;}
+  .container{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+  .section-label{font-size:0.73rem;text-transform:uppercase;font-weight:700;color:#888;letter-spacing:1px;margin-bottom:14px;margin-top:36px;}
+  .evidence-pill{display:inline-block;background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:2px 9px;font-size:0.72rem;font-weight:700;color:#e65100;margin-left:8px;}
+  .evidence-pill.rct{background:#e8f4ec;border-color:#a8d8b8;color:#145a32;}
+  .paper{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);padding:28px 32px;margin-bottom:20px;border-left:5px solid var(--teal);}
+  .paper.hot{border-left-color:var(--red);}
+  .paper.gold{border-left-color:#d4a017;box-shadow:0 2px 18px rgba(212,160,23,0.18);}
+  .paper-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+  .paper-num{background:var(--navy);color:white;border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;margin-top:2px;}
+  .paper-num.gold{background:#d4a017;}
+  .paper-title{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.45;}
+  .paper-meta{font-size:0.78rem;color:#777;margin-top:5px;line-height:1.7;}
+  .paper-meta strong{color:#555;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;}
+  .tag{background:var(--gray);border:1px solid #dce3ec;border-radius:8px;padding:3px 10px;font-size:0.70rem;color:#555;}
+  .tag.hot{background:#fdecea;border-color:#e8b4b4;color:var(--red);font-weight:700;}
+  .tag.new{background:#e6f4ec;border-color:#a8dab8;color:var(--green);font-weight:700;}
+  .tag.rct{background:#fff8e1;border-color:#ffe082;color:#7d5a00;font-weight:700;}
+  .divider{height:1px;background:#eef2f7;margin:6px 0 16px;}
+  .block{margin-top:14px;}
+  .block h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;color:#888;font-weight:700;margin-bottom:7px;}
+  .block p{font-size:0.90rem;line-height:1.65;color:#2a2a3e;}
+  .impacto{background:linear-gradient(135deg,#e8f4fd,#d8edf8);border-radius:10px;padding:14px 18px;margin-top:14px;}
+  .impacto h4{font-size:0.78rem;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:7px;letter-spacing:0.5px;}
+  .impacto p{font-size:0.88rem;line-height:1.6;color:#0e4050;}
+  .rct-box{background:linear-gradient(135deg,#fffde7,#fff8e1);border:1.5px solid #ffe082;border-radius:10px;padding:12px 18px;margin-bottom:14px;}
+  .rct-box p{font-size:0.84rem;color:#4a3800;font-weight:600;line-height:1.5;}
+  .others{background:white;border-radius:12px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,0.06);font-size:0.84rem;line-height:1.9;color:#444;}
+  .others ul{padding-left:18px;}
+  .section-card{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);overflow:hidden;margin-bottom:20px;}
+  .section-card-title{padding:14px 22px;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:10px;color:white;}
+  .section-card-title.red{background:#7b1010;}
+  .section-card-title.green{background:var(--green);}
+  .section-card-title.purple{background:#4a3580;}
+  .section-card-body{padding:16px 22px 22px;}
+  .disrupt-item{background:#fdecea;border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:14px 16px;margin:12px 0;}
+  .disrupt-label{font-size:0.70rem;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:6px;letter-spacing:0.5px;}
+  .disrupt-item p{font-size:0.88rem;line-height:1.6;color:#2a0a0a;}
+  .disrupt-item .verdict{margin-top:8px;font-weight:700;color:#7b1010;font-size:0.84rem;}
+  .app-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .app-item{background:#e6f4ec;border-radius:8px;padding:14px 16px;border-top:3px solid var(--green);}
+  .app-item h4{font-size:0.78rem;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .app-item p{font-size:0.84rem;line-height:1.65;color:#1a3325;}
+  .glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .glos-item{background:#f4f1fc;border-left:3px solid #6c5ce7;border-radius:0 8px 8px 0;padding:12px 14px;}
+  .glos-term{font-weight:700;font-size:0.88rem;color:#3a2570;margin-bottom:4px;}
+  .glos-def{font-size:0.82rem;color:#444;line-height:1.55;}
+  .footer{text-align:center;padding:24px;font-size:0.76rem;color:#888;border-top:1px solid #dce3ec;margin-top:32px;}
+  a{color:var(--teal);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  @media(max-width:768px){.app-grid{grid-template-columns:1fr;}.glos-grid{grid-template-columns:1fr;}.header{padding:24px 20px;}.container{padding:20px 14px;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="back" href="index-typ-2026.html">← Volver al índice</a>
+  <h1>Semana 44 · Actualización T&amp;P 2026 <span class="badge-current">SEMANA ACTUAL</span></h1>
+  <div class="sub">Dr. Eduardo Otero · Cirugía de Tobillo, Pie y Medicina Deportiva</div>
+  <div class="meta">
+    <div class="meta-item">📅 18 – 24 de diciembre, 2026</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📄 8 papers seleccionados</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📚 Foot &amp; Ankle Surgery (ESFAS) · Journal of Foot &amp; Ankle Surgery (JFAS) · Knee Surgery, Sports Traumatology, Arthroscopy (KSSTA) · Clinical Orthopaedics and Related Research (CORR) · Arthroscopy · JB &amp; JS Open Access</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-label">Top 8 — seleccionados por impacto clínico y nivel de evidencia</div>
+
+  <!-- PAPER 1 — HOT: FIBULAR IM NAIL VS PLATE RCT -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">1</div>
+      <div>
+        <div class="paper-title">Comparison of Clinical Outcomes Following Fibular Intramedullary Nailing Versus Open Reduction and Internal Plate Fixation for Unstable Ankle Fractures: A Prospective Randomized Controlled Trial</div>
+        <div class="paper-meta">
+          <strong>Lim, Yi, Chung, Kim, Lee</strong><br>
+          Foot &amp; Ankle Surgery (ESFAS) · 14 diciembre 2026
+          <span class="evidence-pill rct">Nivel I — Ensayo clínico aleatorizado prospectivo, n=66 aleatorizados, 60 completaron seguimiento a 36 meses (clavo n=29, placa n=31)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43212196/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag rct">RCT · Nivel I</span>
+      <span class="tag">Fractura de tobillo inestable · Clavo IM del peroné vs. placa</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Ensayo clínico aleatorizado prospectivo que comparó la fijación con clavo intramedular del peroné frente a la reducción abierta y fijación interna con placa para fracturas inestables de tobillo. De 66 pacientes aleatorizados, 60 completaron el seguimiento a 36 meses (clavo, 29; placa, 31). El desenlace primario fue el Foot and Ankle Outcome Score (FAOS); los desenlaces secundarios incluyeron escalas clínicas, resultados radiográficos y complicaciones. <strong>Hallazgo principal:</strong> no se observaron diferencias significativas entre grupos en los desenlaces clínicos. El tiempo a la unión fue de 13.2 frente a 14.0 semanas (p=.151). El offset cortical &gt;3 mm ocurrió en 3/29 frente a 0/31 pacientes (p=.107), y las complicaciones de herida en 0/29 frente a 3/31 (p=.238). La artrosis postraumática avanzada ocurrió en dos pacientes por grupo.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "no se detectaron diferencias significativas entre grupos" en los desenlaces clínicos y radiográficos, y "el clavo del peroné puede ser una alternativa mínimamente invasiva a la placa, aunque el offset cortical residual amerita atención a la reducción de la fractura".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 2 — HOT: ESSKA-AFAS ACHILLES CONSENSUS -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">2</div>
+      <div>
+        <div class="paper-title">The ESSKA-AFAS 2026 Achilles Tendon Rupture Formal Consensus: Part 1 Terminology, Diagnosis and Treatment</div>
+        <div class="paper-meta">
+          <strong>Carmont, Spennacchio, Kocaoglu, Beaufils, Cretnik, y 31 colaboradores más</strong><br>
+          Knee Surgery, Sports Traumatology, Arthroscopy (KSSTA) · 23 diciembre 2026
+          <span class="evidence-pill">Nivel I — Consenso formal ESSKA, 36 expertos de 19 países europeos (proceso Delphi de 3 rondas)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43230937/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Rotura de tendón de Aquiles · Consenso formal ESSKA-AFAS</span>
+      <span class="tag">36 expertos · 19 países europeos</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Consenso formal de la European Society for Sports Traumatology, Knee and Arthroscopy (ESSKA) sobre terminología, diagnóstico y tratamiento de la rotura de tendón de Aquiles (ATR), con 36 expertos de 19 países europeos (12 en el grupo director, 21 en el grupo de calificación) que valoraron enunciados en escala Likert a lo largo de un proceso de tres rondas. <strong>Hallazgo principal:</strong> el grupo director seleccionó 13 preguntas de las 32 desarrolladas para el consenso completo, que generaron 16 enunciados de respuesta. Se logró acuerdo fuerte en 12 enunciados y acuerdo relativo en 1, con una mediana de acuerdo de 9 en una escala de 9 puntos. Ocho enunciados recibieron grado de recomendación A o B, dos grado C y seis grado D. La rotura completa aguda habitualmente puede diagnosticarse de forma clínica, recomendándose imagen cuando el diagnóstico, la localización o la severidad son inciertos. El tratamiento debe individualizarse según las características de la rotura, la localización, las comorbilidades, las demandas funcionales y las preferencias del paciente: tanto el tratamiento quirúrgico como el no quirúrgico son apropiados para roturas agudas de la porción media; las roturas musculotendinosas se manejan generalmente de forma no quirúrgica, mientras que las roturas distales y las crónicas sintomáticas requieren cirugía con mayor frecuencia.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "este consenso proveerá guía para el manejo de la rotura de tendón de Aquiles para el cirujano ortopédico general".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 3 — NEW: TARSAL COALITION ALIGNMENT PATTERN -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">3</div>
+      <div>
+        <div class="paper-title">Tarsal Coalition Is Not Associated With a Uniform Foot-alignment Pattern: Evidence From Radiographic Equivalence Testing and Dynamic Pedobarographic Assessment</div>
+        <div class="paper-meta">
+          <strong>Park, Kim, Park, Park, Zhang, Park, Rhee, Abdel-Baki, Kim</strong><br>
+          Clinical Orthopaedics and Related Research (CORR) · 21 diciembre 2026
+          <span class="evidence-pill">Nivel III — Estudio retrospectivo comparativo, n=137 pacientes (153 pies) con coalición tarsiana vs. controles</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43221846/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Coalición tarsiana · Patrón de alineación del pie</span>
+      <span class="tag">Pedobarografía dinámica · n=153 pies</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio retrospectivo comparativo en 137 pacientes (153 pies) con coalición talocalcánea o calcaneonavicular, que evaluó si los pies con coalición tarsiana muestran un patrón radiográfico de alineación consistente (planovalgo) frente a valores normativos pediátricos mediante pruebas de equivalencia, categorizó los patrones de alineación transversal y sagital, y comparó la carga plantar dinámica (pedobarografía) con controles de edad y sexo comparables, además de evaluar cambios tras la excisión de la coalición sin realineamiento óseo concomitante. <strong>Hallazgo principal:</strong> radiográficamente, todos los parámetros de alineación excepto el ángulo lateral talo-primer metatarsiano cumplieron los criterios de equivalencia respecto a valores normativos, es decir, como grupo no mostraron un patrón consistente de planovalgo. Los patrones de alineación fueron heterogéneos: ninguna combinación transversal/sagital representó más de un tercio de la cohorte, y la configuración combinada verdadera de planovalgo (abducido, arco bajo) se observó en solo 5% (8/153) de los pies. En pedobarografía dinámica, los pies con coalición tuvieron mayor carga relativa en el antepié lateral (impulso vertical relativo medio 0.19 ± 0.08 vs. 0.14 ± 0.05; p=.003) y menor carga en el mediopié medial frente a controles, con un índice AP más corto (66 ± 13 vs. 72 ± 9; p=.01) y mayor índice de excursión (19 ± 9 vs. 13 ± 6; p=.003). Tras la excisión sin realineamiento óseo, el dolor mejoró (EVA mediana de 5 a 1), pero los cambios en alineación estática fueron modestos y, tras ajuste por comparaciones múltiples, ninguna medida pedobarográfica mostró evidencia de cambio posoperatorio.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "los cirujanos no deberían usar la apariencia de pie plano por sí sola para justificar agregar un procedimiento de realineamiento en pacientes con coalición tarsiana; las decisiones sobre realineamiento adjunto deben basarse en deformidad objetivamente documentada y clínicamente relevante".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 4 — NEW: SUBCHONDRAL BONE SCLEROSIS OCL TALUS -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">4</div>
+      <div>
+        <div class="paper-title">Subchondral Bone Sclerosis Is Associated With Relatively Poor Surgical Outcomes After Arthroscopic Bone Marrow Stimulation for Cystic Osteochondral Lesions of the Talus</div>
+        <div class="paper-meta">
+          <strong>Cheng, Cai, Liu, Su, Wang, Hu, Guo, Jiao, Jiang</strong><br>
+          Arthroscopy · 22 diciembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte comparativa retrospectiva, n=78 (SBS n=38, sin SBS n=40), seguimiento medio 65.9 y 73.7 meses</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43226470/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Lesión osteocondral quística del astrágalo · Esclerosis ósea subcondral</span>
+      <span class="tag">Estimulación de médula ósea artroscópica · n=78</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio de cohorte comparativo retrospectivo en pacientes con lesiones osteocondrales quísticas del astrágalo sometidos a estimulación de médula ósea artroscópica entre 2021 y 2023, con seguimiento mínimo de 2 años, que evaluó la asociación entre la esclerosis ósea subcondral (SBS, definida como regiones pericísticas hiperdensas en TC preoperatoria) y los resultados posoperatorios. El desenlace primario fue el Foot and Ankle Outcome Score; los secundarios incluyeron la escala AOFAS-Hindfoot y resultados radiológicos. <strong>Hallazgo principal:</strong> de 78 pacientes (SBS, n=38; sin SBS, n=40), comparables en sexo, edad, IMC y dimensiones del quiste, el grupo SBS tuvo puntajes posoperatorios significativamente más bajos en AOFAS-Hindfoot (79.7 ± 7.6 vs. 89.9 ± 6.4; p&lt;.001) y en el FAOS total (75.0 ± 10.8 vs. 88.7 ± 6.5; p&lt;.001), menores puntajes MOCART de reparación cartilaginosa (76.00 ± 7.50 vs. 84.80 ± 9.87; p=.004) y una tasa de recurrencia quística más alta (63.2% vs. 15.0%; p&lt;.001). La interacción entre profundidad del quiste y profundidad de SBS se asoció significativamente con el FAOS posoperatorio (β=-0.859; IC95% -1.603 a -0.116; p=.027).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "la SBS se asoció con resultados clínicos y radiológicos inferiores... y una mayor profundidad de esclerosis puede amplificar el impacto adverso de la profundidad del quiste sobre la función posoperatoria del tobillo", por lo que "debería considerarse junto con la profundidad del quiste durante la evaluación pronóstica preoperatoria".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 5 — NEW: ROTATIONAL VS TRANSLATIONAL VARUS ANKLE OA WBCT -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">5</div>
+      <div>
+        <div class="paper-title">Rotational Versus Translational Patterns in Varus Ankle Osteoarthritis With Advanced Talar Tilt: A Weight-Bearing CT Comparison</div>
+        <div class="paper-meta">
+          <strong>Kim, Kyung, Kim, Chung, Lee, Lee</strong><br>
+          Foot &amp; Ankle Surgery (ESFAS) · 17 diciembre 2026
+          <span class="evidence-pill">Nivel III — Estudio comparativo retrospectivo, n=95 tobillos (rotacional n=48, translacional n=47)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43234654/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Artrosis vara de tobillo · TC de carga (WBCT)</span>
+      <span class="tag">Patrón rotacional vs. translacional · n=95 tobillos</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio comparativo retrospectivo en 95 tobillos con inclinación talar ≥15° clasificados como patrón rotacional (n=48) o translacional (n=47), que comparó la alineación multiplanar mediante radiografías y TC de carga (WBCT), con regresión lineal multivariable ajustada por edad, sexo, IMC e inclinación talar. <strong>Hallazgo principal:</strong> en los parámetros independientes del criterio de clasificación, el patrón translacional mostró mayor razón tibiotalar (39.4% vs. 30.0%), ángulo de Meary lateral más positivo (5.5° vs. -7.9°), y mayores razón de rotación talar (1.8 vs. -0.1), ángulo de inclinación subtalar (16.5° vs. 9.5°) y ángulo de inclinación calcánea (106.1° vs. 96.5°); todas las diferencias se mantuvieron significativas tras el ajuste.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "los dos patrones difirieron en parámetros de alineación sagital, subtalar y axial más allá de la inclinación talar coronal", y "la WBCT puede complementar a las radiografías al identificar diferencias no capturadas solo por la inclinación talar coronal".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 6 — NEW: ESWT LONG-TERM PLANTAR FASCIOPATHY -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">6</div>
+      <div>
+        <div class="paper-title">The Longer-Term Outcomes of Patients With Plantar Fasciopathy Treated With ESWT and Rehabilitation</div>
+        <div class="paper-meta">
+          <strong>Tijare, Wheeler</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 22 diciembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte retrospectiva, n=37 respondedores, seguimiento medio 6.5 años (rango 1.4-10 años)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43228343/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Fasciopatía plantar crónica · Ondas de choque extracorpóreas (ESWT)</span>
+      <span class="tag">Seguimiento a largo plazo · n=37</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio de cohorte retrospectivo que investigó los resultados a largo plazo de pacientes tratados con terapia de ondas de choque extracorpórea (ESWT) radial más un programa de rehabilitación estructurado, por fasciopatía plantar crónica (duración mínima de síntomas de 6 meses) confirmada clínica y radiológicamente en una clínica única de medicina del deporte, contactados al menos 12 meses después del tratamiento mediante cuestionario con múltiples medidas de resultado reportadas por el paciente validadas, comparadas con los datos de síntomas pretratamiento. <strong>Hallazgo principal:</strong> en 37 respondedores (edad media 74.1 años, rango 29-80), con seguimiento medio de 6.5 años (rango 1.4-10 años), se observaron mejorías significativas en dolor y función local del pie —medidas con Numerical Rating Scale, Foot Function Index y Foot and Ankle Ability Measure— a los 3 y 6 meses, que se mantuvieron en el seguimiento a largo plazo.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "existen mejorías significativas a largo plazo en el dolor y la función local del pie" tras ESWT radial junto con un programa de rehabilitación estructurado en pacientes con fasciopatía plantar, y estos beneficios "se observaron a los 3 meses, 6 meses y generalmente se mantuvieron en el seguimiento a más largo plazo".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 7 — NEW: MODIFIED LAPIDUS HINDFOOT ALIGNMENT -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">7</div>
+      <div>
+        <div class="paper-title">Modified Lapidus Effect on Hindfoot Alignment with Varying Fixation Techniques</div>
+        <div class="paper-meta">
+          <strong>Schwab, Wireman, Cook, Ramdass, Nowak, Strand</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 22 diciembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte retrospectiva, n=126 pacientes (87 mujeres, 39 hombres)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43228344/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Artrodesis de Lapidus modificada · Alineación del retropié</span>
+      <span class="tag">Constructos de fijación · n=126</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio de cohorte retrospectivo en 126 pacientes (87 mujeres, 39 hombres) sometidos a artrodesis tarsometatarsiana (TMT) del primer radio entre enero de 2016 y julio de 2021, que evaluó cambios en siete parámetros radiográficos del retropié (ángulo talocalcáneo lateral, ángulo de Meary lateral, ángulo de inclinación calcánea, ángulo de declinación talar, descubrimiento de la cabeza talar en AP, ángulo de Meary en AP y posición sesamoidea tibial) tras artrodesis de Lapidus modificada, y si distintos constructos de fijación TMT e intercuneiforme influían en la corrección radiográfica a lo largo del tiempo, con comparación entre seis constructos de fijación. <strong>Hallazgo principal:</strong> se observaron cambios estadísticamente significativos en el ángulo de Meary lateral (p&lt;.001), el ángulo de inclinación calcánea, el ángulo de declinación talar, el descubrimiento de la cabeza talar en AP, el ángulo de Meary en AP y la posición sesamoidea tibial. No hubo diferencias significativas entre los subgrupos de fijación (p&gt;.05).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, la artrodesis de Lapidus modificada "se asoció con mejorías estadísticamente significativas en parámetros radiográficos seleccionados de alineación del retropié" en pacientes con hallux abductovalgus y arquitectura valga del retropié, y "no se detectaron diferencias estadísticamente significativas en la corrección radiográfica entre los seis constructos de fijación evaluados".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 8 — NEW: SCARF DOUBLE-GROOVE MORTISE TENON + AKIN HV -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">8</div>
+      <div>
+        <div class="paper-title">Combined Scarf with a Double-Groove Mortise Tenon Structure and Akin Osteotomy for Hallux Valgus Correction</div>
+        <div class="paper-meta">
+          <strong>Chang, Gan, Xu, Jiao, Wang, Chen, Zhao, Dai</strong><br>
+          JB &amp; JS Open Access · 24 diciembre 2026
+          <span class="evidence-pill">Nivel IV — Serie de casos, n=27 pacientes (39 pies), seguimiento &gt;24 meses</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43225913/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Hallux valgus · Scarf de mortaja y espiga de doble ranura + Akin</span>
+      <span class="tag">Serie de casos · n=27 (39 pies)</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio que evaluó la eficacia de una osteotomía scarf corta modificada con estructura de mortaja y espiga de doble ranura ("double-groove mortise and tenon"), combinada con osteotomía de Akin, para la corrección de hallux valgus en 27 pacientes (39 pies) seguidos por más de 24 meses. La evaluación clínica incluyó EVA, AOFAS y MOXFQ; la radiográfica midió el ángulo de hallux valgus (HVA), el ángulo intermetatarsiano (IMA), el ángulo articular metatarsiano distal (DMAA) y un parámetro novedoso, el "first metatarsal axial ray alignment" (FMARA), cuya fiabilidad inter e intraobservador y correlación con el cambio en HVA también se analizaron. <strong>Hallazgo principal:</strong> a la última revisión, la EVA mediana mejoró de 5.0 a 0.0 (p&lt;.0001) y el AOFAS alcanzó 94 (rango intercuartílico 92-99). Radiográficamente, la mediana del HVA disminuyó de 33.4° a 6.3°, el IMA de 14.6° a 2.9°, el DMAA de 18.5° a 6.6° y el FMARA de 19.0° a 4.3° (todos p&lt;.0001). El FMARA mostró excelente fiabilidad intraobservador (CCI 0.872-0.977) e interobservador (preoperatorio 0.886; posoperatorio 0.927), y el cambio en FMARA se correlacionó fuertemente con el cambio en HVA (ρ=0.610). Las complicaciones se limitaron a entumecimiento transitorio del dedo (1 pie) y prominencia sintomática de tornillo que requirió su retiro (3 pies); no se observaron recurrencias.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "la osteotomía scarf de mortaja y espiga de doble ranura combinada con osteotomía de Akin provee una corrección de hallux valgus estable y efectiva".</p>
+    </div>
+  </div>
+
+  <div class="section-label">También publicado esta semana</div>
+  <div class="others">
+    <ul>
+      <li><strong>Sorensen, Patel, Deig, Hasty, DeHeer</strong> Serie retrospectiva de 15 pacientes consecutivos sometidos al procedimiento SERI con modificación DeHeer (técnica de banda de tensión mínimamente invasiva) para hallux valgus: a seguimiento medio de 16 semanas, el ángulo abductor del hallux mejoró de 19.4° a 3.9°, el IMA de 10.4° a 4.5° y el DMAA de 11.8° a 2.5° (todos p&lt;.001), sin cambio significativo en la longitud del primer metatarsiano (66.5 ± 7.7 mm a 64.7 ± 7.2 mm; p=.569) — <em>Foot Ankle Spec</em>, 23 dic (DOI: 10.1177/19386400261514143)</li>
+      <li><strong>Donnelly, Jones, Lewis, Haider, Patel, Jeyaseelan</strong> Revisión sistemática PRISMA (16 estudios, 253 coaliciones) sobre el tratamiento quirúrgico de la coalición tarsiana en adultos: la resección de coalición calcaneonavicular tuvo 8.9% (4/45) de revisión, incluyendo 6.7% de conversión a artrodesis; en una serie de resección de coalición talocalcánea, 27.5% (19/69) reportó rigidez del retropié; los autores concluyen que "existe una carencia crítica de evidencia de alta calidad para guiar el tratamiento de la coalición tarsiana en adultos" — <em>Foot Ankle Spec</em>, 23 dic (DOI: 10.1177/19386400261515765)</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Disrupción · Aplicación clínica · Glosario</div>
+
+  <div class="section-card">
+    <div class="section-card-title red"><span>⚠️</span> DISRUPCIÓN — Hallazgos que Modifican el Manejo Estándar</div>
+    <div class="section-card-body">
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — El Clavo Intramedular del Peroné Iguala a la Placa en Fracturas Inestables de Tobillo</div>
+        <p>Lim et al. (Foot Ankle Surg, RCT n=60) muestran que la fijación con clavo intramedular del peroné no difirió significativamente de la placa en el FAOS ni en el tiempo a la unión (13.2 vs. 14.0 semanas) a 36 meses de seguimiento.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia I (ensayo aleatorizado); los propios autores señalan que "el offset cortical residual amerita atención a la reducción de la fractura", y el offset cortical &gt;3 mm solo ocurrió en el grupo de clavo (3/29 vs. 0/31; p=.107, sin significación estadística).</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — La Apariencia de Pie Plano en Coalición Tarsiana No Justifica por Sí Sola un Realineamiento Óseo</div>
+        <p>Park et al. (CORR, n=153 pies) muestran que, como grupo, los pies con coalición tarsiana no presentan un patrón de planovalgo consistente frente a valores normativos, y que la configuración combinada verdadera de planovalgo ocurrió en solo 5% (8/153) de los pies.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia III (estudio pronóstico retrospectivo); los propios autores concluyen que "las decisiones sobre realineamiento adjunto deben basarse en deformidad objetivamente documentada y clínicamente relevante", no en la apariencia de pie plano.</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — La Esclerosis Subcondral Preoperatoria Predice Peores Resultados en Lesiones Osteocondrales del Astrágalo</div>
+        <p>Cheng et al. (Arthroscopy, n=78) muestran que la esclerosis ósea subcondral preoperatoria se asoció a puntajes funcionales significativamente más bajos (AOFAS-Hindfoot 79.7 vs. 89.9) y a una tasa de recurrencia quística más de cuatro veces mayor (63.2% vs. 15.0%) tras estimulación de médula ósea artroscópica.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia III (cohorte comparativa retrospectiva); los propios autores concluyen que la esclerosis ósea subcondral "debería considerarse junto con la profundidad del quiste durante la evaluación pronóstica preoperatoria".</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title green"><span>🏥</span> APLICACIÓN CLÍNICA — Centro Trauma Ñuble</div>
+    <div class="section-card-body">
+      <div class="app-grid">
+        <div class="app-item">
+          <h4>Fijación de Fractura Inestable de Tobillo — Lo que Muestra el Estudio</h4>
+          <p>Lim et al. (Foot Ankle Surg, RCT n=60) muestran que el clavo intramedular del peroné no difirió significativamente de la placa en desenlaces clínicos ni en tiempo a la unión a 36 meses, con offset cortical &gt;3 mm presente solo en el grupo de clavo.</p>
+        </div>
+        <div class="app-item">
+          <h4>Lesiones Osteocondrales del Astrágalo — Lo que Muestra el Estudio</h4>
+          <p>Cheng et al. (Arthroscopy, n=78) muestran que la esclerosis ósea subcondral preoperatoria se asoció a peores resultados funcionales y radiológicos y a mayor recurrencia quística tras estimulación de médula ósea artroscópica.</p>
+        </div>
+        <div class="app-item">
+          <h4>Coalición Tarsiana — Lo que Muestra el Estudio</h4>
+          <p>Park et al. (CORR, n=153 pies) muestran que los pies con coalición tarsiana no presentan un patrón de alineación uniforme y que la configuración combinada verdadera de planovalgo es infrecuente (5%).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title purple"><span>📚</span> GLOSARIO TÉCNICO</div>
+    <div class="section-card-body">
+      <div class="glos-grid">
+        <div class="glos-item">
+          <div class="glos-term">Clavo Intramedular del Peroné</div>
+          <div class="glos-def">Técnica de fijación mínimamente invasiva propuesta como alternativa a la placa para fracturas inestables de tobillo. Lim et al. (Foot Ankle Surg 2026) la compararon con la placa en un ensayo aleatorizado con seguimiento a 36 meses.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Consenso Formal ESSKA</div>
+          <div class="glos-def">Metodología de consenso de la European Society for Sports Traumatology, Knee and Arthroscopy, con un grupo director y un grupo de calificación que valoran enunciados en escala Likert durante rondas sucesivas hasta alcanzar acuerdo. Carmont et al. (KSSTA 2026) la aplicaron a la rotura de tendón de Aquiles.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Esclerosis Ósea Subcondral (SBS)</div>
+          <div class="glos-def">Regiones pericísticas hiperdensas visibles en TC preoperatoria, asociadas en este estudio a peores resultados funcionales y radiológicos tras estimulación de médula ósea en lesiones osteocondrales quísticas del astrágalo. Cheng et al. (Arthroscopy 2026) la evaluaron en 78 pacientes.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">First Metatarsal Axial Ray Alignment (FMARA)</div>
+          <div class="glos-def">Parámetro radiográfico novedoso propuesto para evaluar la alineación axial del primer radio en hallux valgus, con fiabilidad inter e intraobservador reportada. Chang et al. (JB JS Open Access 2026) lo correlacionaron con el cambio en el ángulo de hallux valgus tras osteotomía scarf y Akin.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Semana 44 | Dr. Eduardo Otero — Centro Trauma Ñuble | Período: 18 – 24 de diciembre, 2026<br>
+  Fuentes: Foot &amp; Ankle Surgery (ESFAS) · Journal of Foot &amp; Ankle Surgery (JFAS) · Knee Surgery, Sports Traumatology, Arthroscopy (KSSTA) · Clinical Orthopaedics and Related Research (CORR) · Arthroscopy · JB &amp; JS Open Access<br>
+  <em>Análisis académico crítico de uso interno. Según PubMed, contenido derivado exclusivamente de los abstracts originales de PubMed (pubmed.ncbi.nlm.nih.gov).</em>
+</div>
+
+</body>
+</html>
