@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana 45 — Actualización T&P 2026</title>
+<style>
+  :root{--navy:#0f2a4a;--teal:#1a7f8e;--green:#1e7c4b;--red:#c0392b;--gray:#f5f7fa;--text:#1a1a2e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:var(--text);}
+  .header{background:linear-gradient(135deg,var(--navy) 0%,#1a4a72 100%);color:white;padding:40px 48px 32px;border-bottom:4px solid var(--teal);}
+  .back{display:block;color:rgba(255,255,255,0.7);font-size:0.82rem;margin-bottom:16px;text-decoration:none;}
+  .back:hover{color:white;}
+  .header h1{font-size:1.9rem;font-weight:700;}
+  .header .sub{font-size:0.95rem;opacity:0.75;margin-top:6px;}
+  .header .meta{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;}
+  .meta-item{font-size:0.8rem;opacity:0.8;}
+  .badge-current{display:inline-block;background:#e74c3c;color:white;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:12px;margin-left:14px;vertical-align:middle;letter-spacing:0.5px;}
+  .container{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+  .section-label{font-size:0.73rem;text-transform:uppercase;font-weight:700;color:#888;letter-spacing:1px;margin-bottom:14px;margin-top:36px;}
+  .evidence-pill{display:inline-block;background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:2px 9px;font-size:0.72rem;font-weight:700;color:#e65100;margin-left:8px;}
+  .evidence-pill.rct{background:#e8f4ec;border-color:#a8d8b8;color:#145a32;}
+  .paper{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);padding:28px 32px;margin-bottom:20px;border-left:5px solid var(--teal);}
+  .paper.hot{border-left-color:var(--red);}
+  .paper.gold{border-left-color:#d4a017;box-shadow:0 2px 18px rgba(212,160,23,0.18);}
+  .paper-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+  .paper-num{background:var(--navy);color:white;border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;margin-top:2px;}
+  .paper-num.gold{background:#d4a017;}
+  .paper-title{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.45;}
+  .paper-meta{font-size:0.78rem;color:#777;margin-top:5px;line-height:1.7;}
+  .paper-meta strong{color:#555;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;}
+  .tag{background:var(--gray);border:1px solid #dce3ec;border-radius:8px;padding:3px 10px;font-size:0.70rem;color:#555;}
+  .tag.hot{background:#fdecea;border-color:#e8b4b4;color:var(--red);font-weight:700;}
+  .tag.new{background:#e6f4ec;border-color:#a8dab8;color:var(--green);font-weight:700;}
+  .tag.rct{background:#fff8e1;border-color:#ffe082;color:#7d5a00;font-weight:700;}
+  .divider{height:1px;background:#eef2f7;margin:6px 0 16px;}
+  .block{margin-top:14px;}
+  .block h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;color:#888;font-weight:700;margin-bottom:7px;}
+  .block p{font-size:0.90rem;line-height:1.65;color:#2a2a3e;}
+  .impacto{background:linear-gradient(135deg,#e8f4fd,#d8edf8);border-radius:10px;padding:14px 18px;margin-top:14px;}
+  .impacto h4{font-size:0.78rem;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:7px;letter-spacing:0.5px;}
+  .impacto p{font-size:0.88rem;line-height:1.6;color:#0e4050;}
+  .rct-box{background:linear-gradient(135deg,#fffde7,#fff8e1);border:1.5px solid #ffe082;border-radius:10px;padding:12px 18px;margin-bottom:14px;}
+  .rct-box p{font-size:0.84rem;color:#4a3800;font-weight:600;line-height:1.5;}
+  .others{background:white;border-radius:12px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,0.06);font-size:0.84rem;line-height:1.9;color:#444;}
+  .others ul{padding-left:18px;}
+  .section-card{background:white;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,0.07);overflow:hidden;margin-bottom:20px;}
+  .section-card-title{padding:14px 22px;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:10px;color:white;}
+  .section-card-title.red{background:#7b1010;}
+  .section-card-title.green{background:var(--green);}
+  .section-card-title.purple{background:#4a3580;}
+  .section-card-body{padding:16px 22px 22px;}
+  .disrupt-item{background:#fdecea;border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:14px 16px;margin:12px 0;}
+  .disrupt-label{font-size:0.70rem;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:6px;letter-spacing:0.5px;}
+  .disrupt-item p{font-size:0.88rem;line-height:1.6;color:#2a0a0a;}
+  .disrupt-item .verdict{margin-top:8px;font-weight:700;color:#7b1010;font-size:0.84rem;}
+  .app-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .app-item{background:#e6f4ec;border-radius:8px;padding:14px 16px;border-top:3px solid var(--green);}
+  .app-item h4{font-size:0.78rem;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .app-item p{font-size:0.84rem;line-height:1.65;color:#1a3325;}
+  .glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .glos-item{background:#f4f1fc;border-left:3px solid #6c5ce7;border-radius:0 8px 8px 0;padding:12px 14px;}
+  .glos-term{font-weight:700;font-size:0.88rem;color:#3a2570;margin-bottom:4px;}
+  .glos-def{font-size:0.82rem;color:#444;line-height:1.55;}
+  .footer{text-align:center;padding:24px;font-size:0.76rem;color:#888;border-top:1px solid #dce3ec;margin-top:32px;}
+  a{color:var(--teal);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  @media(max-width:768px){.app-grid{grid-template-columns:1fr;}.glos-grid{grid-template-columns:1fr;}.header{padding:24px 20px;}.container{padding:20px 14px;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="back" href="index-typ-2026.html">← Volver al índice</a>
+  <h1>Semana 45 · Actualización T&amp;P 2026 <span class="badge-current">SEMANA ACTUAL</span></h1>
+  <div class="sub">Dr. Eduardo Otero · Cirugía de Tobillo, Pie y Medicina Deportiva</div>
+  <div class="meta">
+    <div class="meta-item">📅 25 – 31 de diciembre, 2026</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📄 8 papers seleccionados</div>
+    &nbsp;&nbsp;
+    <div class="meta-item">📚 Foot &amp; Ankle Specialist (Foot Ankle Spec) · Journal of Foot &amp; Ankle Surgery (JFAS) · Foot &amp; Ankle International (FAI) · Foot &amp; Ankle Surgery (ESFAS)</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-label">Top 8 — seleccionados por impacto clínico y nivel de evidencia</div>
+
+  <!-- PAPER 1 — HOT: SURGEON SPECIALTY ANKLE ORIF OUTCOMES -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">1</div>
+      <div>
+        <div class="paper-title">Short- and Long-Term Complications Following Ankle Fracture Surgery By Surgeon Specialty: An Analysis of the PearlDiver National Healthcare Claims Database</div>
+        <div class="paper-meta">
+          <strong>Albright, Fleischer, Liu, DeHeer, Meyr, Patel, Tower</strong><br>
+          Foot &amp; Ankle Specialist (Foot Ankle Spec) · 29 diciembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte retrospectiva sobre base de datos nacional de reclamos (PearlDiver), n=350,712 fracturas de tobillo con ORIF, 2010–2023</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43254801/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">ORIF de fractura de tobillo · Especialidad del cirujano</span>
+      <span class="tag">Base de datos PearlDiver · n=350,712</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Estudio sobre una gran base de datos nacional de reclamos (PearlDiver) que comparó resultados entre cirujanos podiátricos y ortopédicos tras reducción abierta y fijación interna (ORIF) de fracturas de tobillo unimaleolares, bimaleolares o trimaleolares, con o sin fijación sindesmótica, en adultos ≥18 años tratados dentro de los 30 días del diagnóstico, entre enero de 2010 y abril de 2023 (n=350,712). El desenlace primario fue el tiempo a cirugía de revisión por artrosis postraumática o retardo/no unión (modelos de riesgos proporcionales de Cox); los secundarios incluyeron tromboembolismo venoso, infección y reingreso a 90 días, y retardo/no unión al año. <strong>Hallazgo principal:</strong> tras ajustar por covariables relevantes, incluyendo tipo y severidad de fractura, no hubo diferencia en el riesgo de conversión a largo plazo a artrodesis o artroplastia de implante de tobillo entre especialidades (razón de riesgo ajustada 0.98; IC95% 0.56–1.74). Los cirujanos podiátricos se asociaron con menor riesgo de reingreso (OR ajustado 0.69; IC95% 0.63–0.77), infección (OR 0.72; IC95% 0.53–0.95), tromboembolismo venoso (OR 0.59; IC95% 0.47–0.74), retardo/no unión (OR 0.44; IC95% 0.31–0.61) y retiro de material (HR 0.88; IC95% 0.81–0.95).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "los cirujanos podiátricos demuestran resultados posoperatorios a corto plazo favorables y resultados a largo plazo equivalentes en comparación con los cirujanos ortopédicos" tras ORIF de tobillo.</p>
+    </div>
+  </div>
+
+  <!-- PAPER 2 — HOT: ICCRA CONSENSUS REVISION/SALVAGE OLT -->
+  <div class="paper hot">
+    <div class="paper-header">
+      <div class="paper-num">2</div>
+      <div>
+        <div class="paper-title">Revision and Salvage Management of Failed Osteochondral Lesions of the Talus: Proceedings of the International Consensus Meetings on Cartilage Repair of the Ankle</div>
+        <div class="paper-meta">
+          <strong>Rubin, Tham, Butler, Gauthier, Kennedy, y 70 colaboradores más (International Society for Cartilage Repair of the Ankle)</strong><br>
+          Foot &amp; Ankle Specialist (Foot Ankle Spec) · listado en PubMed 17 diciembre 2026
+          <span class="evidence-pill">Nivel V — Consenso formal, proceso Delphi modificado, 75 expertos de 25 países y 1 territorio (reuniones ICCRA 2017 y 2025)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43206698/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag hot">🔥 HOT</span>
+      <span class="tag">Lesión osteocondral fracasada del astrágalo · Consenso ICCRA</span>
+      <span class="tag">75 expertos · 25 países</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Actas del International Congress on Cartilage Repair of the Ankle (ICCRA) que resumen las conclusiones alcanzadas sobre el manejo de lesiones osteocondrales del astrágalo (OLT) fracasadas, dada la evidencia comparativa limitada que guía el tratamiento de revisión y rescate. Dos reuniones emplearon un proceso Delphi modificado con encuestas electrónicas ciegas, revisión de literatura, discusión presencial y votación final anónima; el panel de 2017 comprendió 75 expertos de 25 países y 1 territorio, y el mismo panel participó en 2025. Se ratificaron 8 enunciados de revisión y rescate desarrollados en 2017, y se desarrollaron 6 nuevos enunciados sobre fracaso de la estimulación primaria de médula ósea (BMS) en 2025. <strong>Hallazgo principal:</strong> de 14 enunciados, 6 lograron acuerdo unánime, 7 consenso fuerte y 1 consenso; los grados de evidencia fueron B2 para 10 enunciados, C para 1 y E para 3. El enunciado que identifica el tamaño de la lesión como el principal determinante de tratamiento cuando la alineación y la estabilidad están preservadas logró 69% de acuerdo, representando un consenso modesto. Las recomendaciones de revisión enfatizaron identificar la lesión como fuente de los síntomas y causa del fracaso. El rescate se apoyó cuando una nueva revisión cartilaginosa no era realista o existía osteoartrosis progresiva. La consideración de usar orbobiológicos logró acuerdo unánime, pero con evidencia grado E.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "estos enunciados proveen un marco de consenso experto para el manejo de OLT fracasadas" y "se necesitan estudios comparativos prospectivos para aclarar la selección de tratamiento y los resultados".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 3 — NEW: HALLUX FLEXION RESTRICTION AFTER PMF ORIF -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">3</div>
+      <div>
+        <div class="paper-title">Risk Factors for Hallux Flexion Restriction After Open Reduction and Internal Fixation of Posterior Malleolus Fractures: A Retrospective Cohort Study</div>
+        <div class="paper-meta">
+          <strong>Fan, Zhu</strong><br>
+          Foot &amp; Ankle International (FAI) · 26 diciembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte retrospectiva pronóstica, n=162 adultos, seguimiento mínimo 12 meses</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43242470/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Restricción de flexión del hallux · Fractura de maléolo posterior</span>
+      <span class="tag">Modelo logístico exploratorio · n=162</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>La restricción de flexión del hallux (HFR) tras fijación de fractura de maléolo posterior (PMF) incluye la deformidad clásica en "checkrein" y el déficit aislado de flexión interfalángica activa; la adherencia o atrapamiento del flexor largo del hallux (FHL) es un posible mecanismo, pero su frecuencia y factores asociados eran inciertos. Cohorte retrospectiva de 162 adultos sometidos a ORIF de PMF con al menos 12 meses de seguimiento. HFR se definió como flexión interfalángica activa &lt;50% del lado contralateral o deformidad checkrein clásica. Cuatro variables seleccionadas por screening univariado se ingresaron en un modelo logístico exploratorio; se examinó un modelo de 12 variables para sensibilidad, con bootstrapping de coeficientes del modelo fijo y un bootstrap completo de screening-selección, cada uno con 2000 remuestreos. <strong>Hallazgo principal:</strong> HFR se desarrolló en 38 pacientes (23.5%; IC95% 17.6–30.5%) a una mediana de 3.0 meses (RIC 3.0–4.0). En el modelo seleccionado de 4 variables, los factores asociados fueron tiempo de isquemia por cada 10 minutos (OR 1.27; IC95% 1.05–1.54), índice de masa corporal (IMC) por unidad (OR 1.13; IC95% 1.01–1.26), edad por año (OR 1.034; IC95% 1.001–1.067) y exposición quirúrgica del FHL (OR 2.35; IC95% 1.03–5.37). El área bajo la curva (AUC) aparente fue 0.771 (IC95% 0.682–0.860); el AUC corregido por optimismo del bootstrap de procedimiento completo fue 0.697. El tiempo de isquemia (OR 1.15; IC95% 0.93–1.42; p=.197) y el IMC (OR 1.09; IC95% 0.97–1.22; p=.167) no fueron significativos en el modelo de 12 variables.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "las asociaciones que observamos fueron exploratorias y dependientes del modelo. La duración del torniquete y la exposición del FHL ameritan evaluación prospectiva, pero nuestros resultados no muestran que modificar cualquiera de los dos factores, o la rehabilitación, prevenga la HFR". Relevancia clínica, según los propios autores: "estos hallazgos pueden informar la discusión sobre la disfunción posoperatoria del hallux, pero no constituyen una herramienta validada de estratificación de riesgo ni demuestran una intervención preventiva efectiva".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 4 — NEW: TRIMALLEOLAR FRACTURE-DISLOCATION SPLINT STABILITY -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">4</div>
+      <div>
+        <div class="paper-title">Are Trimalleolar Ankle Fracture-Dislocations Stable in a Splint?</div>
+        <div class="paper-meta">
+          <strong>Jardaly, Corn, Burcke, Hoffman, Shildt, Revak</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 29 diciembre 2026
+          <span class="evidence-pill">Nivel III — Estudio de casos y controles retrospectivo, n=53 pacientes, centro de trauma nivel 1</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43254093/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Fractura-luxación trimaleolar · Estabilidad en férula</span>
+      <span class="tag">Factores de riesgo de reluxación · n=53</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Las fracturas-luxación trimaleolares de tobillo presentan un desafío particular porque muchas son inestables, y no existen guías claras para determinar cuáles se beneficiarían de fijación externa mientras se espera la fijación definitiva. Este estudio evaluó fracturas-luxación trimaleolares con alineación adecuada tras reducción cerrada, fijadas en un centro de trauma nivel 1 y tratadas inicialmente con reducción cerrada e inmovilización con férula hasta el manejo operatorio, con el objetivo de determinar la tasa de reluxación (pérdida de reducción) en férula y evaluar factores de riesgo de reluxación. <strong>Hallazgo principal:</strong> el estudio incluyó 53 pacientes con alineación adecuada tras reducción cerrada. La tasa de desplazamiento en férula fue 41.5%. Los pacientes con desplazamiento fueron de mayor edad (media 53 ± 12.5 frente a 45 ± 12.5 años) y tuvieron fragmentos maleolares posteriores mayores (media 29 ± 9.4% frente a 24 ± 9.0%). El análisis ROC mostró que un corte de edad de 50 años tuvo sensibilidad de 64% y especificidad de 68%; los cortes de tamaño del maléolo posterior de 20% y 25% tuvieron sensibilidades de 82% y 64%, y especificidades de 32% y 52%, respectivamente. El odds ratio de desplazamiento fue 4.57 para pacientes ≥50 años o con fragmento maleolar posterior ≥25% de la superficie articular.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "una proporción significativa de pacientes con fracturas-luxación trimaleolares presentó desplazamiento en férula. El desplazamiento se asoció con mayor edad y fragmentos maleolares posteriores más grandes. Los pacientes menores de 50 años con un fragmento de maléolo posterior menor al 25% de la superficie articular probablemente mantendrán una reducción estable. Los pacientes de 50 años o más, o con un fragmento del 25% o más, pueden beneficiarse de fijación externa temporizadora para minimizar complicaciones".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 5 — NEW: CHERTSEY-GUIDED SYNDESMOTIC SCREW -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">5</div>
+      <div>
+        <div class="paper-title">One-Year Outcomes After Trimalleolar Ankle Fracture Fixation With Chertsey-Guided Syndesmotic Screw Use</div>
+        <div class="paper-meta">
+          <strong>Çınar, Çevik, Akalın, Avcı, Güler, Kaya, Öztürk</strong><br>
+          Journal of Foot &amp; Ankle Surgery (JFAS) · 30 diciembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte retrospectiva, n=52 (tornillo n=24, sin tornillo n=28)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43258632/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Tornillo sindesmótico · Test de Chertsey</span>
+      <span class="tag">Fijación trimaleolar · n=52</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Tras la fijación trimaleolar, los cirujanos deben decidir si agregar tornillos sindesmóticos. Este estudio comparó resultados clínicos y radiográficos a 1 año entre pacientes con test de Chertsey positivo y negativo, y exploró si el uso de tornillos variaba según la morfología de la fractura. Tras fijación trimaleolar en 52 pacientes, se evaluó la propagación proximal de contraste (test de Chertsey) y el ensanchamiento tibiofibular bajo tracción (hook test); todos los pacientes con test de Chertsey positivo recibieron tornillos sindesmóticos, y los negativos no. Se registraron puntajes AOFAS Ankle-Hindfoot y dolor (0–10) a 3, 6 y 12 meses, con pruebas de Mann-Whitney U para puntajes clínicos, Fisher-Freeman-Halton para distribuciones de grado radiográfico y uso de tornillo por tipo de Haraguchi, y kappa de Cohen no ponderado para concordancia. <strong>Hallazgo principal:</strong> a 12 meses, los 24 pacientes con tornillos y los 28 sin tornillos tuvieron puntajes AOFAS medianos de 89 y 87, respectivamente (p=.847). Ambos grupos tuvieron puntajes medianos de dolor de 1 (p=.722) y grados medianos de Kellgren-Lawrence modificados de 1 (p=1.000 para las distribuciones de grado). Los dos tests concordaron en 48 de 52 pacientes (κ=0.84; IC95% 0.70–0.99); solo el test de Chertsey fue positivo en los 4 casos discordantes. En un análisis exploratorio, el uso de tornillo difirió entre tipos de Haraguchi (p=.009).</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, a 1 año "los puntajes AOFAS medianos difirieron en 2 puntos. El tratamiento guiado por el test de Chertsey impidió aislar el efecto de la fijación. Sin un estándar de referencia independiente, no pudimos evaluar la precisión de las pruebas".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 6 — NEW: MINI-SINUS TARSI ESSEX-LOPRESTI CALCANEAL FRACTURE -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">6</div>
+      <div>
+        <div class="paper-title">Mini-sinus Tarsi-assisted Modified Essex-Lopresti Reduction for Displaced Intra-articular Calcaneal Fractures: A Retrospective Comparative Cohort Study</div>
+        <div class="paper-meta">
+          <strong>Elmas, Çelik, Çalışkan, Tan, Ertürk</strong><br>
+          Foot &amp; Ankle Surgery (ESFAS) · 22 diciembre 2026
+          <span class="evidence-pill">Nivel III — Cohorte comparativa retrospectiva, n=78 (fluoroscopia sola n=32, asistido por seno del tarso n=46), seguimiento mínimo 24 meses</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43254626/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Fractura de calcáneo intraarticular · Essex-Lopresti modificado</span>
+      <span class="tag">Mini-seno del tarso · n=78</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Si la visualización mini-seno del tarso mejora la reducción de la faceta posterior durante la fijación de Essex-Lopresti modificada permanecía sin aclarar. Cohorte retrospectiva de 78 pacientes (fluoroscopia sola, n=32; asistido por seno del tarso, n=46), con desenlace primario de escalón ("step-off") de la faceta posterior en TC posoperatoria temprana, y seguimiento mínimo de 24 meses. <strong>Hallazgo principal:</strong> el escalón mediano fue 0.6 frente a 2.3 mm (p&lt;.001), y la brecha de faceta 1.0 frente a 2.9 mm (p&lt;.001). Tras ajuste por escalón preoperatorio, edad y grado de Sanders, la diferencia media ajustada en escalón fue de -1.32 mm (IC95% -1.71 a -0.92). Los análisis exploratorios no ajustados favorecieron la asistencia con seno del tarso para el mantenimiento del ángulo de Böhler, el puntaje AOFAS y el dolor.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "la asistencia con mini-seno del tarso se asoció con una reducción más precisa de la faceta posterior y resultados exploratorios favorables. Se requiere confirmación prospectiva".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 7 — NEW: IO VS IV VANCOMYCIN RCT BKA -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">7</div>
+      <div>
+        <div class="paper-title">Does Intraosseous Delivery Increase Local Vancomycin Concentrations During Below-Knee Amputation? A Randomized Trial in Patients With Ischemic Diabetic Foot Infection</div>
+        <div class="paper-meta">
+          <strong>Mert, Kiral, Özer, Dulek, Korkmaz, Altın, Alpaydın, Talmac</strong><br>
+          Foot &amp; Ankle Surgery (ESFAS) · 22 diciembre 2026
+          <span class="evidence-pill rct">Nivel I — Ensayo clínico aleatorizado prospectivo unicéntrico, n=40 (intraóseo n=20, intravenoso n=20)</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43251394/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag rct">RCT · Nivel I</span>
+      <span class="tag">Amputación infracondílea · Vancomicina intraósea vs intravenosa</span>
+      <span class="tag">Pie diabético isquémico · n=40</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Ensayo que comparó profilaxis con vancomicina intraósea (IO) e intravenosa (IV) durante amputación infracondílea por infección de pie diabético isquémico. Ensayo prospectivo unicéntrico que aleatorizó a 40 pacientes a recibir 500 mg de vancomicina IO o IV antes de la incisión. Los desenlaces primarios fueron las concentraciones de vancomicina en tejido subcutáneo del muñón y en suero, y su razón; los secundarios incluyeron marcadores inflamatorios, dolor, débito de drenaje y cicatrización de la herida. Las medidas renales fueron exploratorias. <strong>Hallazgo principal:</strong> las concentraciones tisulares medianas fueron más altas con IO (22.15 frente a 9.45 µg/g; p&lt;.001), las concentraciones séricas más bajas (7.85 frente a 9.75 µg/mL; p=.044), y las razones tejido-suero más altas (2.35 frente a 0.97; p&lt;.001). Los incrementos medianos de creatinina hasta el día posoperatorio 7 fueron 0.12 frente a 0.33 mg/dL (p=.031). Los desenlaces clínicos tempranos no difirieron significativamente entre grupos.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "a dosis iguales, la vancomicina intraósea logró concentraciones tisulares del muñón más altas y concentraciones séricas más bajas que la vancomicina intravenosa. Si las concentraciones tisulares más altas reducen la infección posoperatoria del muñón o mejoran la cicatrización de la herida permanece incierto".</p>
+    </div>
+  </div>
+
+  <!-- PAPER 8 — NEW: PLANTAR PRESSURE MEDIAL OCL TALUS -->
+  <div class="paper">
+    <div class="paper-header">
+      <div class="paper-num">8</div>
+      <div>
+        <div class="paper-title">Plantar Pressure Characteristics in Patients With Medial Osteochondral Lesions of the Talus</div>
+        <div class="paper-meta">
+          <strong>Li, Hou, Zhang</strong><br>
+          Foot &amp; Ankle Surgery (ESFAS) · 18 diciembre 2026
+          <span class="evidence-pill">Nivel III — Estudio comparativo, n=36 pacientes con lesión medial unilateral y 36 voluntarios sanos</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/43241149/" style="display:inline-block;margin-top:10px;padding:5px 14px;background:#f0f7ff;border:1px solid #1a7f8e;border-radius:6px;color:#1a7f8e;text-decoration:none;font-size:0.78rem;font-weight:600">Ver en PubMed →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag new">NEW</span>
+      <span class="tag">Lesión osteocondral medial del astrágalo · Presión plantar</span>
+      <span class="tag">Pedobarografía · n=36 vs n=36</span>
+    </div>
+    <div class="divider"></div>
+    <div class="block">
+      <h4>Resumen clínico</h4>
+      <p>Las lesiones osteocondrales del astrágalo (OLT) pueden causar dolor de tobillo y limitación funcional, pero las adaptaciones de presión plantar permanecían incompletamente caracterizadas. Se compararon características de presión plantar en bipedestación y marcha entre pies afectados, contralaterales y controles, mediante pedobarografía Gaitview AFA-50, en 36 pacientes con lesión medial unilateral y 36 voluntarios sanos. <strong>Hallazgo principal:</strong> en bipedestación, los pies contralaterales mostraron mayor proporción de presión y mayores presiones totales, de mediopié y de retropié que los controles; los pies afectados mostraron menor proporción de presión que los contralaterales. En marcha, ambos pies de los pacientes mostraron presión aumentada en el antepié, especialmente bajo los dedos 2–5; los pies afectados mostraron presiones de talón medial y lateral reducidas. Los tiempos de marcha y de contacto del antepié se prolongaron, mientras que la proporción de contacto del talón se redujo.</p>
+    </div>
+    <div class="impacto">
+      <h4>Impacto práctico</h4>
+      <p>Según los autores, "las lesiones mediales se asocian con adaptaciones bilaterales de carga plantar: desplazamiento de carga contralateral durante la bipedestación y carga aumentada en el antepié durante la marcha. La evaluación de presión plantar puede proveer un método objetivo y no invasivo para la evaluación funcional y el monitoreo del tratamiento".</p>
+    </div>
+  </div>
+
+  <div class="section-label">También publicado esta semana</div>
+  <div class="others">
+    <ul>
+      <li><strong>Frazer, Brzozowski, Pirshahid, Lawendy, Sanders, Zdero, Schemitsch, Del Balso</strong> Estudio biomecánico cadavérico (9 especímenes, 7 estados de prueba) sobre reparación del ligamento deltoideo en un modelo de lesión transindesmótica de tobillo: la fijación sindesmótica con tornillo redujo significativamente la distancia tibiofibular frente a la reparación deltoidea aislada en rotación (p=.048); la reparación deltoidea combinada con fijación sindesmótica (flexible o con tornillo) aumentó la rigidez frente al estado deficiente (p&lt;.001 en ambos casos) — <em>J Foot Ankle Surg</em>, 30 dic (Nivel V) (DOI: <a href="https://doi.org/10.1053/j.jfas.2026.12.015">10.1053/j.jfas.2026.12.015</a>)</li>
+      <li><strong>Goodwin, Pagan, Lee, Brown, Panchbhavi M, Chen, Panchbhavi VK</strong> Serie retrospectiva de 36 pacientes (19 con seguimiento telefónico disponible, 52.8%) tratados con excisión mínimamente invasiva anclless de la deformidad de Haglund para tendinitis aquiliana insercional: tiempo medio a resolución de síntomas 12.3 ± 7.6 semanas, sin reingreso, reoperación, rotura tendinosa ni mortalidad registrados — <em>Foot Ankle Surg</em>, 22 dic (Nivel IV) (DOI: <a href="https://doi.org/10.1016/j.fas.2026.12.015">10.1016/j.fas.2026.12.015</a>)</li>
+      <li><strong>Isley, Lee, Ahmad, Lane, Kawaleet, Choubey</strong> Cohorte retrospectiva de 370 pacientes sometidos a cirugía de tobillo y pie con y sin vancomicina en polvo intraoperatoria: las complicaciones de herida ocurrieron en 14.4% (con vancomicina) frente a 12.7% (sin vancomicina) (p=.507), sin diferencia significativa en complicaciones superficiales ni profundas — <em>Foot Ankle Spec</em>, 18 dic (Nivel III) (DOI: <a href="https://doi.org/10.1177/19386400261513935">10.1177/19386400261513935</a>)</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Disrupción · Aplicación clínica · Glosario</div>
+
+  <div class="section-card">
+    <div class="section-card-title red"><span>⚠️</span> DISRUPCIÓN — Hallazgos que Modifican el Manejo Estándar</div>
+    <div class="section-card-body">
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — La Especialidad del Cirujano No Determina el Resultado a Largo Plazo tras ORIF de Tobillo</div>
+        <p>Albright et al. (Foot Ankle Spec, n=350,712) muestran que, tras ajuste por covariables, no hubo diferencia en el riesgo de conversión a largo plazo a artrodesis o artroplastia de tobillo entre cirujanos podiátricos y ortopédicos, y que los primeros se asociaron con menores tasas de reingreso, infección, tromboembolismo venoso y retardo/no unión a corto plazo.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia III (cohorte retrospectiva sobre base de reclamos); los propios autores concluyen que "los cirujanos podiátricos demuestran resultados posoperatorios a corto plazo favorables y resultados a largo plazo equivalentes en comparación con los cirujanos ortopédicos".</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — Mayores Concentraciones Tisulares de Vancomicina Intraósea No se Tradujeron en Mejores Desenlaces Clínicos Tempranos</div>
+        <p>Mert et al. (Foot Ankle Surg, RCT n=40) muestran que, pese a lograr concentraciones tisulares de vancomicina más altas que la vía intravenosa en amputación infracondílea, los desenlaces clínicos tempranos no difirieron significativamente entre grupos.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia I (ensayo aleatorizado); los propios autores señalan que "si las concentraciones tisulares más altas reducen la infección posoperatoria del muñón o mejoran la cicatrización de la herida permanece incierto".</div>
+      </div>
+      <div class="disrupt-item">
+        <div class="disrupt-label">DISRUPCIÓN — El Tiempo de Isquemia y la Exposición del FHL se Asocian a Restricción de Flexión del Hallux, pero Sin Evidencia de que Modificarlos la Prevenga</div>
+        <p>Fan y Zhu (Foot Ankle Int, n=162) muestran que el tiempo de isquemia, el IMC, la edad y la exposición quirúrgica del flexor largo del hallux se asociaron con restricción de flexión del hallux tras fijación de fractura de maléolo posterior, con una tasa de 23.5%.</p>
+        <div class="verdict">Veredicto (según los datos del estudio): nivel de evidencia III (cohorte retrospectiva pronóstica); los propios autores advierten que "las asociaciones observadas fueron exploratorias y dependientes del modelo" y que sus resultados "no muestran que modificar cualquiera de los dos factores, o la rehabilitación, prevenga la HFR".</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title green"><span>🏥</span> APLICACIÓN CLÍNICA — Centro Trauma Ñuble</div>
+    <div class="section-card-body">
+      <div class="app-grid">
+        <div class="app-item">
+          <h4>Fractura-Luxación Trimaleolar en Férula — Lo que Muestra el Estudio</h4>
+          <p>Jardaly et al. (J Foot Ankle Surg, n=53) muestran que 41.5% de las fracturas-luxación trimaleolares se desplazaron en férula, con mayor riesgo en pacientes ≥50 años o con fragmento maleolar posterior ≥25% de la superficie articular (OR 4.57).</p>
+        </div>
+        <div class="app-item">
+          <h4>Tornillo Sindesmótico Guiado por Test de Chertsey — Lo que Muestra el Estudio</h4>
+          <p>Çınar et al. (J Foot Ankle Surg, n=52) muestran que, con tratamiento guiado por el test de Chertsey, los puntajes AOFAS a 12 meses no difirieron significativamente entre pacientes con y sin tornillo sindesmótico (89 vs 87; p=.847).</p>
+        </div>
+        <div class="app-item">
+          <h4>Reducción de Fractura de Calcáneo — Lo que Muestra el Estudio</h4>
+          <p>Elmas et al. (Foot Ankle Surg, n=78) muestran que la asistencia con mini-seno del tarso en la fijación de Essex-Lopresti modificada se asoció con menor escalón de la faceta posterior en TC (0.6 vs 2.3 mm; p&lt;.001) frente a fluoroscopia sola.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-title purple"><span>📚</span> GLOSARIO TÉCNICO</div>
+    <div class="section-card-body">
+      <div class="glos-grid">
+        <div class="glos-item">
+          <div class="glos-term">Test de Chertsey</div>
+          <div class="glos-def">Evaluación de la propagación proximal de contraste para valorar la integridad sindesmótica tras fijación trimaleolar, comparada en este estudio con el hook test (ensanchamiento tibiofibular bajo tracción). Çınar et al. (J Foot Ankle Surg 2026) lo usaron para guiar la decisión de agregar tornillo sindesmótico.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Consenso ICCRA (International Congress on Cartilage Repair of the Ankle)</div>
+          <div class="glos-def">Proceso Delphi modificado con encuestas electrónicas ciegas, revisión de literatura, discusión presencial y votación final anónima, empleado por un panel de 75 expertos de 25 países para generar enunciados de manejo de lesiones osteocondrales del astrágalo fracasadas. Rubin et al. (Foot Ankle Spec 2026) resumieron sus actas de 2017 y 2025.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Vancomicina Intraósea (IO)</div>
+          <div class="glos-def">Vía de administración de vancomicina directamente al hueso, comparada en este ensayo con la vía intravenosa en amputación infracondílea, logrando mayores concentraciones en tejido del muñón y menores concentraciones séricas. Mert et al. (Foot Ankle Surg 2026) la evaluaron en 40 pacientes con infección de pie diabético isquémico.</div>
+        </div>
+        <div class="glos-item">
+          <div class="glos-term">Restricción de Flexión del Hallux (HFR)</div>
+          <div class="glos-def">Déficit de flexión interfalángica activa del hallux &lt;50% del lado contralateral, o deformidad checkrein clásica, descrito tras fijación de fractura de maléolo posterior y vinculado a adherencia o atrapamiento del flexor largo del hallux. Fan y Zhu (Foot Ankle Int 2026) la evaluaron en 162 pacientes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Semana 45 | Dr. Eduardo Otero — Centro Trauma Ñuble | Período: 25 – 31 de diciembre, 2026<br>
+  Fuentes: Foot &amp; Ankle Specialist (Foot Ankle Spec) · Journal of Foot &amp; Ankle Surgery (JFAS) · Foot &amp; Ankle International (FAI) · Foot &amp; Ankle Surgery (ESFAS)<br>
+  <em>Análisis académico crítico de uso interno. Según PubMed, contenido derivado exclusivamente de los abstracts originales de PubMed (pubmed.ncbi.nlm.nih.gov).</em>
+</div>
+
+</body>
+</html>
